@@ -28,6 +28,10 @@
 #include <mutex>
 #include <strings.h>
 #include <thread>
+#ifdef BB_PROFILE
+#include <ctime>
+#include <unistd.h>
+#endif
 
 #ifndef BB_NAME
 #define BB_NAME "BBD-104"
@@ -148,6 +152,25 @@ public:
     // ---- audio ---------------------------------------------------------------------------------------------------------
     void process(mpc::ProcessContext& ctx) override
     {
+#ifdef BB_PROFILE // ./build.sh profile: how long each call takes, logged to /tmp/bbd104-profile.txt (tick())
+        struct timespec t0, t1;
+        clock_gettime(CLOCK_MONOTONIC, &t0);
+        processImpl(ctx);
+        clock_gettime(CLOCK_MONOTONIC, &t1);
+        const long long ns = (t1.tv_sec - t0.tv_sec) * 1000000000ll + (t1.tv_nsec - t0.tv_nsec);
+        profCalls_.fetch_add(1, std::memory_order_relaxed);
+        profFrames_.fetch_add(ctx.numFrames, std::memory_order_relaxed);
+        profNs_.fetch_add(ns, std::memory_order_relaxed);
+        profRate_.store(rate_, std::memory_order_relaxed);
+        long long m = profMax_.load(std::memory_order_relaxed);
+        while (ns > m && !profMax_.compare_exchange_weak(m, ns, std::memory_order_relaxed)) {}
+        // the block's own budget: a block that took more than its length is a dropout
+        if (rate_ > 0 && ns > (long long)(1e9 * ctx.numFrames / rate_)) profOver_.fetch_add(1, std::memory_order_relaxed);
+    }
+
+    void processImpl(mpc::ProcessContext& ctx)
+    {
+#endif
         const int n = ctx.numFrames;
         const float* inL = ctx.numInputs > 0 && ctx.inputs ? ctx.inputs[0] : nullptr;
         const float* inR = ctx.numInputs > 1 && ctx.inputs ? ctx.inputs[1] : inL;
@@ -335,6 +358,26 @@ public:
             readoutSig_ = sig;
             display_ = true;
         }
+#ifdef BB_PROFILE
+        if (force || now - profAt_ >= 2000)
+        {
+            const long long calls = profCalls_.exchange(0), frames = profFrames_.exchange(0), ns = profNs_.exchange(0),
+                            mx = profMax_.exchange(0), over = profOver_.exchange(0);
+            const double r = profRate_.load();
+            if (calls > 0 && r > 0 && frames > 0)
+            {
+                const double cpu = 100.0 * (double)ns / (1e9 * (double)frames / r); // percent of one core, real time
+                if (FILE* f = std::fopen("/tmp/bbd104-profile.txt", "a"))
+                {
+                    std::fprintf(f, "pid %d inst %p rate %.0f calls %lld frames/call %.0f cpu %.2f%% avg %.1f us/call worst %.1f us over %lld\n",
+                                 (int)getpid(), (void*)this, r, calls, (double)frames / (double)calls, cpu, 1e-3 * (double)ns / (double)calls,
+                                 1e-3 * (double)mx, over);
+                    std::fclose(f);
+                }
+            }
+            profAt_ = now;
+        }
+#endif
         // Never periodically: a display update re-lists the programs and closes the PRESET menu.
         if (display_ && (force || now - lastDisplay_ >= 100))
         {
@@ -705,6 +748,11 @@ private:
     long long lastDisplay_ = 0;       // worker
     long long readoutSig_ = -1;       // worker
     int counter_ = 0, ticks_ = 0;     // worker
+#ifdef BB_PROFILE
+    std::atomic<long long> profCalls_{0}, profFrames_{0}, profNs_{0}, profMax_{0}, profOver_{0};
+    std::atomic<double> profRate_{0};
+    long long profAt_ = 0;            // worker
+#endif
 };
 
 // The entry is MPC_PLUGIN_ENTRY's, with some calls taken first: effSetChunk (marks a state load), effSetProgram (loads

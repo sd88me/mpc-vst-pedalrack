@@ -8,6 +8,8 @@
 #
 #   ./build.sh          the table, the skin, both targets, the folder (plugin.json, version.xml, Plugin Skins), validation
 #   ./build.sh beta     the same as "BBD-104 Beta" (uid B10B): installs next to the release
+#   ./build.sh profile  a beta that times every process() call and logs it to /tmp/bbd104-profile.txt on the device (cpu %
+#                       of a core, worst block, blocks over their length): the CPU of the plugin itself, not the host's
 #   ./build.sh test     the offline tests (tests/run.sh: engine, ASan/UBSan, TSan) and the host simulator on an x86 build
 # MPC_SDK: the plugin builder checkout. ZIG: zig 0.14.
 set -euo pipefail
@@ -16,7 +18,8 @@ SDK="${MPC_SDK:-$HOME/mpc-plugin-builder-sdk}"
 ZIG="${ZIG:-$(command -v zig || echo "$HOME/.local/zig/zig-x86_64-linux-0.14.1/zig")}"
 [ -f "$SDK/framework/mpc_plugin.h" ] || { echo "need the plugin builder (MPC_SDK, now $SDK)" >&2; exit 1; }
 NAME="BBD-104"; UID_="'B','1','0','4'"; UIDS=B104; SLUG=bbd104
-if [ "${1:-}" = beta ]; then NAME="BBD-104 Beta"; UID_="'B','1','0','B'"; UIDS=B10B; SLUG=bbd104beta; fi
+if [ "${1:-}" = beta ] || [ "${1:-}" = profile ]; then NAME="BBD-104 Beta"; UID_="'B','1','0','B'"; UIDS=B10B; SLUG=bbd104beta; fi
+EXTRA=(); if [ "${1:-}" = profile ]; then EXTRA=(-DBB_PROFILE); fi
 python3 -P tools/gen_params.py
 FLAGS=(-std=c++17 -pthread -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections
        -Wall -Wextra -O3 -ffast-math -fno-finite-math-only -I"$SDK/framework" -Isrc
@@ -44,7 +47,7 @@ fi
 
 FOLDER="build/folder/sd88me - VST - $NAME"
 rm -rf "build/folder/sd88me - VST - ${NAME:?}"; mkdir -p "$FOLDER/VST" "$FOLDER/Plugin Skins"
-DEFS=(-DBB_NAME="\"$NAME\"" -DBB_UID="$UID_")
+DEFS=(-DBB_NAME="\"$NAME\"" -DBB_UID="$UID_" "${EXTRA[@]}")
 "$ZIG" c++ "${FLAGS[@]}" "${DEFS[@]}" -target arm-linux-gnueabihf.2.29 -mcpu=cortex_a17 -o "$FOLDER/VST/$SLUG-arm32.so" "${SOURCES[@]}" &
 p32=$!
 "$ZIG" c++ "${FLAGS[@]}" "${DEFS[@]}" -target aarch64-linux-gnu.2.31 -mcpu=cortex_a55 -o "$FOLDER/VST/$SLUG-arm64.so" "${SOURCES[@]}" &
