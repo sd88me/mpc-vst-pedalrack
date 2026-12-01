@@ -1,0 +1,168 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Filter Bank",
+   "values": {
+    "pattern": "1",
+    "sweep": 0
+   }
+  },
+  {
+   "name": "Upward Staircase",
+   "values": {
+    "pattern": "2",
+    "envelope": 2,
+    "rate": 6.02
+   }
+  },
+  {
+   "name": "Staircase Rhythm",
+   "values": {
+    "pattern": "2",
+    "envelope": 0.5,
+    "rate": 6.9,
+    "slider_1": 10,
+    "slider_2": 4,
+    "slider_3": 10,
+    "slider_4": 7,
+    "slider_5": 10,
+    "slider_6": 4,
+    "slider_7": 10,
+    "slider_8": 7
+   }
+  },
+  {
+   "name": "Swirling Cascades",
+   "values": {
+    "pattern": "3",
+    "bank": "B/LFO",
+    "envelope": 6,
+    "rate": 5.4,
+    "sweep": 4
+   }
+  },
+  {
+   "name": "Growing Tremolo",
+   "values": {
+    "pattern": "10",
+    "bank": "B/LFO",
+    "envelope": 5,
+    "rate": 6.51
+   }
+  },
+  {
+   "name": "Crisscross",
+   "values": {
+    "pattern": "4",
+    "envelope": 3,
+    "rate": 6.51
+   }
+  },
+  {
+   "name": "Tremolo",
+   "values": {
+    "pattern": "5",
+    "envelope": 5,
+    "rate": 6.9
+   }
+  },
+  {
+   "name": "Brownian Drift",
+   "values": {
+    "pattern": "7",
+    "envelope": 6,
+    "rate": 7.53
+   }
+  },
+  {
+   "name": "Random-like",
+   "values": {
+    "pattern": "8",
+    "envelope": 1.5,
+    "rate": 7.24
+   }
+  },
+  {
+   "name": "Polyrhythm",
+   "values": {
+    "pattern": "11",
+    "envelope": 1,
+    "rate": 6.9
+   }
+  },
+  {
+   "name": "Rhythmicon",
+   "values": {
+    "pattern": "12",
+    "envelope": 1,
+    "rate": 6.51
+   }
+  },
+  {
+   "name": "Backwards Steps",
+   "values": {
+    "pattern": "2",
+    "bank": "B/LFO",
+    "envelope": 8,
+    "rate": 6.02
+   }
+  },
+  {
+   "name": "Seesaw Panner",
+   "values": {
+    "pattern": "6",
+    "bank": "B/LFO",
+    "envelope": 5,
+    "rate": 6.02
+   }
+  },
+  {
+   "name": "Pulsar",
+   "values": {
+    "pattern": "8",
+    "bank": "B/LFO",
+    "envelope": 2,
+    "rate": 7.53
+   }
+  },
+  {
+   "name": "Low Formants",
+   "values": {
+    "pattern": "1",
+    "bank": "B/LFO",
+    "sweep": 3,
+    "slider_1": 10,
+    "slider_2": 10,
+    "slider_3": 8,
+    "slider_4": 6,
+    "slider_5": 3,
+    "slider_6": 1,
+    "slider_7": 0,
+    "slider_8": 0
+   }
+  },
+  {
+   "name": "Sixteenths Sync",
+   "values": {
+    "pattern": "2",
+    "envelope": 1,
+    "sync": "ON",
+    "div": "1/16"
+   }
+  },
+  {
+   "name": "Half Mix Shimmer",
+   "values": {
+    "pattern": "9",
+    "bank": "B/LFO",
+    "envelope": 6,
+    "rate": 6.9,
+    "mix": 5
+   }
+  }
+ ]
+}

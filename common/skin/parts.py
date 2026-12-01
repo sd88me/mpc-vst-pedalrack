@@ -188,3 +188,33 @@ def toggle(t, key, cx, cy, top, bottom, name):
 
 
 X0, X1 = FACE_X0 + 12, FACE_X1 - 12    # the sections' outer edges
+
+
+def fader(t, key, cx, cy, h, name, w=40, vs=16):
+    """A vertical fader (the MuRF's sliders): the ivory rocker cap (CA-72's picture, as slide() uses it) in a black slot, a
+    tick scale beside it, its name on a chip above; its value shows under it."""
+    cap = m.rocker_img("ivory", True, int(w * 1.15))
+    gp = 9 * SS
+    cap = cap.crop((gp, gp, cap.width - gp, cap.height - gp)).resize((int((w - 6) * SS), int(26 * SS)), Image.LANCZOS)
+    travel = h - 30
+    for i in range(11):   # the scale: 0..10, a long tick every 5
+        y = cy + travel / 2 - i * travel / 10
+        L = 9 if i % 5 == 0 else 5
+        t.line(cx - w / 2 - 6 - L, y, cx - w / 2 - 6, y, 1.6, INK)
+    t.text(cx, cy - h / 2 - 16, name, 13, True, INK)
+    if vs:   # the recessed display its value sits in (tools/make_tui.py: a 26 px label 2 px under the fader)
+        t.draw.rounded_rectangle(((cx - 38) * SS, (cy + h / 2 + 3) * SS, (cx + 38) * SS, (cy + h / 2 + 27) * SS), radius=5 * SS,
+                                 fill=(7, 7, 7, 255), outline=(84, 84, 80, 255), width=SS)
+
+    def draw(v):
+        im = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle(((w / 2 - 4) * SS, 10 * SS, (w / 2 + 4) * SS, (h - 10) * SS), radius=3 * SS, fill=(4, 4, 4, 255),
+                            outline=(70, 70, 66, 255), width=SS)
+        y = (h / 2 + travel / 2 - v * travel) * SS
+        im.alpha_composite(m.shadow(im.size, (3 * SS, int(y - 11 * SS), (w - 3) * SS, int(y + 15 * SS)), 3, 190, (0, 3), False))
+        im.alpha_composite(cap, (3 * SS, int(y - cap.height / 2)))
+        d.line((5 * SS, y, (w - 5) * SS, y), fill=(30, 30, 28, 255), width=int(1.6 * SS))   # the cap's index line
+        return im
+
+    t.controls.append(dict(kind="strip", key=key, cx=cx, cy=cy, w=w, h=h, frames=48, vs=vs, draw=draw))

@@ -1,0 +1,179 @@
+{
+ "params": [
+  {
+   "key": "slider_1",
+   "name": "Filter 200 Hz",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "slider_2",
+   "name": "Filter 300 Hz",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "slider_3",
+   "name": "Filter 450 Hz",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "slider_4",
+   "name": "Filter 675 Hz",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "slider_5",
+   "name": "Filter 1 kHz",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "slider_6",
+   "name": "Filter 1.5 kHz",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "slider_7",
+   "name": "Filter 2.2 kHz",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "slider_8",
+   "name": "Filter 3.4 kHz",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "pattern",
+   "name": "Pattern",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "default": "2"
+  },
+  {
+   "key": "bank",
+   "name": "Bank",
+   "options": [
+    "A",
+    "B/LFO"
+   ],
+   "default": "A"
+  },
+  {
+   "key": "envelope",
+   "name": "Envelope",
+   "min": 0,
+   "max": 10,
+   "default": 2
+  },
+  {
+   "key": "rate",
+   "name": "Rate",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "mix",
+   "name": "Mix",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "drive",
+   "name": "Drive",
+   "min": 0,
+   "max": 10,
+   "default": 0
+  },
+  {
+   "key": "output",
+   "name": "Output",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "sweep",
+   "name": "LFO/Sweep",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "effect",
+   "name": "Effect",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  },
+  {
+   "key": "outputs",
+   "name": "Outputs",
+   "options": [
+    "MONO",
+    "STEREO"
+   ],
+   "default": "STEREO"
+  },
+  {
+   "key": "sync",
+   "name": "Sync",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "OFF"
+  },
+  {
+   "key": "div",
+   "name": "Step Division",
+   "options": [
+    "1/32",
+    "1/16T",
+    "1/16",
+    "1/8T",
+    "1/16D",
+    "1/8",
+    "1/4T",
+    "1/8D",
+    "1/4",
+    "1/2T",
+    "1/4D",
+    "1/2",
+    "1/1",
+    "2/1",
+    "4/1"
+   ],
+   "default": "1/16"
+  }
+ ]
+}

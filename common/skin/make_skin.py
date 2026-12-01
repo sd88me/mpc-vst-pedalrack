@@ -587,6 +587,20 @@ def render_controls(t, out, params, preview):
             out.save(strip_from(frames, w, h), key + ".png")
             prev.alpha_composite(frames[0].convert("RGBA"), (int(c["cx"] - w / 2), int(c["cy"] - h / 2)))
             out.add('slider_v cx=%d cy=%d w=%d h=%d label="" key=%s strip=art/%s.png frames=%d ns=0 vs=0' % (c["cx"], c["cy"] + Y_OFF, w, h, key, key, n))
+        elif k == "strip":
+            # a vertical control drawn per position by its own function (a fader): a film strip, laid out as slider_v
+            w, h, n = c["w"], c["h"], c.get("frames", 48)
+            frames = []
+            for i in range(n):
+                bgc = crop_hi(t, c["cx"], c["cy"], w, h)
+                spr = c["draw"](i / (n - 1))
+                bgc.alpha_composite(spr, ((bgc.width - spr.width) // 2, (bgc.height - spr.height) // 2))
+                frames.append(to_rgb_final(bgc, w, h))
+            out.save(strip_from(frames, w, h), key + ".png")
+            dn = default_norm(params, key)
+            prev.alpha_composite(frames[int(round(dn * (n - 1)))].convert("RGBA"), (int(c["cx"] - w / 2), int(c["cy"] - h / 2)))
+            out.add('slider_v cx=%d cy=%d w=%d h=%d label="" key=%s strip=art/%s.png frames=%d ns=0 vs=%d' %
+                    (c["cx"], c["cy"] + Y_OFF, w, h, key, key, n, c.get("vs", 0)))
         elif k == "picture":
             # display only: one picture per value of its parameter (a lamp that follows a switch), no touch area
             files = []

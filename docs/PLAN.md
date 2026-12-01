@@ -51,7 +51,11 @@ No Moog marks anywhere (README trademark note only).
   host_sim PASS; folders validate. Notches 299 / 1096 / 4024 Hz at SWEEP 5 (theory 295 / 1100 / 4105). Cost: 1.9 % (6 stages,
   mono) to 3.6 % (12 stages, resonance) of an x86 core; 12 stages stereo hard-driven ~13 %.
 - Not yet on a device: the Live III was unreachable on 2026-12-02. Install the betas (`./build.sh <pedal> beta`) like BBD-104's.
-- **MRF-105**: not started.
+- **MRF-105**: engine + animation, front end (TAP), 18 presets, skin (FILTERS with eight faders, ANIMATION, SETUP, PRESETS)
+  done; engine test 20, host test 117 + threads, host_sim PASS; folders validate. Filter centres from the scanned parts
+  203 / 306 / 458 / 693 / 1040 / 1563 / 2344 / 3489 Hz (legend 200 ... 3.4k); SHIFT x1.36; 1 % of an x86 core. The 24 patterns
+  are read from the manual's vector drawings by `pedals/mrf105/tools/extract_patterns.py` (needs the user's PDF) into
+  `src/patterns.h`. The skin's faders are the ivory rocker cap in a slot (`parts.fader`, the `strip` control kind).
 - Shared code added: `common/src/pedal_dsp.h`, `common/src/pedal_plugin.h`, `common/tests/host_harness.h`; the skin library
   draws the browser tile from each pedal's first tab (`tabs.TILE_BOX`). BBD-104 still uses its own front end and DSP copy.
 
@@ -62,3 +66,6 @@ No Moog marks anywhere (README trademark note only).
   (balanced here; the test voltages suggest the hardware's dry path is quieter).
 - PHS-103: the level into the first stage (how hard DRIVE saturates the stages), RESONANCE's top loop gain (0.82), the DRIVE
   stage's gain network (read as 1 + P1 / 10k), the LFO's reach (AMOUNT 10 = +-3 octaves, "the full sweep range").
+- MRF-105: RATE's range (0.25-25 steps/s: the manual gives none), the ENVELOPE shapes between the manual's five described
+  points, Bank B's LFO speed (one cycle per pattern loop, LFO/SWEEP x0.25..x4: "the rate is determined by the pattern"), the
+  input amplifier's gain range (1-10), the VCA's soft limit, the filtered sum's level (calibrated to unity broadband).
