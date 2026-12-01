@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """vst/params.json -> src/params.h: the parameter table of the front end and the circuit, then the front end's own parameters
-(tools/local_params.py). vst/presets.json -> src/presets.h: the factory presets.
+(<pedal>/local_params.py). vst/presets.json -> src/presets.h: the factory presets.
 
 The order = vst/params.json + the local ones = the VST parameter index = what a saved project and the skin refer to. It is
 frozen in vst/params.lock: the generator stops if the table no longer starts with the lock (append only). --write-lock writes
@@ -9,9 +9,10 @@ import json
 import os
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("PEDAL_DIR") or sys.exit("set PEDAL_DIR to a pedal's folder (pedals/<slug>); build.sh does")
+ROOT = os.path.abspath(ROOT)
+sys.path.insert(0, ROOT)
 from local_params import FAV_NAME_MAX, FAV_SLOTS, KB_CHARS, KB_KEYS, LOCAL, NOT_IN_PRESETS
 
 

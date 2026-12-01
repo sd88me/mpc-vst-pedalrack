@@ -5,6 +5,10 @@
 // The file: "B104PRESETS 1", then one line per used slot: slot <TAB> name <TAB> "key=value;..." (units and labels).
 #pragma once
 
+#ifndef USER_PRESETS_MAGIC // the file's first line: each pedal has its own (BBD-104's is the first)
+#define USER_PRESETS_MAGIC "B104PRESETS 1"
+#endif
+
 #include "params.h"
 
 #include <cstdio>
@@ -90,7 +94,7 @@ public:
     }
 
 private:
-    static constexpr const char* kMagic = "B104PRESETS 1";
+    static constexpr const char* kMagic = USER_PRESETS_MAGIC;
     static constexpr size_t kLineMax = 2048;
 
     static bool readLine(std::ifstream& f, std::string& out) // a longer line reads as an empty one

@@ -3,7 +3,9 @@
 images, value text as boxes) and the Q-Link rectangles in red. -> docs/skin-preview/<n>_<tab>.png. Pass kb=1 to show the keyboard."""
 import json, os, re, sys
 from PIL import Image, ImageDraw
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("PEDAL_DIR") or sys.exit("set PEDAL_DIR to a pedal's folder (pedals/<slug>); build.sh does")
+ROOT = os.path.abspath(ROOT)
 S = os.path.join(ROOT, "skins")
 OUT = os.path.join(ROOT, "docs", "skin-preview")
 os.makedirs(OUT, exist_ok=True)

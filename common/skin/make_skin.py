@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws BBD-104's MPC skin for the MPC's 1280x628 plugin area: the art library is Model-72's (github.com/sd88me/mpc-vst-model72,
+"""Draws a pedal's MPC skin (first BBD-104's) for the MPC's 1280x628 plugin area: the art library is Model-72's (github.com/sd88me/mpc-vst-model72,
 skin/make_skin.py), restyled as a Moogerfooger-style unit: a brushed aluminium face with black legends between walnut cheeks,
 with CA-72's pictures (skin/assets/: knobs, toggles, jacks, jewels, walnut, screws) and its typeface (URW Gothic).
 
@@ -27,17 +27,19 @@ INK = (236, 236, 230)     # white silkscreen on the black face
 DIM = (150, 150, 146)
 TITLE = (236, 236, 230)
 CHEEK = 40                # the oak cheeks' width
-PANEL = os.path.join(os.path.dirname(HERE), "build", "skin", "panel.png")
+REPO = os.path.dirname(os.path.dirname(HERE))
+PEDAL = os.path.basename(os.path.abspath(os.environ.get("PEDAL_DIR", "bbd104")))
+PANEL = os.path.join(REPO, "build", PEDAL, "skin", "panel.png")
 BLENDER_IMAGE = os.environ.get("BLENDER_IMAGE", "analogspice-blender")
 
 
 def render_panel(samples=96):
     """The case (black powder-coated face, oak cheeks) rendered by tools/blender/panel.py in Docker, at SS; again only when
     the Blender scripts are newer than the last render."""
-    root = os.path.dirname(HERE)
+    root = REPO
     scripts = [os.path.join(root, "tools", "blender", f) for f in ("panel.py", "common.py")]
     os.makedirs(os.path.dirname(PANEL), exist_ok=True)
-    spec = os.path.join(root, "build", "skin", "panel.json")
+    spec = os.path.join(os.path.dirname(PANEL), "panel.json")
     want = json.dumps({"size": [W, H], "cheek": CHEEK})
     same = os.path.exists(spec) and open(spec).read() == want
     if same and os.path.exists(PANEL) and all(os.path.getmtime(PANEL) > os.path.getmtime(f) for f in scripts):
@@ -47,7 +49,7 @@ def render_panel(samples=96):
     import subprocess
     cmd = ["docker", "run", "--rm", "-u", "%d:%d" % (os.getuid(), os.getgid()), "-e", "HOME=/tmp", "-v", root + ":/w", BLENDER_IMAGE,
            "blender", "-b", "--factory-startup", "--python-exit-code", "1", "-P", "/w/tools/blender/panel.py", "--",
-           "/w/build/skin/panel.json", "/w/build/skin/panel.png", str(samples), str(SS)]
+           "/w/build/%s/skin/panel.json" % PEDAL, "/w/build/%s/skin/panel.png" % PEDAL, str(samples), str(SS)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         sys.exit("Blender failed:\n" + r.stdout[-4000:] + r.stderr[-2000:])

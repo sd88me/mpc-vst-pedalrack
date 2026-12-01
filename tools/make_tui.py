@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BBD-104's native MPC skin: skins/TUI.json + skins/Q-Links.json + the PNGs they use (the MPC plugin SDK's TUI format).
+"""A pedal's native MPC skin (PEDAL_DIR=pedals/<slug>): skins/TUI.json + skins/Q-Links.json + the PNGs they use (the MPC plugin SDK's TUI format).
 Model-72's generator (github.com/sd88me/mpc-vst-model72, tools/make_tui.py), unchanged in method:
   * skin/make_skin.py draws the art (vst/art) and vst/layout.conf; the pages are built from that at the same places
     (y = layout y - 86, knob = 2r + 10 with its value under it);
@@ -9,7 +9,9 @@ Model-72's generator (github.com/sd88me/mpc-vst-model72, tools/make_tui.py), unc
 import json, os, re, shutil, sys
 from PIL import Image, ImageDraw
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("PEDAL_DIR") or sys.exit("set PEDAL_DIR to a pedal's folder (pedals/<slug>); build.sh does")
+ROOT = os.path.abspath(ROOT)
 OUT = os.path.join(ROOT, "skins")
 ART = os.path.join(ROOT, "vst", "art")
 LOCK = [l.strip() for l in open(os.path.join(ROOT, "vst", "params.lock")) if l.strip()]
@@ -19,7 +21,7 @@ FAV_MAX = int(re.search(r"kFavNameMax = (\d+)", GEN).group(1))
 FAV_SLOTS = int(re.search(r"kFavSlots = (\d+)", GEN).group(1))
 FACTORY = int(re.search(r"kFactory = (\d+)", open(os.path.join(ROOT, "src", "presets.h")).read()).group(1))
 Y_OFF = 86
-sys.path.insert(0, os.path.join(ROOT, "skin"))
+sys.path[:0] = [os.path.join(ROOT, "skin"), os.path.join(REPO, "common", "skin")]
 import make_skin as ms   # the panel's own drawing (wood, face, URW Gothic), for the PRESETS page
 import tabs as tb        # its label chips and section plates, so the notes read as labels
 
@@ -212,50 +214,8 @@ def widgets(spec, art):
     return kids, pos
 
 
-# Q-Link blocks of four (a block = one row of the 16 Q-Links, top row first), per tab, per sub-tab. Each block is a group printed
-# on the panel; its rectangle is drawn round its controls.
-QBLOCKS = {
-    "DELAY": [[
-        ["time", "feedback", "range"],                                  # DELAY
-        ["drive", "output", "mix"],                                     # LEVEL
-        ["lfo_wave", "lfo_rate", "lfo_amount"],                         # LFO
-        ["tap", "effect", "spillover"],                                 # the footswitches
-    ]],
-    "SYNC": [[
-        ["time_sync", "time_div"],
-        ["lfo_sync", "lfo_div"],
-        ["tap_target", "out_mode"],
-    ]],
-}
-_MODEL72_QBLOCKS = {
-    "OSCILLATORS": [[
-        ["tune", "glide", "mod_mix", "osc_mod"],                        # CONTROLLERS
-        ["osc1_range", "osc2_range", "osc3_range", "osc3_control"],     # RANGE column (+ OSC 3 CONTROL beside OSC 3)
-        ["osc2_frequency", "osc3_frequency"],                           # FREQUENCY column
-        ["osc1_waveform", "osc2_waveform", "osc3_waveform"],            # WAVEFORM column
-    ]],
-    "MIXER FILTER": [[                                                  # sub-tab 1: the filter and the loudness contour
-        ["filter_mode", "cutoff", "emphasis", "contour_amount"],        # FILTER MODE sits in the cutoff row
-        ["filter_attack", "filter_decay", "filter_sustain"],
-        ["loudness_attack", "loudness_decay", "loudness_sustain"],
-        (["filter_mod", "keyboard_control_1", "keyboard_control_2", "bass_comp"], {"y0": 216}),   # the switch column under it
-    ], [                                                                # sub-tab 2: the mixer, column by column
-        ["osc1_volume", "osc2_volume", "osc3_volume"],                  # volumes
-        ["osc1_on", "ext_on", "osc2_on", "noise_on"],                   # ON switches
-        ["patch", "ext_volume", "noise_volume", "noise_type"],          # PATCH, EXT and NOISE
-        ["osc3_on"],                                                    # OSC 3 ON, at the foot of the switches
-    ]],
-    "OUTPUT": [[
-        ["drive", "auto_gain", "volume", "a440"],                       # OUTPUT
-        ["mode", "voices", "entropy", "quality"],                       # VOICES
-        ["note_priority", "retrigger", "glide_on", "decay_on"],         # keyboard
-        ["midi_bend_range", "pitch_wheel", "mod_wheel"],                # CONTROLLER
-    ]],
-    "STEREO": [[
-        ["spread", "inner", "double"],
-        ["played_as", "placement"],
-    ]],
-}
+# Q-Link blocks of four come from the pedal's skin/tabs.py (tb.QBLOCKS).
+QBLOCKS = tb.QBLOCKS
 
 
 def qrect(keys, pos, edge=None):
@@ -303,8 +263,8 @@ def presets_page(fn):
     rows = [("PRESET MENU", "Pick one in the PRESET menu at the top of the screen: the %d factory presets, then your own (U01 to U%02d)." % (FACTORY, FAV_SLOTS)),
             ("+ SAVE PRESET", "Names the sound as it is now and adds it to the list. A name that is already there is overwritten."),
             ("- DELETE PRESET", "Removes the user preset that is picked. The factory presets cannot be deleted."),
-            ("STORED IN", "The plugin's folder (bbd104-presets.dat), shared by every project and every instance."),
-            ("A PRESET HOLDS", "The whole sound: not OUTPUT LEVEL, BYPASS or the OUTPUTS routing.")]
+            ("STORED IN", "The plugin's folder (%s), shared by every project and every instance." % tb.PRESET_FILE),
+            ("A PRESET HOLDS", tb.PRESET_HOLDS)]
     for i, (label, text) in enumerate(rows):
         tb.note_row(t, tb.X0 + 30, 340 + i * 48, label, text, lw)
     ms.age(t)
