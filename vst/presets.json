@@ -1,0 +1,202 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Slapback",
+   "values": {
+    "time": 3.27,
+    "feedback": 1.5,
+    "mix": 4.5
+   }
+  },
+  {
+   "name": "Stretching Tape",
+   "values": {
+    "time": 6,
+    "feedback": 5,
+    "lfo_wave": "TRIANGLE",
+    "lfo_rate": 2.5,
+    "lfo_amount": 1.2,
+    "mix": 4.5
+   }
+  },
+  {
+   "name": "Vibrolay",
+   "values": {
+    "time": 5,
+    "feedback": 4,
+    "lfo_wave": "TRIANGLE",
+    "lfo_rate": 5.6,
+    "lfo_amount": 1.6,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Stair Stepper",
+   "values": {
+    "range": "LONG",
+    "time": 5,
+    "feedback": 7,
+    "lfo_wave": "RAMP",
+    "lfo_rate": 3.2,
+    "lfo_amount": 3,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Square Root",
+   "values": {
+    "time": 4,
+    "feedback": 4,
+    "lfo_wave": "SQUARE",
+    "lfo_rate": 3.6,
+    "lfo_amount": 5,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Dub Echo",
+   "values": {
+    "range": "LONG",
+    "time": 6.71,
+    "feedback": 7,
+    "drive": 3.5,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Endless Loop",
+   "values": {
+    "range": "LONG",
+    "time": 6,
+    "feedback": 8.2,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Self Oscillation",
+   "values": {
+    "time": 3,
+    "feedback": 9.6,
+    "mix": 6
+   }
+  },
+  {
+   "name": "Doubler",
+   "values": {
+    "time": 0,
+    "feedback": 0,
+    "lfo_wave": "SINE",
+    "lfo_rate": 4.5,
+    "lfo_amount": 0.8,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Eighth Notes",
+   "values": {
+    "time_sync": "ON",
+    "time_div": "1/8",
+    "feedback": 4.5,
+    "mix": 4.5
+   }
+  },
+  {
+   "name": "Dotted Eighth",
+   "values": {
+    "time_sync": "ON",
+    "time_div": "1/8D",
+    "feedback": 5,
+    "mix": 4.5
+   }
+  },
+  {
+   "name": "Quarter Dub",
+   "values": {
+    "range": "LONG",
+    "time_sync": "ON",
+    "time_div": "1/4",
+    "feedback": 6.5,
+    "drive": 3,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Warped Vinyl",
+   "values": {
+    "time": 6,
+    "feedback": 5,
+    "lfo_wave": "SMOOTH",
+    "lfo_rate": 4.2,
+    "lfo_amount": 1.5,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Random Pitch",
+   "values": {
+    "time": 5,
+    "feedback": 5.5,
+    "lfo_wave": "S&H",
+    "lfo_rate": 5,
+    "lfo_amount": 4,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Driven Repeats",
+   "values": {
+    "time": 5,
+    "feedback": 5,
+    "drive": 7,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Dark Tail",
+   "values": {
+    "range": "LONG",
+    "time": 9,
+    "feedback": 6.5,
+    "mix": 4.5
+   }
+  },
+  {
+   "name": "Spillover Wash",
+   "values": {
+    "range": "LONG",
+    "time": 6.5,
+    "feedback": 7.2,
+    "spillover": "ON",
+    "mix": 6
+   }
+  },
+  {
+   "name": "Seasick",
+   "values": {
+    "range": "LONG",
+    "time": 4,
+    "feedback": 6,
+    "lfo_wave": "SINE",
+    "lfo_rate": 2,
+    "lfo_amount": 4,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Synced Wobble",
+   "values": {
+    "time": 5,
+    "feedback": 5,
+    "lfo_wave": "TRIANGLE",
+    "lfo_sync": "ON",
+    "lfo_div": "1/2",
+    "lfo_amount": 2,
+    "mix": 5
+   }
+  }
+ ]
+}

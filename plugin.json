@@ -1,0 +1,16 @@
+{
+  "name": "BBD-104",
+  "manufacturer": "sd88me",
+  "version": "1.0.0",
+  "kind": "effect",
+  "uid": "B104",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Delay",
+  "file32": "VST/bbd104-arm32.so",
+  "file64": "VST/bbd104-arm64.so",
+  "description": "A circuit-modelled bucket-brigade analog delay after the Moog MF-104 (Lemus nodal DK method): 40-800 ms, compander, LFO, tap tempo and sync.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-bbd104",
+  "license": "AGPL-3.0-only"
+}

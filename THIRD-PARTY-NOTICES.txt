@@ -1,0 +1,35 @@
+THIRD-PARTY NOTICES FOR BBD-104
+
+BBD-104 is free software under the GNU Affero General Public License, version 3 (LICENSE). Its source is at
+https://github.com/sd88me/mpc-vst-bbd104 (each release's tag is the corresponding source).
+
+Lemus (AGPL-3.0)
+  https://github.com/lemus-dev/lemus   commit 31dbe96, machines/rat/core
+  The nodal DK circuit solver (src/lemus/dk.h, dk.cpp) and the half-band oversampler (src/lemus/oversampler.h, .cpp),
+  from the ProCo RAT model. Modified for BBD-104: a linear voltage-controlled current source element (ideal op amp
+  stages) in the netlist, and 16-byte alignment of the oversampler's vector type. The circuit model of BBD-104
+  (src/engine.h) is BBD-104's own, built with them in the Lemus manner.
+
+CA-72 pictures (GPL-3.0-or-later)
+  Copyright (C) 2026 Idle Foundry Ltd.   https://github.com/idlefoundry/ca-72   commit 3f99076
+  skin/assets/*.png (knobs, pointer knob, toggles, jack, jewel, push button, walnut, screws), as drawn into the skin's
+  pictures. Combined with BBD-104 as the GNU GPL, section 13, and the GNU AGPL, section 13, allow.
+
+URW Gothic (AGPL-3.0 with a font exception)
+  (URW)++ Design & Development   skin/assets/URWGothic-*.otf, skin/assets/URW-LICENSE
+  The lettering baked into the skin's pictures.
+
+Model-72 and Acid-303 (sd88me)
+  https://github.com/sd88me/mpc-vst-model72, https://github.com/sd88me/mpc-vst-acid303
+  The skin's art library and TUI generator (skin/make_skin.py, tools/make_tui.py, tools/preview_tui.py) and the
+  preset / naming-keyboard front end (src/Bbd104Plugin.cpp, src/user_presets.h), adapted.
+
+MPC Plugin SDK (MIT)
+  Copyright (c) 2026 inMusic Brands, Inc.   https://github.com/inmusic-software/mpc-plugin-builder-sdk
+  The plugin framework (framework/mpc_plugin.h and the VST2 interface) compiled into the plugin.
+
+LLVM libc++ / libc++abi / libunwind (Apache-2.0 WITH LLVM-exception), statically linked by the zig toolchain.
+
+Trademarks: Moog, Moogerfooger and MF-104 are trademarks of Moog Music Inc.; "VST" is a trademark of Steinberg Media
+Technologies GmbH. The names only describe what is modelled. BBD-104 is not affiliated with or endorsed by Moog Music
+or the Lemus authors.
