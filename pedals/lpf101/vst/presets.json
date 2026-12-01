@@ -1,0 +1,139 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Lowpass Wah",
+   "values": {
+    "amount": 0,
+    "cutoff": 3,
+    "resonance": 5,
+    "poles": "2-POLE"
+   }
+  },
+  {
+   "name": "Stronger Wah",
+   "values": {
+    "amount": 0,
+    "cutoff": 3,
+    "resonance": 7,
+    "poles": "4-POLE"
+   }
+  },
+  {
+   "name": "Hyper-Punch",
+   "values": {
+    "amount": 6,
+    "cutoff": 4,
+    "resonance": 3,
+    "smooth": "FAST",
+    "poles": "2-POLE"
+   }
+  },
+  {
+   "name": "Screaming Wah",
+   "values": {
+    "amount": 6,
+    "cutoff": 3,
+    "resonance": 8.3,
+    "smooth": "SMOOTH",
+    "poles": "2-POLE"
+   }
+  },
+  {
+   "name": "Tuba-Wah",
+   "values": {
+    "amount": 5,
+    "cutoff": 2.5,
+    "resonance": 1,
+    "smooth": "SMOOTH",
+    "drive": 6
+   }
+  },
+  {
+   "name": "Overdrive Wah",
+   "values": {
+    "amount": 5,
+    "cutoff": 2.5,
+    "resonance": 6.5,
+    "smooth": "SMOOTH",
+    "drive": 7
+   }
+  },
+  {
+   "name": "Talking Lead",
+   "values": {
+    "amount": 7,
+    "cutoff": 4.5,
+    "resonance": 6.5,
+    "smooth": "SMOOTH",
+    "poles": "2-POLE"
+   }
+  },
+  {
+   "name": "Synth Drums",
+   "values": {
+    "amount": 8,
+    "cutoff": 3,
+    "resonance": 7,
+    "smooth": "FAST"
+   }
+  },
+  {
+   "name": "Whistling Drums",
+   "values": {
+    "amount": 8,
+    "cutoff": 2.5,
+    "resonance": 8,
+    "smooth": "SMOOTH"
+   }
+  },
+  {
+   "name": "Dark Lowpass",
+   "values": {
+    "amount": 0,
+    "cutoff": 4,
+    "resonance": 0
+   }
+  },
+  {
+   "name": "Bright 2-Pole",
+   "values": {
+    "amount": 0,
+    "cutoff": 6,
+    "resonance": 3,
+    "poles": "2-POLE"
+   }
+  },
+  {
+   "name": "Fat Half Mix",
+   "values": {
+    "amount": 2,
+    "cutoff": 3,
+    "resonance": 4,
+    "mix": 5,
+    "drive": 4
+   }
+  },
+  {
+   "name": "Drone at 500 Hz",
+   "values": {
+    "amount": 0,
+    "cutoff": 5,
+    "resonance": 9
+   }
+  },
+  {
+   "name": "Sub Thump",
+   "values": {
+    "amount": 4,
+    "cutoff": 1.5,
+    "resonance": 6,
+    "smooth": "FAST",
+    "drive": 3
+   }
+  }
+ ]
+}

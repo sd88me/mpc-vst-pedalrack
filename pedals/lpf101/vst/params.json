@@ -1,0 +1,83 @@
+{
+ "params": [
+  {
+   "key": "cutoff",
+   "name": "Cutoff",
+   "min": 0,
+   "max": 10,
+   "default": 4
+  },
+  {
+   "key": "resonance",
+   "name": "Resonance",
+   "min": 0,
+   "max": 10,
+   "default": 6
+  },
+  {
+   "key": "amount",
+   "name": "Env Amount",
+   "min": 0,
+   "max": 10,
+   "default": 6
+  },
+  {
+   "key": "mix",
+   "name": "Mix",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "drive",
+   "name": "Drive",
+   "min": 0,
+   "max": 10,
+   "default": 0
+  },
+  {
+   "key": "smooth",
+   "name": "Envelope",
+   "options": [
+    "FAST",
+    "SMOOTH"
+   ],
+   "default": "SMOOTH"
+  },
+  {
+   "key": "poles",
+   "name": "Mode",
+   "options": [
+    "2-POLE",
+    "4-POLE"
+   ],
+   "default": "4-POLE"
+  },
+  {
+   "key": "effect",
+   "name": "Effect",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  },
+  {
+   "key": "output",
+   "name": "Output",
+   "min": -24,
+   "max": 12,
+   "default": 0,
+   "unit": "dB"
+  },
+  {
+   "key": "channels",
+   "name": "Channels",
+   "options": [
+    "STEREO",
+    "MONO"
+   ],
+   "default": "STEREO"
+  }
+ ]
+}

@@ -43,7 +43,7 @@ static const param_t PARAMS[] = {
 
 enum {P_TIME = 0, P_FEEDBACK = 1, P_RANGE = 2, P_DRIVE = 3, P_OUTPUT = 4, P_MIX = 5, P_LFO_WAVE = 6, P_LFO_RATE = 7, P_LFO_AMOUNT = 8, P_EFFECT = 9, P_SPILLOVER = 10, P_TIME_SYNC = 11, P_TIME_DIV = 12, P_LFO_SYNC = 13, P_LFO_DIV = 14, P_TAP_TARGET = 15, P_OUT_MODE = 16};
 
-/* the front end's own, VST parameters NPARAMS .. NTOTAL - 1: TAP, the preset buttons and the naming keyboard */
+/* the front end's own, VST parameters NPARAMS .. NTOTAL - 1: TAP (if the pedal has one; else kTap = -1), the preset buttons and the naming keyboard */
 static const char *const kLocalKeys[] = {"tap", "fav_add", "fav_del", "fav_name", "kb_open", "kb_1", "kb_2", "kb_3", "kb_4", "kb_5", "kb_6", "kb_7", "kb_8", "kb_9", "kb_0", "kb_q", "kb_w", "kb_e", "kb_r", "kb_t", "kb_y", "kb_u", "kb_i", "kb_o", "kb_p", "kb_a", "kb_s", "kb_d", "kb_f", "kb_g", "kb_h", "kb_j", "kb_k", "kb_l", "kb_z", "kb_x", "kb_c", "kb_v", "kb_b", "kb_n", "kb_m", "kb_dash", "kb_space", "kb_bksp", "kb_shift", "kb_cancel", "kb_save"};
 static const char *const kLocalNames[] = {"Tap Tempo", "Save Preset", "Delete Preset", "Preset Name", "Keyboard", "Key 1", "Key 2", "Key 3", "Key 4", "Key 5", "Key 6", "Key 7", "Key 8", "Key 9", "Key 0", "Key Q", "Key W", "Key E", "Key R", "Key T", "Key Y", "Key U", "Key I", "Key O", "Key P", "Key A", "Key S", "Key D", "Key F", "Key G", "Key H", "Key J", "Key K", "Key L", "Key Z", "Key X", "Key C", "Key V", "Key B", "Key N", "Key M", "Key -", "Key Space", "Key Delete", "Key Shift", "Key Cancel", "Key Save"};
 #define NTOTAL 64

@@ -62,12 +62,12 @@ def main():
     out += ["};", "", "#define NPARAMS %d" % len(spec), ""]
     out += ["enum {%s};" % ", ".join("P_%s = %d" % (k.upper(), i) for i, k in enumerate(keys)), ""]
     index = {k: len(spec) + i for i, k in enumerate(local)}
-    out += ["/* the front end's own, VST parameters NPARAMS .. NTOTAL - 1: TAP, the preset buttons and the naming keyboard */",
+    out += ["/* the front end's own, VST parameters NPARAMS .. NTOTAL - 1: TAP (if the pedal has one; else kTap = -1), the preset buttons and the naming keyboard */",
             "static const char *const kLocalKeys[] = {%s};" % ", ".join(map(c_str, local)),
             "static const char *const kLocalNames[] = {%s};" % ", ".join(c_str(n) for _, n in LOCAL),
             "#define NTOTAL %d" % (len(spec) + len(LOCAL)),
             "static const int kTap = %d, kFavAdd = %d, kFavDel = %d, kFavName = %d, kKbOpen = %d, kKbFirst = %d, kKbCount = %d;" % (
-                index["tap"], index["fav_add"], index["fav_del"], index["fav_name"], index["kb_open"], index[KB_KEYS[0][0]], len(KB_KEYS)),
+                index.get("tap", -1), index["fav_add"], index["fav_del"], index["fav_name"], index["kb_open"], index[KB_KEYS[0][0]], len(KB_KEYS)),
             "static const int kFavSlots = %d, kFavNameMax = %d;" % (FAV_SLOTS, FAV_NAME_MAX),
             "/* the character keys from kKbFirst, in this order; then space, delete, shift, cancel, save */",
             "static const char kKbChars[] = %s;" % c_str(KB_CHARS),

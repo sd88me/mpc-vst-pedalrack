@@ -1,0 +1,16 @@
+{
+  "name": "LPF-101",
+  "manufacturer": "sd88me",
+  "version": "0.1.0",
+  "kind": "effect",
+  "uid": "L101",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Filter",
+  "file32": "VST/lpf101-arm32.so",
+  "file64": "VST/lpf101-arm64.so",
+  "description": "A circuit-modelled transistor-ladder lowpass filter with envelope follower after the Moog MF-101 (Lemus nodal method): 15 Hz - 12 kHz, 2/4-pole, self-oscillation, drive.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-bbd104",
+  "license": "AGPL-3.0-only"
+}
