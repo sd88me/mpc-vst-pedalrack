@@ -1,0 +1,115 @@
+{
+ "params": [
+  {
+   "key": "rate",
+   "name": "LFO Rate",
+   "min": 0,
+   "max": 10,
+   "default": 6.28
+  },
+  {
+   "key": "amount",
+   "name": "LFO Amount",
+   "min": 0,
+   "max": 10,
+   "default": 2
+  },
+  {
+   "key": "sweep",
+   "name": "Sweep",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "resonance",
+   "name": "Resonance",
+   "min": 0,
+   "max": 10,
+   "default": 0
+  },
+  {
+   "key": "drive",
+   "name": "Drive",
+   "min": 0,
+   "max": 10,
+   "default": 0
+  },
+  {
+   "key": "output",
+   "name": "Output Level",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "lfo_range",
+   "name": "LFO Range",
+   "options": [
+    "LO",
+    "HI"
+   ],
+   "default": "LO"
+  },
+  {
+   "key": "stages",
+   "name": "Stages",
+   "options": [
+    "6-STAGE",
+    "12-STAGE"
+   ],
+   "default": "6-STAGE"
+  },
+  {
+   "key": "effect",
+   "name": "Effect",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  },
+  {
+   "key": "outputs",
+   "name": "Outputs",
+   "options": [
+    "AUDIO",
+    "AUX",
+    "AUDIO | AUX",
+    "STEREO"
+   ],
+   "default": "AUDIO"
+  },
+  {
+   "key": "lfo_sync",
+   "name": "LFO Sync",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "OFF"
+  },
+  {
+   "key": "lfo_div",
+   "name": "LFO Division",
+   "options": [
+    "1/32",
+    "1/16T",
+    "1/16",
+    "1/8T",
+    "1/16D",
+    "1/8",
+    "1/4T",
+    "1/8D",
+    "1/4",
+    "1/2T",
+    "1/4D",
+    "1/2",
+    "1/1",
+    "2/1",
+    "4/1"
+   ],
+   "default": "1/1"
+  }
+ ]
+}

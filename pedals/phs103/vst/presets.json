@@ -1,0 +1,154 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Deep Phaser",
+   "values": {
+    "rate": 5.02,
+    "amount": 6.5,
+    "sweep": 5,
+    "resonance": 9,
+    "lfo_range": "LO",
+    "stages": "12-STAGE"
+   }
+  },
+  {
+   "name": "Rotating Speaker",
+   "values": {
+    "rate": 0.0,
+    "amount": 3,
+    "sweep": 3,
+    "resonance": 7,
+    "lfo_range": "HI",
+    "stages": "6-STAGE",
+    "outputs": "AUDIO | AUX"
+   }
+  },
+  {
+   "name": "Fast Rotor",
+   "values": {
+    "rate": 3.25,
+    "amount": 3,
+    "sweep": 3,
+    "resonance": 7,
+    "lfo_range": "HI",
+    "stages": "6-STAGE",
+    "outputs": "AUDIO | AUX"
+   }
+  },
+  {
+   "name": "Phase-Wah",
+   "values": {
+    "amount": 0,
+    "sweep": 2,
+    "resonance": 8,
+    "stages": "6-STAGE"
+   }
+  },
+  {
+   "name": "RingMod Phase",
+   "values": {
+    "rate": 10,
+    "amount": 2,
+    "sweep": 5,
+    "resonance": 8,
+    "lfo_range": "HI",
+    "stages": "12-STAGE"
+   }
+  },
+  {
+   "name": "Slow Swoosh",
+   "values": {
+    "rate": 3.77,
+    "amount": 8,
+    "sweep": 5,
+    "resonance": 5,
+    "stages": "12-STAGE"
+   }
+  },
+  {
+   "name": "Classic Six",
+   "values": {
+    "rate": 6.68,
+    "amount": 5,
+    "sweep": 4.5,
+    "resonance": 3
+   }
+  },
+  {
+   "name": "Vibrato Phase",
+   "values": {
+    "rate": 2.91,
+    "amount": 2.5,
+    "sweep": 6,
+    "resonance": 0,
+    "lfo_range": "HI"
+   }
+  },
+  {
+   "name": "Swirl Stereo",
+   "values": {
+    "rate": 4.5,
+    "amount": 6,
+    "sweep": 5,
+    "resonance": 6,
+    "stages": "12-STAGE",
+    "outputs": "AUDIO | AUX"
+   }
+  },
+  {
+   "name": "Comb Static",
+   "values": {
+    "amount": 0,
+    "sweep": 6.5,
+    "resonance": 10,
+    "stages": "12-STAGE"
+   }
+  },
+  {
+   "name": "Dual Stereo Sweep",
+   "values": {
+    "rate": 5.43,
+    "amount": 7,
+    "sweep": 5,
+    "resonance": 4,
+    "outputs": "STEREO"
+   }
+  },
+  {
+   "name": "Hollow Aux",
+   "values": {
+    "rate": 5.83,
+    "amount": 4,
+    "sweep": 5,
+    "resonance": 5,
+    "outputs": "AUX"
+   }
+  },
+  {
+   "name": "Driven Phaser",
+   "values": {
+    "rate": 6.16,
+    "amount": 5,
+    "sweep": 5,
+    "resonance": 6,
+    "drive": 6,
+    "stages": "12-STAGE"
+   }
+  },
+  {
+   "name": "Bar Sync Sweep",
+   "values": {
+    "amount": 7,
+    "sweep": 5,
+    "resonance": 6,
+    "stages": "12-STAGE",
+    "lfo_sync": "ON",
+    "lfo_div": "1/1"
+   }
+  }
+ ]
+}

@@ -323,6 +323,7 @@ DIALS = {
     "mf_time": ([(_tlog(v), s) for v, s in ((0.1, ".1"), (0.2, ".2"), (0.3, ".3"), (0.6, ".6"))], [0.0, 1.0] + [_tlog(v) for v in (0.1, 0.2, 0.3, 0.6)]),
     "mf_rate": ([(0, ".05"), (_rlog(0.8), ".8"), (_rlog(3), "3"), (_rlog(12), "12"), (1, "50")], lin(11)),
     "mf_cutoff": ([(0, "15"), (0.2, "60"), (0.4, "250"), (0.6, "1k"), (0.8, "4k"), (1, "12k")], lin(11)),   # LPF-101: an octave a division
+    "phs_rate": ([(math.log(v) / math.log(250), str(v)) for v in (1, 4, 16, 64, 250)], [math.log(v) / math.log(250) for v in (1, 2, 4, 8, 16, 32, 64, 125, 250)]),  # PHS-103: RATE's legend
     "trim_db": ([((v + 24) / 36, ("+" if v > 0 else "") + str(v)) for v in (-24, -12, 0, 12)], [(v + 24) / 36 for v in range(-24, 13, 6)]),
     "plain": ([], lin(11)),
     "drywet": ([(0, "DRY"), (1, "WET")], lin(11)),

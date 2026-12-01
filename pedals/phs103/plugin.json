@@ -1,0 +1,16 @@
+{
+  "name": "PHS-103",
+  "manufacturer": "sd88me",
+  "version": "0.1.0",
+  "kind": "effect",
+  "uid": "P103",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Modulation",
+  "file32": "VST/phs103-arm32.so",
+  "file64": "VST/phs103-arm64.so",
+  "description": "A circuit-modelled 6/12-stage OTA phaser with a 0.01-250 Hz LFO after the Moog MF-103 (Lemus nodal method): sweep, resonance, AUDIO and AUX outputs, tempo sync.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-bbd104",
+  "license": "AGPL-3.0-only"
+}
