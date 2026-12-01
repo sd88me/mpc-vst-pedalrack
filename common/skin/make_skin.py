@@ -322,6 +322,8 @@ def _rlog(v):   # LFO RATE's printed Hz (0.05-50 Hz, exponential)
 DIALS = {
     "mf_time": ([(_tlog(v), s) for v, s in ((0.1, ".1"), (0.2, ".2"), (0.3, ".3"), (0.6, ".6"))], [0.0, 1.0] + [_tlog(v) for v in (0.1, 0.2, 0.3, 0.6)]),
     "mf_rate": ([(0, ".05"), (_rlog(0.8), ".8"), (_rlog(3), "3"), (_rlog(12), "12"), (1, "50")], lin(11)),
+    "mf_cutoff": ([(0, "15"), (0.2, "60"), (0.4, "250"), (0.6, "1k"), (0.8, "4k"), (1, "12k")], lin(11)),   # LPF-101: an octave a division
+    "trim_db": ([((v + 24) / 36, ("+" if v > 0 else "") + str(v)) for v in (-24, -12, 0, 12)], [(v + 24) / 36 for v in range(-24, 13, 6)]),
     "plain": ([], lin(11)),
     "drywet": ([(0, "DRY"), (1, "WET")], lin(11)),
     "ends": ([(0, "0"), (1, "10")], lin(11)),
@@ -640,9 +642,11 @@ def render_controls(t, out, params, preview):
         elif k == "meter":
             out.add('meter cx=%d cy=%d w=%d h=%d key=%s strip=art/%s frames=%d' % (c["cx"], c["cy"] + Y_OFF, c["w"], c["h"], key, c["strip"], c["frames"]))
     prev.convert("RGB").save(os.path.join(preview, t.name.lower() + ".png"))
-    if t.name == "DELAY":
-        # the plugin browser's tile: the DELAY section with its knobs at the defaults, halved
-        prev.convert("RGB").crop((20, 30, 560, 250)).resize((270, 110), Image.LANCZOS).save(os.path.join(out.art, "tile.png"))
+    tile = os.path.join(out.art, "tile.png")
+    if not os.path.exists(tile):
+        # the plugin browser's tile: from the first tab (the pedal's tabs.TILE_BOX, else BBD-104's DELAY section), halved
+        import tabs
+        prev.convert("RGB").crop(getattr(tabs, "TILE_BOX", (20, 30, 560, 250))).resize((270, 110), Image.LANCZOS).save(tile)
     final_bg.save(os.path.join(out.art, t.name.lower().replace(" ", "_") + ".png"), optimize=True)
 
 
