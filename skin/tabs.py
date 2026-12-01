@@ -1,164 +1,186 @@
-"""BBD-104's tabs, laid out for the MPC's 1280x628 plugin area (screen pixels, y from the top of the plugin area; the walnut
-bands take the top and bottom 28 px). The DELAY tab is the whole hardware panel turned on its side: DELAY (TIME, RANGE,
-FEEDBACK), the level column (DRIVE, OUTPUT LEVEL, MIX), LFO (waveform, RATE, AMOUNT), and the two footswitches with their
-lamps; the SPILLOVER toggle sits beside BYPASS where the MF-104Z's spillover mod put it. SYNC holds what the MF-104M does
-from MIDI clock and the tap switch's hold."""
-import math
-
+"""BBD-104's tabs for the MPC's 1280x628 plugin area (screen pixels, y from the top of the plugin area), after photos of
+the MF-104M: a black face between oak cheeks (rendered in Blender, tools/blender/panel.py), white legends, the DELAY and
+LFO sections in white outlines under white title plates, the level column between them, the lamp row and the two
+footswitches below. The unit is portrait; here it is laid out landscape, in the hardware's left-to-right order, so each
+section is one Q-Link block. Every control is an existing picture (CA-72's knobs, pointer knob, toggles, rockers, jewel,
+jack and push button, via skin/make_skin.py): nothing is modelled again."""
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 import make_skin as m
 from make_skin import INK, SS, Tab, font
 
 K = m.add_knob
-WHITE = (240, 240, 236)
+BLACK = (14, 14, 14)
+FACE_X0, FACE_X1 = m.CHEEK, m.W - m.CHEEK
 
 
-def header(t, x0, x1, y, s):
-    """A black bar with the section's name reversed out, as the MF-104M prints DELAY and LFO."""
-    t.draw.rounded_rectangle((x0 * SS, (y - 15) * SS, x1 * SS, (y + 15) * SS), radius=4 * SS, fill=(20, 20, 20, 255))
-    t.text((x0 + x1) / 2, y + 1, s, 19, True, WHITE)
+def plate_box(t, x0, x1, y0, y1, title):
+    """A section: a white rounded outline whose top is a white plate with the title in black."""
+    d = t.draw
+    d.rounded_rectangle((x0 * SS, y0 * SS, x1 * SS, y1 * SS), radius=12 * SS, outline=INK + (255,), width=int(2.2 * SS))
+    d.rounded_rectangle((x0 * SS, y0 * SS, x1 * SS, (y0 + 34) * SS), radius=12 * SS, fill=INK + (255,))
+    d.rectangle((x0 * SS, (y0 + 16) * SS, x1 * SS, (y0 + 34) * SS), fill=INK + (255,))
+    t.text((x0 + x1) / 2, y0 + 18, title, 22, False, BLACK)
 
 
-def frame(t, x0, y0, x1, y1):
-    """A section's printed outline."""
-    t.draw.rounded_rectangle((x0 * SS, y0 * SS, x1 * SS, y1 * SS), radius=8 * SS, outline=(34, 34, 34, 255), width=2 * SS)
+def italic(t, x, y, s, size, bold=True, fill=INK, anchor="rm"):
+    """Sloped lettering (URW Gothic has no italic): the text drawn upright, then sheared."""
+    f = font(size, bold)
+    w, h = int(f.getlength(s)) + 8 * SS, int(size * SS * 1.6)
+    layer = Image.new("RGBA", (w + h, h), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text((h // 2, h // 2), s, font=f, fill=fill + (255,), anchor="lm")
+    k = 0.21
+    layer = layer.transform(layer.size, Image.AFFINE, (1, k, -k * h / 2, 0, 1, 0), resample=Image.BICUBIC)
+    px = x * SS - (layer.width - h // 2 if anchor[0] == "r" else h // 2)
+    t.hi.alpha_composite(layer, (int(px), int(y * SS - h / 2)))
 
 
-def lamp(colour, lit, d=22):
-    """A jewel lamp tinted to a colour, dark when not lit."""
+def lamp(colour, lit, d=20):
+    """A jewel lamp tinted to a colour: glowing when lit, a dark tinted dome when not."""
     im = m.asset("jewel").resize((d * SS, d * SS), Image.LANCZOS)
     a = im.getchannel("A")
     g = ImageOps.autocontrast(ImageOps.grayscale(im.convert("RGB")))
     if lit:
-        c = ImageOps.colorize(g, tuple(int(v * 0.35) for v in colour), tuple(min(255, int(v * 1.15) + 40) for v in colour), mid=colour)
+        c = ImageOps.colorize(g, tuple(int(v * 0.4) for v in colour), tuple(min(255, int(v * 0.6) + 110) for v in colour), mid=colour)
     else:
-        c = ImageOps.colorize(g, (10, 10, 10), tuple(int(v * 0.42) for v in colour), mid=tuple(int(v * 0.22) for v in colour))
+        c = ImageOps.colorize(g, (12, 12, 12), tuple(int(v * 0.55) for v in colour), mid=tuple(int(v * 0.25) for v in colour))
     c.putalpha(a)
-    if not lit:
-        return c
-    out = Image.new("RGBA", ((d + 20) * SS, (d + 20) * SS), (0, 0, 0, 0))
-    glow = Image.new("RGBA", out.size, (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse((4 * SS, 4 * SS, (d + 16) * SS, (d + 16) * SS), fill=colour + (150,))
-    out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5 * SS)))
-    out.alpha_composite(c, (10 * SS, 10 * SS))
+    out = Image.new("RGBA", ((d + 24) * SS, (d + 24) * SS), (0, 0, 0, 0))
+    if lit:
+        glow = Image.new("RGBA", out.size, (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((5 * SS, 5 * SS, (d + 19) * SS, (d + 19) * SS), fill=colour + (170,))
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6 * SS)))
+    # the chrome bezel round it
+    ImageDraw.Draw(out).ellipse((11 * SS, 11 * SS, (d + 13) * SS, (d + 13) * SS), outline=(110, 110, 108, 255), width=SS)
+    out.alpha_composite(c, (12 * SS, 12 * SS))
     return out
 
 
-def footswitch_sprite(lit, colour, size=150):
-    """A chrome stomp switch (the jack's nut and a domed cap) with its lamp above it."""
+def static_lamp(t, cx, cy, colour, name):
+    t.put(lamp(colour, False), cx, cy)
+    t.text(cx, cy + 24, name, 14, False, INK)
+
+
+def footswitch_sprite(size=118):
+    """A stomp switch from the jack picture (the nut) and the push button picture (the plunger) in chrome."""
     s = size * SS
     im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    cx, cy, r = s // 2, int(s * 0.62), int(s * 0.27)
-    im.alpha_composite(m.shadow(im.size, (cx - r, cy - r, cx + r, cy + r), 4, 150, (0, 4)))
+    cx = cy = s // 2
+    r = int(s * 0.40)
+    im.alpha_composite(m.shadow(im.size, (cx - r, cy - r, cx + r, cy + r), 4, 190, (2, 5)))
     nut = m.asset("jack").resize((2 * r, 2 * r), Image.LANCZOS)
     im.alpha_composite(nut, (cx - r, cy - r))
-    cap = m.asset("button").resize((int(1.15 * r), int(1.15 * r)), Image.LANCZOS)
+    cap = m.asset("button").resize((int(0.95 * r), int(0.95 * r)), Image.LANCZOS)
     g = ImageOps.autocontrast(ImageOps.grayscale(cap.convert("RGB")))
-    chrome = ImageOps.colorize(g, (60, 62, 66), (250, 251, 253), mid=(170, 172, 176))
-    chrome.putalpha(cap.getchannel("A"))
+    chrome = ImageOps.colorize(g, (50, 52, 56), (252, 252, 254), mid=(160, 162, 166))
+    mask = Image.new("L", cap.size, 0)   # a round plunger: the square cap cut to a disc
+    ImageDraw.Draw(mask).ellipse((int(cap.width * 0.12), int(cap.height * 0.12), int(cap.width * 0.88), int(cap.height * 0.88)), fill=255)
+    chrome.putalpha(ImageOps.invert(ImageOps.invert(mask)).filter(ImageFilter.GaussianBlur(SS)))
     im.alpha_composite(chrome, (cx - chrome.width // 2, cy - chrome.height // 2))
-    lp = lamp(colour, lit)
-    im.alpha_composite(lp, (cx - lp.width // 2, int(s * 0.16) - lp.height // 2))
     return im
 
 
-def footswitch(t, key, cx, cy, name, colour_on, colour_off=None):
-    """A footswitch with its lamp: an on/off pair (the lamp lit in colour_on, or colour_off when off)."""
-    size = 150
+def footswitch(t, key, cx, cy, name, size=118):
+    """The switch and its name; one picture for both states (its lamp is in the lamp row)."""
+    spr = footswitch_sprite(size)
+    t.text(cx - size / 2 - 14, cy, name, 18, True, INK, "rm")
+    t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=size, h=size, draw=lambda st: spr))
+
+
+def bypass_lamp(t, cx, cy, name):
+    """The BYPASS lamp follows the effect switch: red when bypassed, green when on."""
+    t.text(cx, cy + 24, name, 14, False, INK)
+    t.controls.append(dict(kind="picture", key="effect", cx=cx, cy=cy, w=46, h=46, n=2,
+                           draw=lambda i: lamp((70, 235, 90) if i else (240, 50, 40), True)))
+
+
+def slide(t, key, cx, cy, left, right, w=124, h=44):
+    """SHORT / LONG: a white slider cap (the ivory rocker picture) in a black slot, at one end or the other."""
+    cap = m.rocker_img("ivory", True, int(w * 0.5))
+    gp = 9 * SS   # the margin the rocker picture carries round its cap
+    cap = cap.crop((gp, gp, cap.width - gp, cap.height - gp))
+    cap = cap.resize((int(w * 0.5 * SS), int((h - 8) * SS)), Image.LANCZOS)
+    t.text(cx - w / 4, cy - h / 2 - 14, left, 14, False, INK)
+    t.text(cx + w / 4, cy - h / 2 - 14, right, 14, False, INK)
 
     def draw(st):
-        return footswitch_sprite(True if (st or colour_off) else False, colour_on if st else (colour_off or colour_on), size)
+        im = Image.new("RGBA", ((w + 12) * SS, (h + 12) * SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((6 * SS, 6 * SS, (w + 6) * SS, (h + 6) * SS), radius=3 * SS, fill=(6, 6, 6, 255), outline=(60, 60, 58, 255), width=SS)
+        x = (6 + 2) * SS if not st else (6 + w - 2) * SS - cap.width
+        im.alpha_composite(m.shadow(im.size, (x, 10 * SS, x + cap.width, 10 * SS + cap.height), 2, 200, (1, 2), False))
+        im.alpha_composite(cap, (x, 10 * SS))
+        return im
 
-    t.text(cx, cy + size * 0.5 + 6, name, 16, True, INK)
-    t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=size, h=size, draw=draw))
+    t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=w + 12, h=h + 12, draw=draw))
 
 
-def toggle(t, key, cx, cy, left, right, name=None, vertical=False):
-    """A bat-handle mini toggle between two printed positions (left/right, or up/down)."""
-    w = 40
-    rot = 0 if vertical else 90
-    # horizontal: the bat to the left = 0 (the up picture turned); vertical: the bat up = 1
-    so, sn = (m.toggle_sprite("down", w, 0), m.toggle_sprite("up", w, 0)) if vertical else (m.toggle_sprite("up", w, rot), m.toggle_sprite("down", w, rot))
-    if vertical:
-        t.text(cx, cy - 52, left, 13, True, INK)
-        t.text(cx, cy + 52, right, 13, True, INK)
-    else:
-        t.text(cx - 58, cy, left, 13, True, INK, "rm")
-        t.text(cx + 58, cy, right, 13, True, INK, "lm")
-    if name:
-        t.text(cx, cy - (76 if vertical else 40), name, 15, True, INK)
+def toggle(t, key, cx, cy, top, bottom, name):
+    """A bat-handle mini toggle (CA-72's), up = 1."""
+    so, sn = m.toggle_sprite("down", 40), m.toggle_sprite("up", 40)
+    t.text(cx, cy - 76, name, 17, True, INK)
+    t.text(cx, cy - 52, top, 13, False, INK)
+    t.text(cx, cy + 52, bottom, 13, False, INK)
     cw, ch = m.even(max(so.width, sn.width) / SS) + 12, m.even(max(so.height, sn.height) / SS) + 12
-    # the bushing's nut, under the bat in both positions
-    t.hi.alpha_composite(m.shadow(t.hi.size, ((cx - 15) * SS, (cy - 15) * SS, (cx + 15) * SS, (cy + 15) * SS), 3, 120))
+    t.hi.alpha_composite(m.shadow(t.hi.size, ((cx - 15) * SS, (cy - 15) * SS, (cx + 15) * SS, (cy + 15) * SS), 3, 170))
     t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=cw, h=ch, draw=lambda st: sn if st else so))
 
 
-def wordmark(t, cx, cy):
-    t.text(cx, cy - 14, "BBD-104", 40, True, INK)
-    t.text(cx, cy + 22, "ANALOG  DELAY", 15, True, m.DIM)
-    t.text(cx, cy + 42, "BUCKET BRIGADE  •  CIRCUIT MODEL", 11, False, m.DIM)
+def nameplate(t):
+    t.text(90, 46, "sd88me", 34, True, INK, "lm")
+    italic(t, 1190, 38, "BBD-104", 26, True)
+    italic(t, 1190, 62, "ANALOG DELAY", 16, True)
 
 
 def delay_tab(params, out):
-    t = Tab("DELAY", ["time", "feedback", "range", "drive", "output", "mix", "lfo_wave", "lfo_rate", "lfo_amount", "tap", "effect",
-                      "spillover"], silver=("l", "r"))
-    # DELAY: TIME, FEEDBACK, RANGE
-    frame(t, 30, 40, 476, 430)
-    header(t, 30, 476, 58, "DELAY")
-    K(t, "time", 140, 210, 58, "mf_time", "TIME", kind="big", ring=82, bw=140, vs=17)
-    K(t, "feedback", 360, 210, 50, "ten", "FEEDBACK", ring=72, bw=130, vs=17)
-    toggle(t, "range", 250, 370, "SHORT", "LONG", "RANGE")
-    # the level column
-    frame(t, 490, 40, 780, 430)
-    header(t, 490, 780, 58, "LEVEL")
-    K(t, "drive", 570, 168, 38, "plain", "DRIVE", ring=56, bw=112, vs=15)
-    K(t, "output", 700, 168, 38, "plain", "OUTPUT LEVEL", ring=56, bw=112, vs=15)
-    K(t, "mix", 635, 330, 38, "plain", "MIX", ring=56, bw=112, vs=15)
-    t.text(635 - 74, 330 + 28, "DRY", 11, True, m.DIM)
-    t.text(635 + 74, 330 + 28, "WET", 11, True, m.DIM)
-    # LFO: waveform, RATE, AMOUNT
-    frame(t, 794, 40, 1250, 430)
-    header(t, 794, 1250, 58, "LFO")
-    m.add_selector(t, "lfo_wave", 880, 210, 36, ["sine", "tri", "sq", "rev", "saw", "sh", "smooth"], None)
-    t.text(880, 210 + 78, "WAVE", 15, True, INK)
-    K(t, "lfo_rate", 1030, 210, 46, "mf_rate", "RATE", ring=68, bw=130, vs=17)
-    K(t, "lfo_amount", 1170, 210, 40, "ten", "AMOUNT", ring=60, bw=112, vs=15)
-    # the footswitches, the spillover toggle, the name
-    footswitch(t, "tap", 230, 498, "TAP TEMPO", (80, 230, 90))
-    footswitch(t, "effect", 1000, 498, "BYPASS", (80, 230, 90), (235, 50, 40))
-    toggle(t, "spillover", 1160, 498, "", "", "SPILLOVER", vertical=True)
-    t.text(1160, 498 - 52, "ON", 12, True, INK)
-    t.text(1160, 498 + 52, "OFF", 12, True, INK)
-    wordmark(t, 620, 500)
+    t = Tab("DELAY", ["time", "range", "feedback", "drive", "output", "mix", "lfo_wave", "lfo_rate", "lfo_amount", "tap", "effect",
+                      "spillover"])
+    nameplate(t)
+    plate_box(t, 84, 556, 82, 440, "DELAY")
+    K(t, "time", 182, 268, 54, "mf_time", "TIME", kind="big", ring=76, bw=140, vs=17)
+    slide(t, "range", 317, 404, "SHORT", "LONG")
+    K(t, "feedback", 452, 268, 46, "ten", "FEEDBACK", ring=66, bw=124, vs=17)
+    # the level column between the sections, no outline (as the hardware)
+    K(t, "drive", 640, 152, 32, "none", "DRIVE", ring=50, bw=100, vs=0)
+    K(t, "output", 640, 282, 32, "none", "OUTPUT\nLEVEL", ring=50, bw=100, vs=0)
+    K(t, "mix", 640, 404, 32, "none", "MIX", ring=50, bw=100, vs=0)
+    plate_box(t, 724, 1196, 82, 440, "LFO")
+    m.add_selector(t, "lfo_wave", 812, 268, 40, ["sine", "tri", "sq", "rev", "saw", "sh", "smooth"], None)
+    t.text(812, 268 + 82, "WAVE", 15, False, INK)
+    K(t, "lfo_rate", 968, 268, 46, "mf_rate", "RATE", ring=66, bw=124, vs=17)
+    K(t, "lfo_amount", 1118, 268, 46, "ten", "AMOUNT", ring=66, bw=124, vs=17)
+    static_lamp(t, 912, 176, (240, 50, 40), "")
+    t.line(912, 186, 912, 196, 2)
+    t.line(912, 196, 930, 196, 2)
+    # the lamp row, the footswitches, the spillover toggle
+    static_lamp(t, 330, 466, (240, 50, 40), "TIME")
+    static_lamp(t, 640, 466, (240, 200, 40), "LEVEL")
+    bypass_lamp(t, 950, 466, "BYPASS")
+    footswitch(t, "tap", 330, 556, "TAP TEMPO")
+    footswitch(t, "effect", 950, 556, "BYPASS")
+    toggle(t, "spillover", 1130, 548, "ON", "OFF", "SPILL")
+    t.text(640, 556, "BUCKET BRIGADE ANALOG DELAY", 13, False, m.DIM)
+    t.text(640, 576, "circuit model", 12, False, m.DIM)
     return t
 
 
 def sync_tab(params, out):
-    t = Tab("SYNC", ["time_sync", "time_div", "lfo_sync", "lfo_div", "tap_target", "out_mode"], silver=("l", "r"))
-    for x0, x1, name in ((30, 420, "TIME SYNC"), (436, 826, "LFO SYNC"), (842, 1250, "TAP  &  OUTPUTS")):
-        frame(t, x0, 40, x1, 380)
-        header(t, x0, x1, 58, name)
-    toggle(t, "time_sync", 120, 230, "", "", "SYNC", vertical=True)
-    t.text(120, 230 - 52, "ON", 12, True, INK)
-    t.text(120, 230 + 52, "OFF", 12, True, INK)
-    K(t, "time_div", 300, 220, 46, "plain", "DIVISION", ring=66, bw=150, vs=20)
-    toggle(t, "lfo_sync", 526, 230, "", "", "SYNC", vertical=True)
-    t.text(526, 230 - 52, "ON", 12, True, INK)
-    t.text(526, 230 + 52, "OFF", 12, True, INK)
-    K(t, "lfo_div", 706, 220, 46, "plain", "DIVISION", ring=66, bw=150, vs=20)
-    toggle(t, "tap_target", 960, 230, "", "", "TAP SETS", vertical=True)
-    t.text(960, 230 - 52, "LFO", 12, True, INK)
-    t.text(960, 230 + 52, "TIME", 12, True, INK)
-    toggle(t, "out_mode", 1140, 230, "", "", "OUTPUTS", vertical=True)
-    t.text(1140, 230 - 52, "SPLIT", 12, True, INK)
-    t.text(1140, 230 + 52, "MIX", 12, True, INK)
+    t = Tab("SYNC", ["time_sync", "time_div", "lfo_sync", "lfo_div", "tap_target", "out_mode"])
+    nameplate(t)
+    for x0, x1, name in ((84, 456, "TIME SYNC"), (468, 840, "LFO SYNC"), (852, 1196, "TAP & OUTPUTS")):
+        plate_box(t, x0, x1, 82, 400, name)
+    toggle(t, "time_sync", 170, 250, "ON", "OFF", "SYNC")
+    K(t, "time_div", 340, 240, 46, "none", "DIVISION", ring=66, bw=150, vs=20)
+    toggle(t, "lfo_sync", 554, 250, "ON", "OFF", "SYNC")
+    K(t, "lfo_div", 724, 240, 46, "none", "DIVISION", ring=66, bw=150, vs=20)
+    toggle(t, "tap_target", 940, 250, "LFO", "TIME", "TAP SETS")
+    toggle(t, "out_mode", 1110, 250, "SPLIT", "MIX", "OUTPUTS")
     notes = ["SYNC follows the MPC's tempo: TIME to the division (within an octave of its range), the LFO to its bar position.",
              "TAP TEMPO: three taps in quarter notes set TIME (or the LFO); turning the knob gives it back.",
-             "OUTPUTS: MIX = the mix on both sides; SPLIT = mix out on the left, the delay alone on the right.",
+             "OUTPUTS: MIX = the mix on both sides; SPLIT = the mix on the left, the delay alone on the right.",
              "MIDI CC (as the MF-104M): 7 OUTPUT, 12 TIME, 13 FEEDBACK, 14 MIX, 15 RATE, 16 AMOUNT, 102 WAVE, 86 RANGE, 80 BYPASS."]
     for i, s in enumerate(notes):
-        t.text(640, 432 + i * 34, s, 15, False, m.DIM)
+        t.text(640, 444 + i * 34, s, 15, False, m.DIM)
     return t
 
 

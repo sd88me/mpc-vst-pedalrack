@@ -23,9 +23,31 @@ SS = 2
 W, H = 1280, 628
 WOOD = 28
 Y_OFF = 86          # layout y = plugin y + 86 (Force Shadow's)
-INK = (22, 22, 22)        # black silkscreen on the aluminium
-DIM = (82, 82, 82)
-TITLE = (22, 22, 22)
+INK = (236, 236, 230)     # white silkscreen on the black face
+DIM = (150, 150, 146)
+TITLE = (236, 236, 230)
+CHEEK = 46                # the oak cheeks' width
+PANEL = os.path.join(os.path.dirname(HERE), "build", "skin", "panel.png")
+BLENDER_IMAGE = os.environ.get("BLENDER_IMAGE", "analogspice-blender")
+
+
+def render_panel(samples=96):
+    """The case (black powder-coated face, oak cheeks) rendered by tools/blender/panel.py in Docker, at SS; again only when
+    the Blender scripts are newer than the last render."""
+    root = os.path.dirname(HERE)
+    scripts = [os.path.join(root, "tools", "blender", f) for f in ("panel.py", "common.py")]
+    if os.path.exists(PANEL) and all(os.path.getmtime(PANEL) > os.path.getmtime(f) for f in scripts):
+        return
+    os.makedirs(os.path.dirname(PANEL), exist_ok=True)
+    with open(os.path.join(root, "build", "skin", "panel.json"), "w") as f:
+        json.dump({"size": [W, H], "cheek": CHEEK}, f)
+    import subprocess
+    cmd = ["docker", "run", "--rm", "-u", "%d:%d" % (os.getuid(), os.getgid()), "-e", "HOME=/tmp", "-v", root + ":/w", BLENDER_IMAGE,
+           "blender", "-b", "--factory-startup", "--python-exit-code", "1", "-P", "/w/tools/blender/panel.py", "--",
+           "/w/build/skin/panel.json", "/w/build/skin/panel.png", str(samples), str(SS)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit("Blender failed:\n" + r.stdout[-4000:] + r.stderr[-2000:])
 FRAMES = 64
 
 
@@ -161,13 +183,24 @@ class Tab:
         self.name = name
         self.qlinks = qlinks
         self.silver = silver            # "l", "r"
-        self.hi = alu_face(W * SS, H * SS).convert("RGBA")
+        render_panel()
+        self.hi = Image.open(PANEL).convert("RGBA")
         self.controls = []              # things that need frames
         self.lines = []                 # layout lines (no frames)
         self.extra_layers = []
-        self._wood_and_ends()
+        self._screws()
 
     # -- frame
+    def _screws(self):
+        """Black pan-head screws down the face beside each cheek, as the hardware's."""
+        scr = asset("screw").resize((14 * SS, 14 * SS), Image.LANCZOS)
+        g = ImageOps.grayscale(scr.convert("RGB")).point(lambda v: int(v * 0.42))
+        dark = Image.merge("RGBA", (g, g, g, scr.getchannel("A")))
+        for x in (CHEEK + 16, W - CHEEK - 16):
+            for y in (24, H // 2, H - 24):
+                self.hi.alpha_composite(shadow(self.hi.size, ((x - 7) * SS, (y - 7) * SS, (x + 7) * SS, (y + 7) * SS), 2, 160, (1, 2)))
+                self.hi.alpha_composite(dark, ((x - 7) * SS, (y - 7) * SS))
+
     def _wood_and_ends(self):
         w, h = W * SS, H * SS
         top = walnut_strip(w, WOOD * SS, 250)
@@ -285,6 +318,7 @@ DIALS = {
     "mf_time": ([(_tlog(v), s) for v, s in ((0.1, ".1"), (0.2, ".2"), (0.3, ".3"), (0.6, ".6"))], [0.0, 1.0] + [_tlog(v) for v in (0.1, 0.2, 0.3, 0.6)]),
     "mf_rate": ([(0, ".05"), (_rlog(0.8), ".8"), (_rlog(3), "3"), (_rlog(12), "12"), (1, "50")], lin(11)),
     "plain": ([], lin(11)),
+    "none": ([], []),
     # each: (labels [(fraction, text)], minor fractions)
     "ten": ([(i / 10, str(i)) for i in range(0, 11, 2)], lin(11)),
     "tune": ([(i / 4, str(i - 2)) for i in range(5)], lin(5)),
@@ -481,6 +515,20 @@ def render_controls(t, out, params, preview):
             out.save(strip_from(frames, w, h), key + ".png")
             prev.alpha_composite(frames[0].convert("RGBA"), (int(c["cx"] - w / 2), int(c["cy"] - h / 2)))
             out.add('slider_v cx=%d cy=%d w=%d h=%d label="" key=%s strip=art/%s.png frames=%d ns=0 vs=0' % (c["cx"], c["cy"] + Y_OFF, w, h, key, key, n))
+        elif k == "picture":
+            # display only: one picture per value of its parameter (a lamp that follows a switch), no touch area
+            files = []
+            for i in range(c["n"]):
+                bgc = crop_hi(t, c["cx"], c["cy"], c["w"], c["h"])
+                spr = c["draw"](i)
+                bgc.alpha_composite(spr, ((bgc.width - spr.width) // 2, (bgc.height - spr.height) // 2))
+                f = to_rgb_final(bgc, c["w"], c["h"])
+                name = "%s_lamp_%d.png" % (key, i)
+                out.save(f, name)
+                files.append("art/" + name)
+                if i == int(round(default_norm(params, key) * (c["n"] - 1))):
+                    prev.alpha_composite(f.convert("RGBA"), (int(c["cx"] - c["w"] / 2), int(c["cy"] - c["h"] / 2)))
+            out.add('picture x=%d y=%d w=%d h=%d key=%s files="%s"' % (c["cx"] - c["w"] // 2, c["cy"] - c["h"] // 2 + Y_OFF, c["w"], c["h"], key, ",".join(files)))
         elif k == "options":
             # a bank of tabs: one picture an option (that option lit), under clear segments that pick it
             files = []

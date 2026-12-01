@@ -6,6 +6,9 @@
   delete), skin (DELAY, SYNC, PRESETS tabs). `./build.sh test`: engine 27 checks, host test 125 checks (ASan/UBSan), TSan
   thread pass, SDK host_sim PASS (its silent-input WARN is the delay's own tail). `./build.sh`: arm32 (glibc 2.29) and
   arm64 built, SDK validator 0 errors 0 warnings. x86 desktop CPU: about 1.4 % of a 2.9 ms block (host_sim).
+- 2026-12-01 (offline): skin redone after photos of the MF-104M (black face, white legends and title plates, oak cheeks,
+  lamp row, chrome footswitches); the case rendered in Blender (tools/blender/panel.py), the controls the existing CA-72
+  pictures (the user asked not to model assets that exist). Validator clean, no touch overlaps.
 - Not yet on a device.
 
 ## Open

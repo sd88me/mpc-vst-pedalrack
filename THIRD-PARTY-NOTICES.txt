@@ -12,7 +12,7 @@ Lemus (AGPL-3.0)
 
 CA-72 pictures (GPL-3.0-or-later)
   Copyright (C) 2026 Idle Foundry Ltd.   https://github.com/idlefoundry/ca-72   commit 3f99076
-  skin/assets/*.png (knobs, pointer knob, toggles, jack, jewel, push button, walnut, screws), as drawn into the skin's
+  skin/assets/*.png (knobs, pointer knob, toggles, rockers, jack, jewel, push button, screws), as drawn into the skin's
   pictures. Combined with BBD-104 as the GNU GPL, section 13, and the GNU AGPL, section 13, allow.
 
 URW Gothic (AGPL-3.0 with a font exception)

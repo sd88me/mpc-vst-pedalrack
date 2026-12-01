@@ -54,7 +54,12 @@ shared by every project and instance. A preset holds the sound: not OUTPUT LEVEL
 
 Needs the MPC plugin builder (`MPC_SDK`, default `~/mpc-plugin-builder-sdk`), zig 0.14, g++, Python 3 with Pillow.
 The skin is generated: `python3 tools/make_tui.py` (art: `skin/make_skin.py` + `skin/tabs.py`), previews with
-`python3 tools/preview_tui.py [kb=1]` into `docs/skin-preview/`.
+`python3 tools/preview_tui.py [kb=1]` into `docs/skin-preview/`. The look follows photos of the MF-104M: the case (black
+powder-coated face, oiled oak cheeks) is rendered in Blender (`tools/blender/panel.py`, Cycles, in Docker: the image from
+mpc-vst-acid303's `tools/blender/Dockerfile`, named by `BLENDER_IMAGE`, default `analogspice-blender`), re-rendered only when
+the Blender scripts change. The controls are not modelled again: they are the existing CA-72 pictures (knobs, pointer knob,
+toggles, ivory rocker as the SHORT / LONG slider, jewel lamps, jack and push button as the footswitches, screws), laid on the
+render with their shadows. The silkscreen is drawn in URW Gothic; no maker's logos are reproduced.
 
 ## Install
 
