@@ -9,6 +9,9 @@ T=build/test; mkdir -p "$T"
 ENG=(src/lemus/dk.cpp src/lemus/oversampler.cpp)
 g++ -std=c++17 -O3 -ffast-math -fno-finite-math-only -Wall -Wextra -Isrc -o "$T/engine_test" tests/engine_test.cpp "${ENG[@]}"
 "$T/engine_test"
+# the faster engine against the one it replaced (tests/engine_ref.h): same sound, bypass identical
+g++ -std=c++17 -O3 -ffast-math -fno-finite-math-only -Wall -Wextra -Wno-dangling-reference -Isrc -Itests -o "$T/engine_compare" tests/engine_compare.cpp "${ENG[@]}"
+"$T/engine_compare"
 SRC=(src/Bbd104Plugin.cpp "${ENG[@]}" tests/host_test.cpp)
 FLAGS=(-std=c++17 -g -pthread -Wall -Wextra -DBB_TEST -I"$SDK/framework" -Isrc)
 # MPC_PLUGIN_FOLDER: the user presets file lands in $T.

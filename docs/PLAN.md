@@ -17,6 +17,15 @@
   NOT yet checked on a device: audio (no source in the test project), CPU (audio idle during the check), TAP TEMPO from the
   footswitch, SYNC to the MPC tempo, MIDI CCs. The Force (3.9.1, armv7) was unreachable.
 
+- 2026-12-01 (offline): efficiency pass on the engine, about 30 % less CPU while running (x86, best of 7: mono 2.32 -> 1.57 %,
+  stereo 2.75 -> 1.87 %) and bypass (no spillover) 2.26 -> 0.04 %: (1) bypassed, faded out, no spillover: the circuit sleeps and the
+  input goes straight through (bit-identical), the line starts empty on wake; (2) the spillover tail's two down-samplers only run
+  in spillover; (3) the LFO sine and the clock's exp2 at control rate (every 8 circuit samples, sine at the segment middle, the
+  other waves every sample); (4) the Sallen-Key filters as biquad cascades of the same netlist response (the Lemus DK solver stays
+  for the drive stage). `tests/engine_compare.cpp` holds it to the frozen old engine (`tests/engine_ref.h`, commit 6800985):
+  no LFO -100 dB or better, LFO -45..-55 dB (a ~1 us shift in the echo time), spillover tail -145 dB, bypass identical.
+  Not done: sleeping when silent, running everything but the drive stage at the host rate, float on armv7 (measure the Force first).
+
 ## Open
 - Device: the Live III beta is installed (above). Still to do: put audio through it (a sampler or a loop in front) and look at
   the echo, drive and feedback by ear; CPU on the Live III with audio running; TAP counts one tap per press; the value text under

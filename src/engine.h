@@ -101,37 +101,26 @@ inline double knee(double x, double& slope)
     return std::copysign(k + (1 - k) * t, x);
 }
 
-// A linear circuit compiled to state space: z' = A z + B u, y = Do z + Eo u (one input, one output).
-struct Linear
+// A cascade of second-order sections (transposed direct form II): the Sallen-Key stages below, each one's transfer function
+// 1 / (s^2 R1 R2 Cf Cg + s Cg (R1 + R2) + 1) taken through the same trapezoidal rule the DK solver uses (s = 2/T (1 - z^-1) /
+// (1 + z^-1)), so the response is the netlist's own; five multiplies a section instead of a dense 6 x 6 state update.
+struct Biquads
 {
-    static constexpr int N = 8;
-    int nz = 0;
-    double A[N][N]{}, B[N]{}, Do[N]{}, Eo = 0, z[N]{};
+    static constexpr int N = 3;
+    int n = 0;
+    double b0[N]{}, b1[N]{}, b2[N]{}, a1[N]{}, a2[N]{}, z1[N]{}, z2[N]{};
 
-    void load(const rat::DKMatrices& m)
+    void reset() { std::memset(z1, 0, sizeof z1); std::memset(z2, 0, sizeof z2); }
+    double run(double x)
     {
-        nz = m.nz;
-        for (int r = 0; r < nz; ++r)
+        for (int k = 0; k < n; ++k)
         {
-            for (int c = 0; c < nz; ++c) A[r][c] = m.A[r][c];
-            B[r] = m.B[r][0];
-            Do[r] = m.Do[0][r];
+            const double y = b0[k] * x + z1[k];
+            z1[k] = b1[k] * x - a1[k] * y + z2[k];
+            z2[k] = b2[k] * x - a2[k] * y;
+            x = y;
         }
-        Eo = m.Eo[0][0];
-    }
-    void reset() { std::memset(z, 0, sizeof z); }
-    double run(double u)
-    {
-        double y = Eo * u, nzv[N];
-        for (int r = 0; r < nz; ++r)
-        {
-            y += Do[r] * z[r];
-            double s = B[r] * u;
-            for (int c = 0; c < nz; ++c) s += A[r][c] * z[c];
-            nzv[r] = s;
-        }
-        std::memcpy(z, nzv, sizeof(double) * (size_t)nz);
-        return y;
+        return x;
     }
 };
 
@@ -143,26 +132,21 @@ static const SK kPreLong[3] = {{22e3, 47e3, 27e-9, 560e-12}, {22e3, 47e3, 10e-9,
 static const SK kPostShort[2] = {{15e3, 47e3, 10e-9, 390e-12}, {15e3, 47e3, 3.9e-9, 2.2e-9}};
 static const SK kPostLong[2] = {{15e3, 47e3, 18e-9, 820e-12}, {15e3, 47e3, 8.2e-9, 4.7e-9}};
 
-inline bool compileSallenKey(const SK* s, int n, double T, Linear& out)
+inline bool compileSallenKey(const SK* s, int n, double T, Biquads& out)
 {
-    rat::Netlist net;
-    net.source("x0", "0");
+    if (n > Biquads::N) return false;
+    const double K = 2.0 / T;
+    out.n = n;
     for (int k = 0; k < n; ++k)
     {
-        const std::string in = "x" + std::to_string(k), m = "m" + std::to_string(k), p = "p" + std::to_string(k),
-                          o = "x" + std::to_string(k + 1);
-        net.resistor(in, m, s[k].r1);
-        net.resistor(m, p, s[k].r2);
-        net.capacitor(m, o, s[k].cf);
-        net.capacitor(p, "0", s[k].cg);
-        net.vccs(o, "0", p, o, 1e7); // the op amp as a follower: its output node held to p by a stiff source
-        net.resistor(o, "0", 1.0);
+        const double A = s[k].r1 * s[k].r2 * s[k].cf * s[k].cg, B = s[k].cg * (s[k].r1 + s[k].r2);
+        const double a0 = A * K * K + B * K + 1.0;
+        out.b0[k] = out.b2[k] = 1.0 / a0;
+        out.b1[k] = 2.0 / a0;
+        out.a1[k] = (2.0 - 2.0 * A * K * K) / a0;
+        out.a2[k] = (A * K * K - B * K + 1.0) / a0;
     }
-    net.output("x" + std::to_string(n), "0");
-    rat::DKCompiler c;
-    rat::DKMatrices m;
-    if (!c.compile(net, T, m)) return false;
-    out.load(m);
+    out.reset();
     return true;
 }
 
@@ -298,6 +282,14 @@ public:
 
     void reset()
     {
+        clearState();
+        asleep_ = false;
+        settle();
+    }
+
+    // The circuit's memory: the line, the filters, the compander and the couplings (not the controls).
+    void clearState()
+    {
         for (auto& s : dstate_) s = DriveStage::State();
         split_ = false;
         for (int r = 0; r < 2; ++r) { pre_[r].reset(); post_[r].reset(); }
@@ -311,7 +303,7 @@ public:
         comp_.env = exp_.env = kCompRef / kCompMaxGain;
         wet_ = 0;
         loopHpX_ = loopHpY_ = outHpX_ = outHpY_ = 0;
-        settle();
+        tailWas_ = false;
     }
 
     // Jump the smoothed controls to their targets (after a reset or a preset load while stopped).
@@ -323,6 +315,9 @@ public:
         gEff_ = gBypass_ = c.effect ? 1 : 0;
         gSpill_ = c.spillover ? 1 : 0;
         gFb_ = fbTarget(), gMix_ = c.mix / 10.0, gOut_ = outTarget();
+        cvCtl_ = cv_;
+        fHz_ = kStages / std::exp2(cv_) / (c.range ? 2.0 : 1.0);
+        ctl_ = 0;
     }
 
     // A tap of TAP TEMPO, at the start of the block. target: 0 TIME, 1 LFO RATE.
@@ -364,32 +359,69 @@ public:
             drive_.setDrive(driveNow_);
         }
         // The circuit runs oversampled; the bypass (a plain buffer in the hardware) is mixed in at the host rate so a
-        // bypassed signal comes out exactly as it went in.
+        // bypassed signal comes out exactly as it went in. Bypassed with no spillover (and faded out) the circuit does not
+        // run at all: the input goes through, and the line starts empty when the effect comes back (as a cut line does).
         double xs[2][8], ys[4][8];
         const double on = c.effect ? 1.0 : 0.0, spill = c.spillover ? 1.0 : 0.0;
         for (int i = 0; i < n; ++i)
         {
             const double inl = sanitize(inL[i]), inr = sanitize(inR ? inR[i] : inL[i]);
+            if (asleep_)
+            {
+                if (on == 0.0 && spill == 0.0)
+                {
+                    lfoPhase_ += lfoHz_ / hostRate_; // the LFO keeps its place
+                    if (lfoPhase_ >= 1) { lfoPhase_ -= std::floor(lfoPhase_); sh_ = noise(); }
+                    outL[i] = (float)flush(inl);
+                    outR[i] = (float)flush(inr);
+                    continue;
+                }
+                wake();
+            }
             up_[0].up(inl * kVolts, xs[0]);
             up_[1].up(inr * kVolts, xs[1]);
             for (int k = 0; k < os_; ++k) tick(xs[0][k], xs[1][k], ys[0][k], ys[1][k], ys[2][k], ys[3][k]);
             const double ol = down_[0].down(ys[0]) / kVolts, orr = down_[1].down(ys[1]) / kVolts;
-            const double tl = down_[2].down(ys[2]) / kVolts, tr = down_[3].down(ys[3]) / kVolts;
+            double tl = 0, tr = 0;
+            if (spill > 0.0 || gSpill_ > 0.0) // the line's tail is only heard in spillover
+            {
+                if (!tailWas_) { down_[2].reset(); down_[3].reset(); tailWas_ = true; }
+                tl = down_[2].down(ys[2]) / kVolts;
+                tr = down_[3].down(ys[3]) / kVolts;
+            }
+            else tailWas_ = false;
             gBypass_ += (on - gBypass_) * hostFade_;
             gSpill_ += (spill - gSpill_) * hostFade_;
             if (gBypass_ > 0.99999 && on == 1.0) gBypass_ = 1.0;
             if (gBypass_ < 1e-5 && on == 0.0) gBypass_ = 0.0;
+            if (gSpill_ < 1e-5 && spill == 0.0) gSpill_ = 0.0;
             outL[i] = (float)flush(gBypass_ * ol + (1 - gBypass_) * (inl + gSpill_ * tl));
             outR[i] = (float)flush(gBypass_ * orr + (1 - gBypass_) * (inr + gSpill_ * tr));
+            if (gBypass_ == 0.0 && gSpill_ == 0.0 && on == 0.0 && spill == 0.0) asleep_ = true;
         }
         clock_ += n;
         if (ht.valid && ht.playing && c.lfoSync) lfoFollow(ht, n);
     }
 
-    // For tests: the LFO's output and the BBD clock now.
+    // For tests.
+    bool asleep() const { return asleep_; }
     double clockHz() const { return kStages / std::exp2(cv_) / (c.range ? 2.0 : 1.0); }
 
 private:
+    // The effect comes back after a sleep: an empty line, the controls where they are now (the gates fade in).
+    void wake()
+    {
+        asleep_ = false;
+        clearState();
+        logT_ = logTarget_;
+        cv_ = logT_;
+        gEff_ = 0;
+        gFb_ = fbTarget(), gMix_ = c.mix / 10.0, gOut_ = outTarget();
+        cvCtl_ = cv_;
+        fHz_ = kStages / std::exp2(cv_) / (c.range ? 2.0 : 1.0);
+        ctl_ = 0;
+    }
+
     static double sanitize(float x) { return std::isfinite(x) ? std::min(std::max((double)x, -8.0), 8.0) : 0.0; }
     static double flush(double x) { return std::fabs(x) < 1e-20 ? 0.0 : x; }
 
@@ -433,9 +465,8 @@ private:
         if (std::fabs(diff) > 0.02) lfoPhase_ = ph; // re-anchor at a locate; small errors run free
     }
 
-    double lfoValue()
+    double lfoValue(double ph)
     {
-        const double ph = lfoPhase_;
         switch (c.wave)
         {
         case kSine: return std::sin(2 * M_PI * ph);
@@ -450,6 +481,9 @@ private:
 
     double noise() // xorshift, uniform -1..1
     {
+#ifdef BBD_NO_NOISE // tests/engine_compare.cpp: the hiss differs between two engines that draw in another order
+        return 0.0;
+#endif
         rng_ ^= rng_ << 13;
         rng_ ^= rng_ >> 7;
         rng_ ^= rng_ << 17;
@@ -473,9 +507,17 @@ private:
             sh_ = noise();
         }
         shSmooth_ += (sh_ - shSmooth_) * std::min(1.0, 4 * lfoHz_ * T_ * 2 * M_PI);
-        drift_ += (noise() * 0.0015 - drift_) * (0.5 * T_); // the clock's slow wander, about 0.1 %
-        cv_ += (logT_ + depth_ * lfoValue() + drift_ - cv_) * cvSmooth_;
-        const double f = kStages / std::exp2(cv_) / (c.range ? 2.0 : 1.0);
+        if ((ctl_++ & 7) == 0) // control rate: the sine (the one waveform that costs), the clock's wander, the clock itself (exp2)
+        {                      // for the next 8 samples
+            if (c.wave == kSine) lfoV_ = lfoValue(lfoPhase_ + 3.5 * lfoHz_ * T_); // the value in the middle of those samples
+            drift_ += (noise() * (0.0015 / 2.8284271) - drift_) * (8 * 0.5 * T_); // the clock's slow wander, about 0.1 %
+            const double mid = cv_ + 0.5 * (cv_ - cvCtl_); // where the control voltage will be in the middle of the segment
+            cvCtl_ = cv_;
+            fHz_ = kStages / std::exp2(mid) / (c.range ? 2.0 : 1.0);
+        }
+        if (c.wave != kSine) lfoV_ = lfoValue(lfoPhase_); // the other waves are a compare or two: every sample, edges on the sample
+        cv_ += (logT_ + depth_ * lfoV_ + drift_ - cv_) * cvSmooth_;
+        const double f = fHz_;
 
         // input stage and the dry path, per channel
         // (a mono source, the same on both sides since the last reset: the left stage serves both, exactly)
@@ -543,7 +585,7 @@ private:
     DriveStage::State dstate_[2];
     double driveNow_ = 0;
     bool split_ = false;
-    Linear pre_[2], post_[2];
+    Biquads pre_[2], post_[2];
     Compander comp_, exp_;
     float ring_[kStages]{};
     int pos_ = 0;
@@ -553,7 +595,9 @@ private:
     double gBypass_ = 1, gSpill_ = 0, hostFade_ = 0.004;
     double gEff_ = 1, gFb_ = 0, gMix_ = 0.5, gOut_ = 1;
     double logTarget_ = -4, logT_ = -4, cv_ = -4, depth_ = 0, drift_ = 0;
-    double lfoHz_ = 1, lfoPhase_ = 0, sh_ = 0, shSmooth_ = 0;
+    double lfoHz_ = 1, lfoPhase_ = 0, sh_ = 0, shSmooth_ = 0, lfoV_ = 0, cvCtl_ = -4, fHz_ = 1000;
+    unsigned ctl_ = 0;
+    bool asleep_ = false, tailWas_ = false;
     uint64_t rng_ = 0x9E3779B97F4A7C15ull;
     long long clock_ = 0;
     double lastTap_ = 0, tapSum_ = 0, tapTime_ = 0, tapRate_ = 0;
