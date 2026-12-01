@@ -41,8 +41,24 @@ No Moog marks anywhere (README trademark note only).
    engine + sequencer (host-synced, tap), tests, front end, presets, skin (sliders), Live III.
 6. Then: Force for all four, release (one GitHub repo, one tag per plugin, catalog entries).
 
+## Status (2026-12-02)
+
+- **LPF-101**: engine, front end (shared `common/src/pedal_plugin.h`), 15 presets, skin (FILTER, SETUP, PRESETS) done; engine
+  test 37, host test 103 + threads, host_sim PASS; release and beta folders validate. 4-POLE -12.0 dB at the cutoff at every
+  setting, 2-POLE -6.0, self-oscillation on the cutoff. Cost offline (quiet machine): 3.7 % of an x86 core stereo, 2.3 % mono
+  (BBD-104: 0.9 %): roughly 9 % / 6 % of a Live III core expected; measure with `./build.sh lpf101 profile`.
+- **PHS-103**: engine, front end, 15 presets, skin (PHASER, SETUP, PRESETS) done; engine test 13, host test 98 + threads,
+  host_sim PASS; folders validate. Notches 299 / 1096 / 4024 Hz at SWEEP 5 (theory 295 / 1100 / 4105). Cost: 1.9 % (6 stages,
+  mono) to 3.6 % (12 stages, resonance) of an x86 core; 12 stages stereo hard-driven ~13 %.
+- Not yet on a device: the Live III was unreachable on 2026-12-02. Install the betas (`./build.sh <pedal> beta`) like BBD-104's.
+- **MRF-105**: not started.
+- Shared code added: `common/src/pedal_dsp.h`, `common/src/pedal_plugin.h`, `common/tests/host_harness.h`; the skin library
+  draws the browser tile from each pedal's first tab (`tabs.TILE_BOX`). BBD-104 still uses its own front end and DSP copy.
+
 ## Estimates to check (the models are from the schematics, not recordings)
 
 - LPF-101: the resonance coupling (C11) corner, the envelope's AMOUNT scale (manual: up to five octaves), the OTA levels
   (from the schematic's test-condition waveforms: 75 mV p-p into the MIX VCA), the dry path's level against the filtered one
   (balanced here; the test voltages suggest the hardware's dry path is quieter).
+- PHS-103: the level into the first stage (how hard DRIVE saturates the stages), RESONANCE's top loop gain (0.82), the DRIVE
+  stage's gain network (read as 1 + P1 / 10k), the LFO's reach (AMOUNT 10 = +-3 octaves, "the full sweep range").
