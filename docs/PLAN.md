@@ -9,12 +9,19 @@
 - 2026-12-01 (offline): skin redone after photos of the MF-104M (black face, white legends and title plates, oak cheeks,
   lamp row, chrome footswitches); the case rendered in Blender (tools/blender/panel.py), the controls the existing CA-72
   pictures (the user asked not to model assets that exist). Validator clean, no touch overlaps.
-- Not yet on a device.
+- 2026-12-01 (device: MPC Live III, 3.10.1-era az0x 5.0.18, arm64 beta "BBD-104 Beta"): copied to `/nvme/VST2 Plugins`, MPC app
+  restarted; the MPC lists it under External Plugins > sd88me, loads as an insert effect, all three tabs draw as the previews
+  (DELAY with Q-Link frames, PRESETS, keyboard). Verified by touch: BYPASS toggles its lamp green/red, RANGE slider flips,
+  PRESET menu (double-tap the field, then the data wheel) loads factory presets and the knobs follow, SAVE through the drawn
+  keyboard ("Test" -> "U01 Test"), DELETE ("U01 --"); `bbd104-presets.dat` written in the plugin folder. No crash in the log.
+  NOT yet checked on a device: audio (no source in the test project), CPU (audio idle during the check), TAP TEMPO from the
+  footswitch, SYNC to the MPC tempo, MIDI CCs. The Force (3.9.1, armv7) was unreachable.
 
 ## Open
-- Device: install the beta (`./build.sh beta`) on the Force (3.9.1, /sdcard/Synths + MPC.settings) and the Live III
-  (`/nvme/VST2 Plugins`), check the skin (toggles' direction, value text size and colour on the aluminium, the footswitch
-  lamps), CPU on both, and that TAP from the footswitch counts one tap per press.
+- Device: the Live III beta is installed (above). Still to do: put audio through it (a sampler or a loop in front) and look at
+  the echo, drive and feedback by ear; CPU on the Live III with audio running; TAP counts one tap per press; the value text under
+  the knobs (small and dim on the black face: raise its size/colour if hard to read); the Force (armv7, `/sdcard/Synths` +
+  MPC.settings, MPC stopped, backup first).
 - Listen against recordings of a real MF-104 (compander time constants, the BBD's noise level and saturation point, the
   feedback knob's unity point) and tune; a measured calibration, as Lemus does, needs captures.
 - Release: catalog zips through mpc-vst-plugins' `release.py` (portable folder, `--user-data bbd104-presets.dat`),
