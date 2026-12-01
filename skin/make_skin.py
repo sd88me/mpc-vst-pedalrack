@@ -26,7 +26,7 @@ Y_OFF = 86          # layout y = plugin y + 86 (Force Shadow's)
 INK = (236, 236, 230)     # white silkscreen on the black face
 DIM = (150, 150, 146)
 TITLE = (236, 236, 230)
-CHEEK = 46                # the oak cheeks' width
+CHEEK = 40                # the oak cheeks' width
 PANEL = os.path.join(os.path.dirname(HERE), "build", "skin", "panel.png")
 BLENDER_IMAGE = os.environ.get("BLENDER_IMAGE", "analogspice-blender")
 
@@ -36,11 +36,14 @@ def render_panel(samples=96):
     the Blender scripts are newer than the last render."""
     root = os.path.dirname(HERE)
     scripts = [os.path.join(root, "tools", "blender", f) for f in ("panel.py", "common.py")]
-    if os.path.exists(PANEL) and all(os.path.getmtime(PANEL) > os.path.getmtime(f) for f in scripts):
-        return
     os.makedirs(os.path.dirname(PANEL), exist_ok=True)
-    with open(os.path.join(root, "build", "skin", "panel.json"), "w") as f:
-        json.dump({"size": [W, H], "cheek": CHEEK}, f)
+    spec = os.path.join(root, "build", "skin", "panel.json")
+    want = json.dumps({"size": [W, H], "cheek": CHEEK})
+    same = os.path.exists(spec) and open(spec).read() == want
+    if same and os.path.exists(PANEL) and all(os.path.getmtime(PANEL) > os.path.getmtime(f) for f in scripts):
+        return
+    with open(spec, "w") as f:
+        f.write(want)
     import subprocess
     cmd = ["docker", "run", "--rm", "-u", "%d:%d" % (os.getuid(), os.getgid()), "-e", "HOME=/tmp", "-v", root + ":/w", BLENDER_IMAGE,
            "blender", "-b", "--factory-startup", "--python-exit-code", "1", "-P", "/w/tools/blender/panel.py", "--",

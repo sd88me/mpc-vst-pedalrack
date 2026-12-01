@@ -942,7 +942,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 116 140",
+                  "bounds": "0 0 112 134",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -972,7 +972,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "10 0 96 96",
+                  "bounds": "11 0 90 90",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -1010,7 +1010,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 104 116 30",
+                  "bounds": "0 98 112 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -2349,7 +2349,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "82 195 140 158",
+                "bounds": "80 195 140 158",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2379,7 +2379,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "296 201 124 146",
+                "bounds": "268 201 124 146",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2409,7 +2409,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "194 376 136 56",
+                "bounds": "168 376 136 56",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2439,7 +2439,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "488 209 100 130",
+                "bounds": "448 209 100 130",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2469,7 +2469,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "590 209 100 130",
+                "bounds": "550 209 100 130",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2499,7 +2499,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "692 209 100 130",
+                "bounds": "652 209 100 130",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2529,7 +2529,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "820 204 116 140",
+                "bounds": "808 207 112 134",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2559,7 +2559,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "948 201 124 146",
+                "bounds": "946 201 124 146",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2589,7 +2589,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1100 205 124 138",
+                "bounds": "1090 205 124 138",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2744,9 +2744,9 @@
           ]
         },
         "qlinkBoundsData": [
-          "74 175 354 257",
-          "480 189 320 150",
-          "812 181 420 166",
+          "72 175 328 257",
+          "440 189 320 150",
+          "800 181 422 166",
           "263 489 901 109"
         ]
       },
@@ -2827,7 +2827,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "124 185 52 66",
+                "bounds": "116 185 52 66",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2917,7 +2917,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "619 163 150 146",
+                "bounds": "627 163 150 146",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2947,7 +2947,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "894 185 52 66",
+                "bounds": "910 185 52 66",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2977,16 +2977,16 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1096 185 52 66",
+                "bounds": "1110 185 52 66",
                 "additionalInvalidatingHandles": []
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "116 143 273 166",
-          "504 143 273 166",
-          "886 177 270 74"
+          "108 143 281 166",
+          "504 143 281 166",
+          "902 177 268 74"
         ]
       },
       {

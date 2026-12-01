@@ -297,8 +297,8 @@ def key_image(w, h, cap, lit, size=22):
 def presets_page(fn):
     t = ms.Tab("PRESETS", [])
     tb.nameplate(t)
-    tb.plate_box(t, 60, 1220, 78, 262, "USER PRESETS")
-    tb.plate_box(t, 60, 1220, 280, 596, "HOW IT WORKS")
+    tb.plate_box(t, tb.X0, tb.X1, 78, 262, "USER PRESETS")
+    tb.plate_box(t, tb.X0, tb.X1, 280, 596, "HOW IT WORKS")
     lw = 150
     rows = [("PRESET MENU", "Pick one in the PRESET menu at the top of the screen: the %d factory presets, then your own (U01 to U%02d)." % (FACTORY, FAV_SLOTS)),
             ("+ SAVE PRESET", "Names the sound as it is now and adds it to the list. A name that is already there is overwritten."),
@@ -306,7 +306,7 @@ def presets_page(fn):
             ("STORED IN", "The plugin's folder (bbd104-presets.dat), shared by every project and every instance."),
             ("A PRESET HOLDS", "The whole sound: not OUTPUT LEVEL, BYPASS or the OUTPUTS routing.")]
     for i, (label, text) in enumerate(rows):
-        tb.note_row(t, 90, 340 + i * 48, label, text, lw)
+        tb.note_row(t, tb.X0 + 30, 340 + i * 48, label, text, lw)
     art = ms.to_rgb_final(t.hi, 1280, 628)
     kids = []
 

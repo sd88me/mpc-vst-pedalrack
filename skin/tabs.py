@@ -164,39 +164,45 @@ def toggle(t, key, cx, cy, top, bottom, name):
     t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=cw, h=ch, draw=lambda st: sn if st else so))
 
 
-def nameplate(t):
-    t.text(90, 46, "sd88me", 34, True, INK, "lm")
-    italic(t, 1190, 38, "BBD-104", 26, True)
-    italic(t, 1190, 62, "ANALOG DELAY", 16, True)
-
-
 # ---------------------------------------------------------------------------------------------------------------- tabs
 ROW = 252      # the knobs' row on the DELAY tab
+X0, X1 = FACE_X0 + 12, FACE_X1 - 12    # the sections' outer edges
+
+
+def nameplate(t):
+    t.text(X0 + 30, 46, "sd88me", 34, True, INK, "lm")
+    italic(t, X1 - 28, 38, "BBD-104", 26, True)
+    italic(t, X1 - 28, 62, "ANALOG DELAY", 16, True)
 
 
 def delay_tab(params, out):
     t = Tab("DELAY", ["time", "range", "feedback", "drive", "output", "mix", "lfo_wave", "lfo_rate", "lfo_amount", "tap", "effect",
                       "spillover"])
     nameplate(t)
-    # DELAY: TIME, FEEDBACK and the range slider
-    plate_box(t, 60, 458, 78, 428, "DELAY")
-    K(t, "time", 152, ROW, 52, "mf_time", "TIME", kind="big", ring=76, bw=140)
-    K(t, "feedback", 358, ROW, 46, "ten", "FEEDBACK", ring=66, bw=124)
-    chip(t, 86, 404, "RANGE", 14, "solid", pad=11)
-    slide(t, "range", 262, 404, "SHORT", "LONG")
+    # the three sections side by side: DELAY 366, LEVEL 340, LFO 446 wide, 12 apart
+    d0, d1 = X0, X0 + 366
+    l0, l1 = d1 + 12, d1 + 12 + 340
+    f0, f1 = l1 + 12, X1
+    plate_box(t, d0, d1, 78, 428, "DELAY")
+    K(t, "time", d0 + 98, ROW, 52, "mf_time", "TIME", kind="big", ring=76, bw=140)
+    K(t, "feedback", d1 - 88, ROW, 46, "ten", "FEEDBACK", ring=66, bw=124)
+    chip(t, d0 + 16, 404, "RANGE", 14, "solid", pad=11)
+    slide(t, "range", d0 + 184, 404, "SHORT", "LONG")
     # LEVEL: DRIVE, OUTPUT LEVEL, MIX in a row, each named above its knob
-    plate_box(t, 470, 810, 78, 428, "LEVEL")
-    K(t, "drive", 538, ROW, 38, "ends", "DRIVE", ring=56, bw=100)
-    K(t, "output", 640, ROW, 38, "ends", "OUTPUT\nLEVEL", ring=56, bw=100)
-    K(t, "mix", 742, ROW, 38, "drywet", "MIX", ring=56, bw=100)
-    # LFO: waveform, RATE, AMOUNT
-    plate_box(t, 822, 1220, 78, 428, "LFO")
-    m.add_selector(t, "lfo_wave", 878, ROW, 38, ["sine", "tri", "sq", "rev", "saw", "sh", "smooth"], "WAVE")
-    K(t, "lfo_rate", 1010, ROW, 46, "mf_rate", "RATE", ring=66, bw=124)
-    K(t, "lfo_amount", 1162, ROW, 42, "ten", "AMOUNT", ring=60, bw=124)
-    static_lamp(t, 952, ROW - 80, (240, 50, 40), "")
-    t.line(952, ROW - 70, 952, ROW - 58, 2)
-    t.line(952, ROW - 58, 968, ROW - 58, 2)
+    plate_box(t, l0, l1, 78, 428, "LEVEL")
+    lc = (l0 + l1) // 2
+    K(t, "drive", lc - 102, ROW, 38, "ends", "DRIVE", ring=56, bw=100)
+    K(t, "output", lc, ROW, 38, "ends", "OUTPUT\nLEVEL", ring=56, bw=100)
+    K(t, "mix", lc + 102, ROW, 38, "drywet", "MIX", ring=56, bw=100)
+    # LFO: waveform, RATE, AMOUNT (the legends of each inside the section)
+    plate_box(t, f0, f1, 78, 428, "LFO")
+    wx, rx, ax = f0 + 82, f0 + 226, f1 - 76
+    m.add_selector(t, "lfo_wave", wx, ROW, 36, ["sine", "tri", "sq", "rev", "saw", "sh", "smooth"], "WAVE")
+    K(t, "lfo_rate", rx, ROW, 46, "mf_rate", "RATE", ring=62, bw=124)
+    K(t, "lfo_amount", ax, ROW, 42, "ten", "AMOUNT", ring=56, bw=124)
+    static_lamp(t, rx - 58, ROW - 80, (240, 50, 40), "")
+    t.line(rx - 58, ROW - 70, rx - 58, ROW - 58, 2)
+    t.line(rx - 58, ROW - 58, rx - 42, ROW - 58, 2)
     # the lamp row, the footswitches, the spillover toggle
     static_lamp(t, 330, 466, (240, 50, 40), "TIME")
     static_lamp(t, 640, 466, (240, 200, 40), "LEVEL")
@@ -211,22 +217,26 @@ def delay_tab(params, out):
 def sync_tab(params, out):
     t = Tab("SYNC", ["time_sync", "time_div", "lfo_sync", "lfo_div", "tap_target", "out_mode"])
     nameplate(t)
-    for x0, x1, name in ((60, 436, "TIME SYNC"), (448, 824, "LFO SYNC"), (836, 1220, "TAP & OUTPUTS")):
+    w = (X1 - X0 - 24) // 3
+    cols = [(X0 + i * (w + 12), X0 + i * (w + 12) + w) for i in range(3)]
+    for (x0, x1), name in zip(cols, ("TIME SYNC", "LFO SYNC", "TAP & OUTPUTS")):
         plate_box(t, x0, x1, 78, 322, name)
-    toggle(t, "time_sync", 150, 218, "ON", "OFF", "SYNC")
-    K(t, "time_div", 306, 214, 46, "none", "DIVISION", ring=66, bw=150)
-    toggle(t, "lfo_sync", 538, 218, "ON", "OFF", "SYNC")
-    K(t, "lfo_div", 694, 214, 46, "none", "DIVISION", ring=66, bw=150)
-    toggle(t, "tap_target", 920, 218, "LFO", "TIME", "TAP SETS")
-    toggle(t, "out_mode", 1122, 218, "SPLIT", "MIX", "OUTPUTS")
+    (a0, a1), (b0, b1), (c0, c1) = cols
+    toggle(t, "time_sync", a0 + 90, 218, "ON", "OFF", "SYNC")
+    K(t, "time_div", a1 - 130, 214, 46, "none", "DIVISION", ring=66, bw=150)
+    toggle(t, "lfo_sync", b0 + 90, 218, "ON", "OFF", "SYNC")
+    K(t, "lfo_div", b1 - 130, 214, 46, "none", "DIVISION", ring=66, bw=150)
+    toggle(t, "tap_target", c0 + 92, 218, "LFO", "TIME", "TAP SETS")
+    toggle(t, "out_mode", c1 - 92, 218, "SPLIT", "MIX", "OUTPUTS")
     # the notes: label chips and their descriptions
-    plate_box(t, 60, 1220, 338, 596, "NOTES")
+    plate_box(t, X0, X1, 338, 596, "NOTES")
     lw = 118
-    note_row(t, 90, 398, "SYNC", "TIME follows the MPC's tempo at the chosen division, within an octave of the range; the LFO follows the song position.", lw)
-    note_row(t, 90, 438, "TAP TEMPO", "Three taps in quarter notes set TIME, or the LFO (see TAP SETS). Turning the knob gives it back.", lw)
-    note_row(t, 90, 478, "OUTPUTS", "MIX: the mix on both sides.  SPLIT: the mix on the left, the delay alone on the right.", lw)
-    chip(t, 90, 536, "MIDI CC", 14, "solid", w=lw)
-    x = 90 + lw + 18
+    nx = X0 + 30
+    note_row(t, nx, 398, "SYNC", "TIME follows the MPC's tempo at the chosen division, within an octave of the range; the LFO follows the song position.", lw)
+    note_row(t, nx, 438, "TAP TEMPO", "Three taps in quarter notes set TIME, or the LFO (see TAP SETS). Turning the knob gives it back.", lw)
+    note_row(t, nx, 478, "OUTPUTS", "MIX: the mix on both sides.  SPLIT: the mix on the left, the delay alone on the right.", lw)
+    chip(t, nx, 536, "MIDI CC", 14, "solid", w=lw)
+    x = nx + lw + 18
     for cc, name in ((7, "OUTPUT"), (12, "TIME"), (13, "FEEDBACK"), (14, "MIX"), (15, "RATE"), (16, "AMOUNT"), (102, "WAVE"), (86, "RANGE"), (80, "BYPASS")):
         x = chip(t, x, 536, "%d  %s" % (cc, name), 12, "outline", pad=9) + 7
     return t
