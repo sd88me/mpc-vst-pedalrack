@@ -373,7 +373,7 @@ def sel_angle(i, n):
     return -120 + 240 * i / (n - 1)
 
 
-def selector(t, cx, cy, r, labels, name=None):
+def selector(t, cx, cy, r, labels, name=None, name_dy=None):
     """A six-way pointer knob's silkscreen: its positions' ticks and legends (text or a waveform's drawing)."""
     ring = r + 22
     t.hi.alpha_composite(shadow(t.hi.size, ((cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS)))
@@ -389,7 +389,7 @@ def selector(t, cx, cy, r, labels, name=None):
         else:
             t.text(x, y, lab, 12, True, INK)
     if name:
-        t.text(cx, cy - ring - 14, name, 14, True, INK)
+        t.text(cx, cy - ring - 14 if name_dy is None else cy + name_dy, name, 14, True, INK)
 
 
 # ---------------------------------------------------------------- control frames
@@ -464,24 +464,74 @@ def readout_box(t, cx, cy, rr, w=92):
                              outline=(84, 84, 80, 255), width=SS)
 
 
-def add_knob(t, key, cx, cy, r, spec, name, kind="knob", vs=22, bw=104, ring=None):
-    """A knob: scale and name into the background, its value display, a 64-frame filmstrip, the layout line."""
+def add_knob(t, key, cx, cy, r, spec, name, kind="knob", vs=22, bw=104, ring=None, name_dy=-1):
+    """A knob: scale and name into the background, its value display, a 64-frame filmstrip, the layout line. name_dy: the
+    name's baseline relative to the knob's centre (the same on every knob of a row puts the names on one line)."""
     side = 2 * r + 10
-    t.dial(cx, cy, r, spec, name, ring=ring)
+    t.dial(cx, cy, r, spec, name, name_dy=name_dy, ring=ring)
     if vs:
         readout_box(t, cx, cy, r)
     t.controls.append(dict(kind="knob", key=key, cx=cx, cy=cy, r=r, side=side, sprite=kind, vs=vs, bw=bw))
 
 
-def add_selector(t, key, cx, cy, r, labels, name, vs=22):
+def add_selector(t, key, cx, cy, r, labels, name, vs=22, name_dy=None):
     side = even((2 * r - 4) / 0.81) + 6
-    selector(t, cx, cy, r, labels, name)
+    selector(t, cx, cy, r, labels, name, name_dy)
     if vs:
         readout_box(t, cx, cy, (side - 10) // 2)
     t.controls.append(dict(kind="selector", key=key, cx=cx, cy=cy, r=r, side=side, vs=vs, bw=2 * r + 40, n=len(labels)))
 
 
+def age(t, seed=11):
+    """A slight patina on the finished face (everything drawn so far, before the controls): a fine scatter of scratches, a few
+    dropouts in the white lettering with a faint unevenness in it, and soft smudges where a hand rests. The same marks on
+    every tab (one physical face); the controls laid on afterwards are clean."""
+    import numpy as np
+    arr = np.asarray(t.hi.convert("RGB"), dtype=np.float32)
+    h, w, _ = arr.shape
+    rng = np.random.default_rng(seed)
+    x0, x1 = (CHEEK + 2) * SS, (W - CHEEK - 2) * SS
+
+    def soft(sigma, scale=1.0):
+        n = Image.fromarray((rng.random((h // 4, w // 4)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+        n = np.asarray(n.filter(ImageFilter.GaussianBlur(sigma)), dtype=np.float32) / 255.0
+        return (n - n.mean()) / (n.std() + 1e-6) * scale
+
+    face = np.zeros((h, w), bool)
+    face[:, x0:x1] = True
+    lum = arr.mean(axis=2)
+    ink = face & (lum > 150)
+    # the lettering: faintly uneven; thin print (letters, rules, plate edges, not the solid plates) with a few tiny dropouts
+    uneven = 1.0 + 0.025 * soft(SS * 12)
+    arr[ink] *= uneven[ink][:, None]
+    solid = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(4 * SS + 1)), dtype=np.uint8) > 0
+    thin = ink & ~solid
+    fine = Image.fromarray((rng.random((h, w)) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6 * SS))
+    fine = np.asarray(fine, dtype=np.float32)
+    drop = thin & (fine > np.percentile(fine[thin], 98.8))
+    arr[drop] = arr[drop] * 0.6 + 30.0 * 0.4
+    # scratches: short pale lines, mostly along the face's axes, a few longer
+    sc = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(sc)
+    for i in range(70):
+        long = i % 14 == 0
+        n = rng.integers(14, 70) * SS * (2 if long else 1)
+        a = rng.choice([0.0, 90.0, 180.0]) + rng.normal(0, 14)
+        x, y = rng.integers(x0, x1), rng.integers(30 * SS, (H - 30) * SS)
+        ex, ey = x + n * math.cos(math.radians(a)) / 1.0, y + n * math.sin(math.radians(a))
+        d.line([(x, y), (ex, ey)], fill=int(rng.integers(40, 110)), width=max(1, SS // 2))
+    sc = np.asarray(sc.filter(ImageFilter.GaussianBlur(0.45 * SS)), dtype=np.float32) / 255.0
+    sc *= face
+    arr += (232.0 - arr) * (sc * 0.16)[..., None] * (1.0 - ink[..., None] * 0.8)
+    # smudges: a hand's soft, slightly lighter, slightly less glossy patches
+    sm = np.clip(soft(SS * 60), 0, None)
+    sm = sm / (sm.max() + 1e-6)
+    arr += (arr.mean(axis=2, keepdims=True) * 0 + 70.0 - arr * 0.0) * (sm * 0.07 * face)[..., None] * (1.0 - ink[..., None])
+    t.hi = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
+
+
 def render_controls(t, out, params, preview):
+    age(t)
     final_bg = t.hi.convert("RGB").resize((W, H), Image.LANCZOS)
     prev = final_bg.convert("RGBA")
     for c in t.controls:

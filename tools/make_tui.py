@@ -307,6 +307,7 @@ def presets_page(fn):
             ("A PRESET HOLDS", "The whole sound: not OUTPUT LEVEL, BYPASS or the OUTPUTS routing.")]
     for i, (label, text) in enumerate(rows):
         tb.note_row(t, tb.X0 + 30, 340 + i * 48, label, text, lw)
+    ms.age(t)
     art = ms.to_rgb_final(t.hi, 1280, 628)
     kids = []
 
@@ -329,6 +330,7 @@ def keyboard(kids, button):
     ind = ["IndexedEnabling/1/2/%s" % P("kb_open")]
     t = ms.Tab("KEYBOARD", [], silver=("l", "r"))
     tb.chip(t, 80, 70, "PRESET NAME", 16, "solid", pad=14)
+    ms.age(t)
     art = ms.to_rgb_final(t.hi, 1280, 628)
     d = ImageDraw.Draw(art)
     d.rectangle((250, 44, 1210, 96), fill=BOX, outline=BOX_EDGE)

@@ -153,6 +153,34 @@ def slide(t, key, cx, cy, left, right, w=124, h=44):
     t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=w + 12, h=h + 12, draw=draw))
 
 
+def rocker(t, key, cx, cy, color, w=92, left="", right=""):
+    """A rocker switch (CA-72's picture, as Model-72 uses it): lit and pressed on the right = 1, mirrored and dull = 0. Its two
+    positions are named in the same picture, the active one bright and the other dim, so the state reads at a glance; the whole
+    picture is the tap area."""
+    pad, gp = 4, 9
+    sp1 = m.rocker_img(color, True, w, False)
+    capw, caph = sp1.width / SS - 2 * gp, sp1.height / SS - 2 * gp
+    f = font(14, True)
+    lw, rw = f.getlength(left) / SS, f.getlength(right) / SS
+    cw = m.even(lw + rw + sp1.width / SS + 2 * 12 + 2 * pad)
+    ch = m.even(sp1.height / SS) + 2 * pad
+    mid = cw / 2 + (lw - rw) / 2      # where the rocker's centre sits, the two names balanced round it
+    t.hi.alpha_composite(m.shadow(t.hi.size, ((cx - cw / 2 + mid - capw / 2) * SS, (cy - caph / 2) * SS,
+                                              (cx - cw / 2 + mid + capw / 2) * SS, (cy + caph / 2) * SS), 3, 150, (0, 2), False))
+
+    def draw(st):
+        im = Image.new("RGBA", (int(cw * SS), int(ch * SS)), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        sp = m.rocker_img(color, bool(st), w, False)
+        im.alpha_composite(sp, (int(mid * SS - sp.width / 2), int(ch * SS / 2 - sp.height / 2)))
+        on, off = INK + (255,), (112, 112, 108, 255)
+        d.text(((mid - capw / 2 - 12) * SS, ch * SS / 2), left, font=f, fill=off if st else on, anchor="rm")
+        d.text(((mid + capw / 2 + 12) * SS, ch * SS / 2), right, font=f, fill=on if st else off, anchor="lm")
+        return im
+
+    t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=int(cw), h=int(ch), draw=draw))
+
+
 def toggle(t, key, cx, cy, top, bottom, name):
     """A bat-handle mini toggle (CA-72's), up = 1, its name on a chip above it."""
     so, sn = m.toggle_sprite("down", 40), m.toggle_sprite("up", 40)
@@ -166,6 +194,7 @@ def toggle(t, key, cx, cy, top, bottom, name):
 
 # ---------------------------------------------------------------------------------------------------------------- tabs
 ROW = 252      # the knobs' row on the DELAY tab
+NAME_DY = -88  # every knob's name on one line, 88 px above the row's centre
 X0, X1 = FACE_X0 + 12, FACE_X1 - 12    # the sections' outer edges
 
 
@@ -184,25 +213,25 @@ def delay_tab(params, out):
     l0, l1 = d1 + 12, d1 + 12 + 340
     f0, f1 = l1 + 12, X1
     plate_box(t, d0, d1, 78, 428, "DELAY")
-    K(t, "time", d0 + 98, ROW, 52, "mf_time", "TIME", kind="big", ring=76, bw=140)
-    K(t, "feedback", d1 - 88, ROW, 46, "ten", "FEEDBACK", ring=66, bw=124)
-    chip(t, d0 + 16, 404, "RANGE", 14, "solid", pad=11)
-    slide(t, "range", d0 + 184, 404, "SHORT", "LONG")
+    K(t, "time", d0 + 98, ROW, 50, "mf_time", "TIME", kind="big", ring=70, bw=140, name_dy=NAME_DY)
+    K(t, "feedback", d1 - 98, ROW, 50, "ten", "FEEDBACK", kind="big", ring=70, bw=140, name_dy=NAME_DY)
+    chip(t, d0 + 18, 402, "RANGE", 14, "solid", pad=11)
+    rocker(t, "range", d0 + 232, 402, "ivory", 92, "SHORT", "LONG")
     # LEVEL: DRIVE, OUTPUT LEVEL, MIX in a row, each named above its knob
     plate_box(t, l0, l1, 78, 428, "LEVEL")
     lc = (l0 + l1) // 2
-    K(t, "drive", lc - 102, ROW, 38, "ends", "DRIVE", ring=56, bw=100)
-    K(t, "output", lc, ROW, 38, "ends", "OUTPUT\nLEVEL", ring=56, bw=100)
-    K(t, "mix", lc + 102, ROW, 38, "drywet", "MIX", ring=56, bw=100)
+    K(t, "drive", lc - 102, ROW, 38, "ends", "DRIVE", ring=56, bw=100, name_dy=NAME_DY)
+    K(t, "output", lc, ROW, 38, "ends", "OUTPUT\nLEVEL", ring=56, bw=100, name_dy=NAME_DY)
+    K(t, "mix", lc + 102, ROW, 38, "drywet", "MIX", ring=56, bw=100, name_dy=NAME_DY)
     # LFO: waveform, RATE, AMOUNT (the legends of each inside the section)
     plate_box(t, f0, f1, 78, 428, "LFO")
-    wx, rx, ax = f0 + 82, f0 + 226, f1 - 76
-    m.add_selector(t, "lfo_wave", wx, ROW, 36, ["sine", "tri", "sq", "rev", "saw", "sh", "smooth"], "WAVE")
-    K(t, "lfo_rate", rx, ROW, 46, "mf_rate", "RATE", ring=62, bw=124)
-    K(t, "lfo_amount", ax, ROW, 42, "ten", "AMOUNT", ring=56, bw=124)
-    static_lamp(t, rx - 58, ROW - 80, (240, 50, 40), "")
-    t.line(rx - 58, ROW - 70, rx - 58, ROW - 58, 2)
-    t.line(rx - 58, ROW - 58, rx - 42, ROW - 58, 2)
+    wx, rx, ax = f0 + 82, f0 + 224, f1 - 74
+    m.add_selector(t, "lfo_wave", wx, ROW, 36, ["sine", "tri", "sq", "rev", "saw", "sh", "smooth"], "WAVE", name_dy=NAME_DY)
+    K(t, "lfo_rate", rx, ROW, 44, "mf_rate", "RATE", ring=58, bw=124, name_dy=NAME_DY)
+    K(t, "lfo_amount", ax, ROW, 44, "ten", "AMOUNT", ring=58, bw=124, name_dy=NAME_DY)
+    static_lamp(t, rx - 50, ROW - 112, (240, 50, 40), "")   # the rate lamp, bracketed to the name as on the hardware
+    t.line(rx - 50, ROW - 100, rx - 50, ROW - 88, 2)
+    t.line(rx - 50, ROW - 88, rx - 28, ROW - 88, 2)
     # the lamp row, the footswitches, the spillover toggle
     static_lamp(t, 330, 466, (240, 50, 40), "TIME")
     static_lamp(t, 640, 466, (240, 200, 40), "LEVEL")
