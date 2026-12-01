@@ -26,6 +26,14 @@
   no LFO -100 dB or better, LFO -45..-55 dB (a ~1 us shift in the echo time), spillover tail -145 dB, bypass identical.
   Not done: sleeping when silent, running everything but the drive stage at the host rate, float on armv7 (measure the Force first).
 
+- 2026-12-01 (device: Live III, arm64, the efficiency-pass build, `./build.sh profile`): CPU of the plugin itself, timed inside
+  `process()` (log: `/tmp/bbd104-profile.txt` on the device): **2.5 % of one core per instance** at 44.1 kHz / 128-frame blocks
+  (avg 73.6 us a call against a 2902 us block; worst block 125-175 us = 4-6 % of the budget; 0 blocks over), the same under
+  the Init and Stair Stepper (LONG, feedback 7, ramp LFO) settings; bypassed (circuit asleep) 0.11 % (3.2 us a call). The old
+  engine was not run on the device (offline it is ~1.4x the new one's cost, so roughly 3.5 % there). LESSON: sampling the MPC's
+  "Audio Processin" thread from outside (earlier in this log) saw nothing of the plugin: the MPC runs plugin tracks on other worker
+  threads, and the figure under 1.5 % points above is noise. Use the profile build.
+
 ## Open
 - Device: the Live III beta is installed (above). Still to do: put audio through it (a sampler or a loop in front) and look at
   the echo, drive and feedback by ear; CPU on the Live III with audio running; TAP counts one tap per press; the value text under
