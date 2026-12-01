@@ -34,6 +34,10 @@
   "Audio Processin" thread from outside (earlier in this log) saw nothing of the plugin: the MPC runs plugin tracks on other worker
   threads, and the figure under 1.5 % points above is noise. Use the profile build.
 
+- 2026-12-01 (device: Live III): the reworked skin (LEVEL as its own section, amber value displays on every knob, notes as label
+  chips) installed as the plain beta (the profiling build replaced) and checked on all three tabs: every knob's value reads
+  (100 MS, 3.0, 5.0, SINE, 0.79 HZ; the SYNC divisions 1/8 and 1/1), the chips and notes panels draw as the previews.
+
 ## Open
 - Device: the Live III beta is installed (above). Still to do: put audio through it (a sampler or a loop in front) and look at
   the echo, drive and feedback by ear; CPU on the Live III with audio running; TAP counts one tap per press; the value text under
