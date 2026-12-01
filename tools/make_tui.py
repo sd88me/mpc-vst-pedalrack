@@ -21,6 +21,7 @@ FACTORY = int(re.search(r"kFactory = (\d+)", open(os.path.join(ROOT, "src", "pre
 Y_OFF = 86
 sys.path.insert(0, os.path.join(ROOT, "skin"))
 import make_skin as ms   # the panel's own drawing (wood, face, URW Gothic), for the PRESETS page
+import tabs as tb        # its label chips and section plates, so the notes read as labels
 
 AMBER, INK, DIM, BOX, BOX_EDGE = (232, 134, 43), (232, 226, 208), (143, 136, 120), (14, 13, 12), (42, 40, 35)
 
@@ -85,7 +86,7 @@ def text_style(h, colour, just="horizontallyCentred verticallyCentred", case="Or
             "justification": just, "case": case}
 
 
-def value_label(b, h, colour="ff262626", remap=None, case="Upper Case", ind=None, just="horizontallyCentred verticallyCentred"):
+def value_label(b, h, colour="ffffb04a", remap=None, case="Upper Case", ind=None, just="horizontallyCentred verticallyCentred"):
     return entry("Value", "Label", {"version": 1, "textStyle": text_style(h, colour, just, case), "type": "Value", "handleName": "Data"},
                  b, remap, ind=ind)
 
@@ -294,16 +295,18 @@ def key_image(w, h, cap, lit, size=22):
 
 
 def presets_page(fn):
-    t = ms.Tab("PRESETS", [], silver=("l", "r"))
-    t.text(640, 96, "USER PRESETS", 22, True, ms.TITLE)
-    lines = ["Pick a preset in the PRESET menu at the top of the screen: the %d factory presets," % FACTORY,
-             "then your own, U01 to U%02d." % FAV_SLOTS,
-             "SAVE names the sound as it is now and adds it to the list.",
-             "DELETE removes the user preset that is picked.",
-             "Your presets are kept in the plugin's folder and shared by every project.",
-             "A preset holds the sound: not OUTPUT LEVEL, BYPASS or the OUTPUTS routing."]
-    for i, s in enumerate(lines):
-        t.text(640, 300 + i * 30, s, 17, False, ms.DIM)
+    t = ms.Tab("PRESETS", [])
+    tb.nameplate(t)
+    tb.plate_box(t, 60, 1220, 78, 262, "USER PRESETS")
+    tb.plate_box(t, 60, 1220, 280, 596, "HOW IT WORKS")
+    lw = 150
+    rows = [("PRESET MENU", "Pick one in the PRESET menu at the top of the screen: the %d factory presets, then your own (U01 to U%02d)." % (FACTORY, FAV_SLOTS)),
+            ("+ SAVE PRESET", "Names the sound as it is now and adds it to the list. A name that is already there is overwritten."),
+            ("- DELETE PRESET", "Removes the user preset that is picked. The factory presets cannot be deleted."),
+            ("STORED IN", "The plugin's folder (bbd104-presets.dat), shared by every project and every instance."),
+            ("A PRESET HOLDS", "The whole sound: not OUTPUT LEVEL, BYPASS or the OUTPUTS routing.")]
+    for i, (label, text) in enumerate(rows):
+        tb.note_row(t, 90, 340 + i * 48, label, text, lw)
     art = ms.to_rgb_final(t.hi, 1280, 628)
     kids = []
 
@@ -325,7 +328,7 @@ def keyboard(kids, button):
     """Profit-5's naming keyboard, in the panel's look: a full page shown while kb_open = 1 (+ SAVE PRESET opens it)."""
     ind = ["IndexedEnabling/1/2/%s" % P("kb_open")]
     t = ms.Tab("KEYBOARD", [], silver=("l", "r"))
-    t.text(140, 70, "PRESET NAME", 18, True, ms.TITLE)
+    tb.chip(t, 80, 70, "PRESET NAME", 16, "solid", pad=14)
     art = ms.to_rgb_final(t.hi, 1280, 628)
     d = ImageDraw.Draw(art)
     d.rectangle((250, 44, 1210, 96), fill=BOX, outline=BOX_EDGE)

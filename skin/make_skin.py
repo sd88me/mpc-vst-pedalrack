@@ -318,6 +318,8 @@ DIALS = {
     "mf_time": ([(_tlog(v), s) for v, s in ((0.1, ".1"), (0.2, ".2"), (0.3, ".3"), (0.6, ".6"))], [0.0, 1.0] + [_tlog(v) for v in (0.1, 0.2, 0.3, 0.6)]),
     "mf_rate": ([(0, ".05"), (_rlog(0.8), ".8"), (_rlog(3), "3"), (_rlog(12), "12"), (1, "50")], lin(11)),
     "plain": ([], lin(11)),
+    "drywet": ([(0, "DRY"), (1, "WET")], lin(11)),
+    "ends": ([(0, "0"), (1, "10")], lin(11)),
     "none": ([], []),
     # each: (labels [(fraction, text)], minor fractions)
     "ten": ([(i / 10, str(i)) for i in range(0, 11, 2)], lin(11)),
@@ -451,16 +453,28 @@ def default_norm(params, key):
     return (p["default"] - p["min"]) / (p["max"] - p["min"])
 
 
-def add_knob(t, key, cx, cy, r, spec, name, kind="knob", vs=15, bw=104, ring=None):
-    """A knob: scale and name into the background, a 64-frame filmstrip, the layout line."""
+def readout_box(t, cx, cy, rr, w=92):
+    """The recessed display the knob's value text sits in: where tools/make_tui.py puts the value label (its box is 30 px
+    high, 13 px under the knob widget; widget = 2 rr + 10)."""
+    y0, y1 = cy + rr + 15, cy + rr + 41
+    t.draw.rounded_rectangle(((cx - w // 2) * SS, y0 * SS, (cx + w // 2) * SS, y1 * SS), radius=5 * SS, fill=(7, 7, 7, 255),
+                             outline=(84, 84, 80, 255), width=SS)
+
+
+def add_knob(t, key, cx, cy, r, spec, name, kind="knob", vs=22, bw=104, ring=None):
+    """A knob: scale and name into the background, its value display, a 64-frame filmstrip, the layout line."""
     side = 2 * r + 10
     t.dial(cx, cy, r, spec, name, ring=ring)
+    if vs:
+        readout_box(t, cx, cy, r)
     t.controls.append(dict(kind="knob", key=key, cx=cx, cy=cy, r=r, side=side, sprite=kind, vs=vs, bw=bw))
 
 
-def add_selector(t, key, cx, cy, r, labels, name, vs=0):
+def add_selector(t, key, cx, cy, r, labels, name, vs=22):
     side = even((2 * r - 4) / 0.81) + 6
     selector(t, cx, cy, r, labels, name)
+    if vs:
+        readout_box(t, cx, cy, (side - 10) // 2)
     t.controls.append(dict(kind="selector", key=key, cx=cx, cy=cy, r=r, side=side, vs=vs, bw=2 * r + 40, n=len(labels)))
 
 

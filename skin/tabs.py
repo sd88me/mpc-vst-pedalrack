@@ -1,9 +1,11 @@
 """BBD-104's tabs for the MPC's 1280x628 plugin area (screen pixels, y from the top of the plugin area), after photos of
-the MF-104M: a black face between oak cheeks (rendered in Blender, tools/blender/panel.py), white legends, the DELAY and
-LFO sections in white outlines under white title plates, the level column between them, the lamp row and the two
-footswitches below. The unit is portrait; here it is laid out landscape, in the hardware's left-to-right order, so each
-section is one Q-Link block. Every control is an existing picture (CA-72's knobs, pointer knob, toggles, rockers, jewel,
-jack and push button, via skin/make_skin.py): nothing is modelled again."""
+the MF-104M: a black face between oak cheeks (rendered in Blender, tools/blender/panel.py), white legends, white-outlined
+sections under white title plates, the lamp row and the two footswitches below. The unit is portrait; here it is laid out
+landscape, in the hardware's order, and the LEVEL column of the hardware is a section of its own with its three knobs in
+the same row as the others, each named directly above it, so nothing is small or ambiguous. Every knob has a recessed
+display for its value. Notes are label chips (white plates, as the panel's titles) with a description beside them, never
+loose text. Every control is an existing picture (CA-72's knobs, pointer knob, toggles, rockers, jewel, jack and push
+button, via skin/make_skin.py): nothing is modelled again."""
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 import make_skin as m
@@ -11,9 +13,11 @@ from make_skin import INK, SS, Tab, font
 
 K = m.add_knob
 BLACK = (14, 14, 14)
+NOTE = (214, 214, 208)      # a description beside a chip
 FACE_X0, FACE_X1 = m.CHEEK, m.W - m.CHEEK
 
 
+# ---------------------------------------------------------------------------------------------------------------- labels
 def plate_box(t, x0, x1, y0, y1, title):
     """A section: a white rounded outline whose top is a white plate with the title in black."""
     d = t.draw
@@ -21,6 +25,39 @@ def plate_box(t, x0, x1, y0, y1, title):
     d.rounded_rectangle((x0 * SS, y0 * SS, x1 * SS, (y0 + 34) * SS), radius=12 * SS, fill=INK + (255,))
     d.rectangle((x0 * SS, (y0 + 16) * SS, x1 * SS, (y0 + 34) * SS), fill=INK + (255,))
     t.text((x0 + x1) / 2, y0 + 18, title, 22, False, BLACK)
+
+
+def chip_width(s, size=14, pad=11):
+    return font(size, True).getlength(s) / SS + 2 * pad
+
+
+def chip(t, x, y, s, size=14, style="solid", w=None, pad=11):
+    """A label chip, left edge at x, centred on y: 'solid' = a white plate with black lettering (the panel's own title
+    plates, small); 'outline' = a dark plate with a white edge and white lettering. Returns its right edge."""
+    w = w or chip_width(s, size, pad)
+    h = size + 15
+    box = (x * SS, (y - h / 2) * SS, (x + w) * SS, (y + h / 2) * SS)
+    if style == "solid":
+        t.draw.rounded_rectangle(box, radius=6 * SS, fill=INK + (255,))
+        t.text(x + w / 2, y + 1, s, size, True, BLACK)
+    else:
+        t.draw.rounded_rectangle(box, radius=6 * SS, fill=(24, 24, 23, 255), outline=(190, 190, 184, 255), width=int(1.6 * SS))
+        t.text(x + w / 2, y + 1, s, size, True, INK)
+    return x + w
+
+
+def note_row(t, x, y, label, text, label_w, size=16):
+    """A solid chip of fixed width and its description to the right."""
+    chip(t, x, y, label, 14, "solid", w=label_w)
+    t.text(x + label_w + 18, y + 1, text, size, False, NOTE, "lm")
+
+
+def name_plate(t, cx, cy, w, h, line1, line2):
+    """A small engraved plate: a thin edge, two lines of lettering."""
+    t.draw.rounded_rectangle(((cx - w / 2) * SS, (cy - h / 2) * SS, (cx + w / 2) * SS, (cy + h / 2) * SS), radius=8 * SS,
+                             fill=(20, 20, 19, 255), outline=(120, 120, 116, 255), width=int(1.6 * SS))
+    t.text(cx, cy - 9, line1, 15, True, INK)
+    t.text(cx, cy + 12, line2, 12, False, m.DIM)
 
 
 def italic(t, x, y, s, size, bold=True, fill=INK, anchor="rm"):
@@ -35,6 +72,7 @@ def italic(t, x, y, s, size, bold=True, fill=INK, anchor="rm"):
     t.hi.alpha_composite(layer, (int(px), int(y * SS - h / 2)))
 
 
+# ---------------------------------------------------------------------------------------------------------------- parts
 def lamp(colour, lit, d=20):
     """A jewel lamp tinted to a colour: glowing when lit, a dark tinted dome when not."""
     im = m.asset("jewel").resize((d * SS, d * SS), Image.LANCZOS)
@@ -50,7 +88,6 @@ def lamp(colour, lit, d=20):
         glow = Image.new("RGBA", out.size, (0, 0, 0, 0))
         ImageDraw.Draw(glow).ellipse((5 * SS, 5 * SS, (d + 19) * SS, (d + 19) * SS), fill=colour + (170,))
         out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6 * SS)))
-    # the chrome bezel round it
     ImageDraw.Draw(out).ellipse((11 * SS, 11 * SS, (d + 13) * SS, (d + 13) * SS), outline=(110, 110, 108, 255), width=SS)
     out.alpha_composite(c, (12 * SS, 12 * SS))
     return out
@@ -58,7 +95,8 @@ def lamp(colour, lit, d=20):
 
 def static_lamp(t, cx, cy, colour, name):
     t.put(lamp(colour, False), cx, cy)
-    t.text(cx, cy + 24, name, 14, False, INK)
+    if name:
+        t.text(cx, cy + 24, name, 14, False, INK)
 
 
 def footswitch_sprite(size=118):
@@ -75,15 +113,15 @@ def footswitch_sprite(size=118):
     chrome = ImageOps.colorize(g, (50, 52, 56), (252, 252, 254), mid=(160, 162, 166))
     mask = Image.new("L", cap.size, 0)   # a round plunger: the square cap cut to a disc
     ImageDraw.Draw(mask).ellipse((int(cap.width * 0.12), int(cap.height * 0.12), int(cap.width * 0.88), int(cap.height * 0.88)), fill=255)
-    chrome.putalpha(ImageOps.invert(ImageOps.invert(mask)).filter(ImageFilter.GaussianBlur(SS)))
+    chrome.putalpha(mask.filter(ImageFilter.GaussianBlur(SS)))
     im.alpha_composite(chrome, (cx - chrome.width // 2, cy - chrome.height // 2))
     return im
 
 
 def footswitch(t, key, cx, cy, name, size=118):
-    """The switch and its name; one picture for both states (its lamp is in the lamp row)."""
+    """The switch and its name beside it; one picture for both states (its lamp is in the lamp row)."""
     spr = footswitch_sprite(size)
-    t.text(cx - size / 2 - 14, cy, name, 18, True, INK, "rm")
+    chip(t, cx - size / 2 - 14 - chip_width(name, 15, 12), cy, name, 15, "solid", pad=12)
     t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=size, h=size, draw=lambda st: spr))
 
 
@@ -116,11 +154,11 @@ def slide(t, key, cx, cy, left, right, w=124, h=44):
 
 
 def toggle(t, key, cx, cy, top, bottom, name):
-    """A bat-handle mini toggle (CA-72's), up = 1."""
+    """A bat-handle mini toggle (CA-72's), up = 1, its name on a chip above it."""
     so, sn = m.toggle_sprite("down", 40), m.toggle_sprite("up", 40)
-    t.text(cx, cy - 76, name, 17, True, INK)
-    t.text(cx, cy - 52, top, 13, False, INK)
-    t.text(cx, cy + 52, bottom, 13, False, INK)
+    chip(t, cx - chip_width(name, 14, 10) / 2, cy - 82, name, 14, "outline", pad=10)
+    t.text(cx, cy - 52, top, 14, True, INK)
+    t.text(cx, cy + 52, bottom, 14, True, INK)
     cw, ch = m.even(max(so.width, sn.width) / SS) + 12, m.even(max(so.height, sn.height) / SS) + 12
     t.hi.alpha_composite(m.shadow(t.hi.size, ((cx - 15) * SS, (cy - 15) * SS, (cx + 15) * SS, (cy + 15) * SS), 3, 170))
     t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=cw, h=ch, draw=lambda st: sn if st else so))
@@ -132,55 +170,65 @@ def nameplate(t):
     italic(t, 1190, 62, "ANALOG DELAY", 16, True)
 
 
+# ---------------------------------------------------------------------------------------------------------------- tabs
+ROW = 252      # the knobs' row on the DELAY tab
+
+
 def delay_tab(params, out):
     t = Tab("DELAY", ["time", "range", "feedback", "drive", "output", "mix", "lfo_wave", "lfo_rate", "lfo_amount", "tap", "effect",
                       "spillover"])
     nameplate(t)
-    plate_box(t, 84, 556, 82, 440, "DELAY")
-    K(t, "time", 182, 268, 54, "mf_time", "TIME", kind="big", ring=76, bw=140, vs=17)
-    slide(t, "range", 317, 404, "SHORT", "LONG")
-    K(t, "feedback", 452, 268, 46, "ten", "FEEDBACK", ring=66, bw=124, vs=17)
-    # the level column between the sections, no outline (as the hardware)
-    K(t, "drive", 640, 152, 32, "none", "DRIVE", ring=50, bw=100, vs=0)
-    K(t, "output", 640, 282, 32, "none", "OUTPUT\nLEVEL", ring=50, bw=100, vs=0)
-    K(t, "mix", 640, 404, 32, "none", "MIX", ring=50, bw=100, vs=0)
-    plate_box(t, 724, 1196, 82, 440, "LFO")
-    m.add_selector(t, "lfo_wave", 812, 268, 40, ["sine", "tri", "sq", "rev", "saw", "sh", "smooth"], None)
-    t.text(812, 268 + 82, "WAVE", 15, False, INK)
-    K(t, "lfo_rate", 968, 268, 46, "mf_rate", "RATE", ring=66, bw=124, vs=17)
-    K(t, "lfo_amount", 1118, 268, 46, "ten", "AMOUNT", ring=66, bw=124, vs=17)
-    static_lamp(t, 912, 176, (240, 50, 40), "")
-    t.line(912, 186, 912, 196, 2)
-    t.line(912, 196, 930, 196, 2)
+    # DELAY: TIME, FEEDBACK and the range slider
+    plate_box(t, 60, 458, 78, 428, "DELAY")
+    K(t, "time", 152, ROW, 52, "mf_time", "TIME", kind="big", ring=76, bw=140)
+    K(t, "feedback", 358, ROW, 46, "ten", "FEEDBACK", ring=66, bw=124)
+    chip(t, 86, 404, "RANGE", 14, "solid", pad=11)
+    slide(t, "range", 262, 404, "SHORT", "LONG")
+    # LEVEL: DRIVE, OUTPUT LEVEL, MIX in a row, each named above its knob
+    plate_box(t, 470, 810, 78, 428, "LEVEL")
+    K(t, "drive", 538, ROW, 38, "ends", "DRIVE", ring=56, bw=100)
+    K(t, "output", 640, ROW, 38, "ends", "OUTPUT\nLEVEL", ring=56, bw=100)
+    K(t, "mix", 742, ROW, 38, "drywet", "MIX", ring=56, bw=100)
+    # LFO: waveform, RATE, AMOUNT
+    plate_box(t, 822, 1220, 78, 428, "LFO")
+    m.add_selector(t, "lfo_wave", 878, ROW, 38, ["sine", "tri", "sq", "rev", "saw", "sh", "smooth"], "WAVE")
+    K(t, "lfo_rate", 1010, ROW, 46, "mf_rate", "RATE", ring=66, bw=124)
+    K(t, "lfo_amount", 1162, ROW, 42, "ten", "AMOUNT", ring=60, bw=124)
+    static_lamp(t, 952, ROW - 80, (240, 50, 40), "")
+    t.line(952, ROW - 70, 952, ROW - 58, 2)
+    t.line(952, ROW - 58, 968, ROW - 58, 2)
     # the lamp row, the footswitches, the spillover toggle
     static_lamp(t, 330, 466, (240, 50, 40), "TIME")
     static_lamp(t, 640, 466, (240, 200, 40), "LEVEL")
     bypass_lamp(t, 950, 466, "BYPASS")
     footswitch(t, "tap", 330, 556, "TAP TEMPO")
     footswitch(t, "effect", 950, 556, "BYPASS")
-    toggle(t, "spillover", 1130, 548, "ON", "OFF", "SPILL")
-    t.text(640, 556, "BUCKET BRIGADE ANALOG DELAY", 13, False, m.DIM)
-    t.text(640, 576, "circuit model", 12, False, m.DIM)
+    toggle(t, "spillover", 1130, 552, "ON", "OFF", "SPILLOVER")
+    name_plate(t, 640, 556, 250, 56, "BUCKET BRIGADE DELAY", "CIRCUIT MODEL")
     return t
 
 
 def sync_tab(params, out):
     t = Tab("SYNC", ["time_sync", "time_div", "lfo_sync", "lfo_div", "tap_target", "out_mode"])
     nameplate(t)
-    for x0, x1, name in ((84, 456, "TIME SYNC"), (468, 840, "LFO SYNC"), (852, 1196, "TAP & OUTPUTS")):
-        plate_box(t, x0, x1, 82, 400, name)
-    toggle(t, "time_sync", 170, 250, "ON", "OFF", "SYNC")
-    K(t, "time_div", 340, 240, 46, "none", "DIVISION", ring=66, bw=150, vs=20)
-    toggle(t, "lfo_sync", 554, 250, "ON", "OFF", "SYNC")
-    K(t, "lfo_div", 724, 240, 46, "none", "DIVISION", ring=66, bw=150, vs=20)
-    toggle(t, "tap_target", 940, 250, "LFO", "TIME", "TAP SETS")
-    toggle(t, "out_mode", 1110, 250, "SPLIT", "MIX", "OUTPUTS")
-    notes = ["SYNC follows the MPC's tempo: TIME to the division (within an octave of its range), the LFO to its bar position.",
-             "TAP TEMPO: three taps in quarter notes set TIME (or the LFO); turning the knob gives it back.",
-             "OUTPUTS: MIX = the mix on both sides; SPLIT = the mix on the left, the delay alone on the right.",
-             "MIDI CC (as the MF-104M): 7 OUTPUT, 12 TIME, 13 FEEDBACK, 14 MIX, 15 RATE, 16 AMOUNT, 102 WAVE, 86 RANGE, 80 BYPASS."]
-    for i, s in enumerate(notes):
-        t.text(640, 444 + i * 34, s, 15, False, m.DIM)
+    for x0, x1, name in ((60, 436, "TIME SYNC"), (448, 824, "LFO SYNC"), (836, 1220, "TAP & OUTPUTS")):
+        plate_box(t, x0, x1, 78, 322, name)
+    toggle(t, "time_sync", 150, 218, "ON", "OFF", "SYNC")
+    K(t, "time_div", 306, 214, 46, "none", "DIVISION", ring=66, bw=150)
+    toggle(t, "lfo_sync", 538, 218, "ON", "OFF", "SYNC")
+    K(t, "lfo_div", 694, 214, 46, "none", "DIVISION", ring=66, bw=150)
+    toggle(t, "tap_target", 920, 218, "LFO", "TIME", "TAP SETS")
+    toggle(t, "out_mode", 1122, 218, "SPLIT", "MIX", "OUTPUTS")
+    # the notes: label chips and their descriptions
+    plate_box(t, 60, 1220, 338, 596, "NOTES")
+    lw = 118
+    note_row(t, 90, 398, "SYNC", "TIME follows the MPC's tempo at the chosen division, within an octave of the range; the LFO follows the song position.", lw)
+    note_row(t, 90, 438, "TAP TEMPO", "Three taps in quarter notes set TIME, or the LFO (see TAP SETS). Turning the knob gives it back.", lw)
+    note_row(t, 90, 478, "OUTPUTS", "MIX: the mix on both sides.  SPLIT: the mix on the left, the delay alone on the right.", lw)
+    chip(t, 90, 536, "MIDI CC", 14, "solid", w=lw)
+    x = 90 + lw + 18
+    for cc, name in ((7, "OUTPUT"), (12, "TIME"), (13, "FEEDBACK"), (14, "MIX"), (15, "RATE"), (16, "AMOUNT"), (102, "WAVE"), (86, "RANGE"), (80, "BYPASS")):
+        x = chip(t, x, 536, "%d  %s" % (cc, name), 12, "outline", pad=9) + 7
     return t
 
 

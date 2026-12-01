@@ -59,7 +59,7 @@ powder-coated face, oiled oak cheeks) is rendered in Blender (`tools/blender/pan
 mpc-vst-acid303's `tools/blender/Dockerfile`, named by `BLENDER_IMAGE`, default `analogspice-blender`), re-rendered only when
 the Blender scripts change. The controls are not modelled again: they are the existing CA-72 pictures (knobs, pointer knob,
 toggles, ivory rocker as the SHORT / LONG slider, jewel lamps, jack and push button as the footswitches, screws), laid on the
-render with their shadows. The silkscreen is drawn in URW Gothic; no maker's logos are reproduced.
+render with their shadows. The silkscreen is drawn in URW Gothic; no maker's logos are reproduced. Layout: the hardware's LEVEL column is a section of its own (DRIVE, OUTPUT LEVEL, MIX in a row, each named above its knob), every knob has a recessed amber value display, and notes are label chips with their description beside them.
 
 ## Install
 

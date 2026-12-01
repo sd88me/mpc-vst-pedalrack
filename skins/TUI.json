@@ -135,7 +135,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 140 162",
+                  "bounds": "0 0 140 158",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -165,7 +165,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "11 0 118 118",
+                  "bounds": "13 0 114 114",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -183,9 +183,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 17.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -203,104 +203,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 126 140 30",
-                  "additionalInvalidatingHandles": []
-                }
-              }
-            ]
-          }
-        },
-        {
-          "key": "toggle_range",
-          "value": {
-            "version": 2,
-            "actions": [
-              {
-                "version": 1,
-                "onAction": "Mouse Down",
-                "handler": "Q-Link",
-                "handleName": "Data",
-                "additionalData": ""
-              },
-              {
-                "version": 1,
-                "onAction": "Enter Pressed",
-                "handler": "Toggle Switch",
-                "handleName": "Data",
-                "additionalData": ""
-              }
-            ],
-            "backgroundData": {
-              "version": 1,
-              "focussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
-              },
-              "unfocussed": {
-                "version": 1,
-                "colour": "0",
-                "image": ""
-              }
-            },
-            "ignoreMousePresses": false,
-            "disableCoarseDataWheel": false,
-            "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Focus",
-                  "type": "Focus",
-                  "data": {
-                    "version": 1,
-                    "backgroundColour": "00000000",
-                    "outlineColour": "00000000",
-                    "backgroundInset": 2.0,
-                    "outlineThickness": 0.0
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "WhenFocussed",
-                  "boundsType": "Absolute",
-                  "bounds": "0 0 136 56",
-                  "additionalInvalidatingHandles": []
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Button",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "range_on.png",
-                    "offImage": "range_off.png",
-                    "buttonId": 1,
-                    "numButtonsInGroup": 1,
-                    "handleName": "Data",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "0 0 136 56",
+                  "bounds": "0 122 140 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -422,9 +325,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 17.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -443,6 +346,103 @@
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
                   "bounds": "0 110 124 30",
+                  "additionalInvalidatingHandles": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "toggle_range",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Toggle Switch",
+                "handleName": "Data",
+                "additionalData": ""
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "0",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "0",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "00000000",
+                    "outlineColour": "00000000",
+                    "backgroundInset": 2.0,
+                    "outlineThickness": 0.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 136 56",
+                  "additionalInvalidatingHandles": []
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Button",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "range_on.png",
+                    "offImage": "range_off.png",
+                    "buttonId": 1,
+                    "numButtonsInGroup": 1,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 136 56",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -516,7 +516,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 100 118",
+                  "bounds": "0 0 100 130",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -546,7 +546,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "13 0 74 74",
+                  "bounds": "7 0 86 86",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -564,9 +564,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 0.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -584,7 +584,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 82 100 30",
+                  "bounds": "0 94 100 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -658,7 +658,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 100 118",
+                  "bounds": "0 0 100 130",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -688,7 +688,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "13 0 74 74",
+                  "bounds": "7 0 86 86",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -706,9 +706,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 0.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -726,7 +726,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 82 100 30",
+                  "bounds": "0 94 100 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -800,7 +800,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 100 118",
+                  "bounds": "0 0 100 130",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -830,7 +830,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "13 0 74 74",
+                  "bounds": "7 0 86 86",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -848,9 +848,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 0.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -868,7 +868,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 82 100 30",
+                  "bounds": "0 94 100 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -942,7 +942,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 120 144",
+                  "bounds": "0 0 116 140",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -972,7 +972,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "10 0 100 100",
+                  "bounds": "10 0 96 96",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -990,9 +990,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 0.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -1010,7 +1010,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 108 120 30",
+                  "bounds": "0 104 116 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1132,9 +1132,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 17.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -1226,7 +1226,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 124 146",
+                  "bounds": "0 0 124 138",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -1256,7 +1256,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "11 0 102 102",
+                  "bounds": "15 0 94 94",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -1274,9 +1274,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 17.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -1294,7 +1294,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 110 124 30",
+                  "bounds": "0 102 124 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1804,9 +1804,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 20.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -2043,9 +2043,9 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 20.0
+                        "height": 22.0
                       },
-                      "colour": "ff262626",
+                      "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Upper Case"
                     },
@@ -2349,37 +2349,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "112 209 140 162",
-                "additionalInvalidatingHandles": []
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "",
-                "type": "toggle_range",
-                "data": {
-                  "version": 1,
-                  "handleName": "Data"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": [
-                  {
-                    "key": "Data",
-                    "value": "Parameter 2"
-                  }
-                ]
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "Yes",
-                "showWhenDataModelInvalid": "Hide",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "249 376 136 56",
+                "bounds": "82 195 140 158",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2409,7 +2379,37 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "390 217 124 146",
+                "bounds": "296 201 124 146",
+                "additionalInvalidatingHandles": []
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "",
+                "type": "toggle_range",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 2"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "194 376 136 56",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2439,7 +2439,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "590 115 100 118",
+                "bounds": "488 209 100 130",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2469,7 +2469,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "590 245 100 118",
+                "bounds": "590 209 100 130",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2499,7 +2499,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "590 367 100 118",
+                "bounds": "692 209 100 130",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2529,7 +2529,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "752 218 120 144",
+                "bounds": "820 204 116 140",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2559,7 +2559,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "906 217 124 146",
+                "bounds": "948 201 124 146",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2589,7 +2589,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1056 217 124 146",
+                "bounds": "1100 205 124 138",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2737,16 +2737,16 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1104 515 52 66",
+                "bounds": "1104 519 52 66",
                 "additionalInvalidatingHandles": []
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "104 189 418 243",
-          "582 95 116 390",
-          "744 197 444 166",
+          "74 175 354 257",
+          "480 189 320 150",
+          "812 181 420 166",
           "263 489 901 109"
         ]
       },
@@ -2827,7 +2827,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "144 217 52 66",
+                "bounds": "124 185 52 66",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2857,7 +2857,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "265 189 150 146",
+                "bounds": "231 163 150 146",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2887,7 +2887,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "528 217 52 66",
+                "bounds": "512 185 52 66",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2917,7 +2917,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "649 189 150 146",
+                "bounds": "619 163 150 146",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2947,7 +2947,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "914 217 52 66",
+                "bounds": "894 185 52 66",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2977,16 +2977,16 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1084 217 52 66",
+                "bounds": "1096 185 52 66",
                 "additionalInvalidatingHandles": []
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "136 169 287 166",
-          "520 169 287 166",
-          "906 209 238 74"
+          "116 143 273 166",
+          "504 143 273 166",
+          "886 177 270 74"
         ]
       },
       {
