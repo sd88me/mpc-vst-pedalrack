@@ -10,7 +10,7 @@ NAME_DY = -88
 
 
 def nameplate(t):
-    t.logo(X0 + 30, 46, "cfx108", 44)
+    t.logo(X0 + 30, 46, 44)
     italic(t, X1 - 28, 38, "CFX-108", 26, True)
     italic(t, X1 - 28, 62, "CHORUS FLANGER", 16, True)
 

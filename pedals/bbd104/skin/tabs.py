@@ -15,7 +15,7 @@ NAME_DY = -88  # every knob's name on one line, 88 px above the row's centre
 
 
 def nameplate(t):
-    t.logo(X0 + 30, 46, "bbd104", 44)
+    t.logo(X0 + 30, 46, 44)
     italic(t, X1 - 28, 38, "BBD-104", 26, True)
     italic(t, X1 - 28, 62, "ANALOG DELAY", 16, True)
 

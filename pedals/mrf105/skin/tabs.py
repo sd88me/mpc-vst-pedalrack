@@ -11,7 +11,7 @@ BANDS = ["200", "300", "450", "675", "1K", "1.5K", "2.2K", "3.4K"]
 
 
 def nameplate(t):
-    t.logo(X0 + 30, 46, "mrf105", 44)
+    t.logo(X0 + 30, 46, 44)
     italic(t, X1 - 28, 38, "MRF-105", 26, True)
     italic(t, X1 - 28, 62, "MULTIPLE RESONANCE FILTER ARRAY", 16, True)
 

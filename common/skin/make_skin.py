@@ -252,14 +252,14 @@ class Tab:
         im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
         self.hi.alpha_composite(im, (int(cx * SS - im.width / 2), int(cy * SS - im.height / 2)))
 
-    def logo(self, x, y, pedal, h=44, anchor="lm"):
-        """The SD88ME mark, a divider and the pedal's own sigil (as Jupe-6's header), h px tall; x is the left end, or the
+    def logo(self, x, y, h=44, anchor="lm"):
+        """The SD88ME mark, a divider and the series' Pedal Rack sigil (asset pack, ratio 1:6) (as Jupe-6's header), h px tall; x is the left end, or the
         middle with anchor "mm"."""
         w = 2 * h + 20
         x0 = x - w / 2 if anchor[0] == "m" else x
         self.brand("mark-large-cream.svg", x0 + h / 2, y, h)
         self.line(x0 + h + 10, y - h * 0.4, x0 + h + 10, y + h * 0.4, 1.2, (170, 170, 166))
-        self.brand("sigil-%s-cream.svg" % pedal, x0 + h * 1.5 + 20, y, h * 0.96)
+        self.brand("pedal-rack-cream.svg", x0 + h * 1.5 + 20, y, h * 0.96)
 
     def line(self, x0, y0, x1, y1, w=2, fill=INK):
         self.draw.line([(x0 * SS, y0 * SS), (x1 * SS, y1 * SS)], fill=fill, width=max(1, int(w * SS)))
