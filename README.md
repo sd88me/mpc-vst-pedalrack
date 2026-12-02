@@ -47,7 +47,7 @@ Circuit-modelled effects pedals for the MPC's built-in plugin host: MPC OS 3.x s
     ./build.sh <slug> beta     # the same as "<Name> Beta"
     ./build.sh all [beta]
 
-It needs the MPC Plugin SDK with preset files (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-preview`). Build `host_sim` into its `.sdk-tools/` once. It also needs zig 0.14, g++, and Python 3 with Pillow. The skins are generated with `PEDAL_DIR=pedals/<slug> python3 tools/make_tui.py`, and the previews with `tools/preview_tui.py`. The SD88ME logo comes from the brand asset pack (`common/skin/assets/sd88me_logo.png`).
+It needs the MPC Plugin SDK with preset files (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-preview`). Build `host_sim` into its `.sdk-tools/` once. It also needs zig 0.14, g++, and Python 3 with Pillow. The skins are generated with `PEDAL_DIR=pedals/<slug> python3 tools/make_tui.py`, and the previews with `tools/preview_tui.py`. Each skin carries the SD88ME mark, a divider and the pedal's own Lissajous sigil (`common/skin/assets/brand/`; ratios BBD-104 7:1, LPF-101 9:1, PHS-103 9:2, MRF-105 10:3, FRQ-107 10:7, CFX-108 10:9, RODENT-308 11:2).
 
 ## Install
 

@@ -243,13 +243,23 @@ class Tab:
     def text(self, x, y, s, size=14, bold=True, fill=INK, anchor="mm"):
         self.draw.text((x * SS, y * SS), s, font=font(size, bold), fill=fill, anchor=anchor)
 
-    def logo(self, x, y, h=36, anchor="lm"):
-        """The SD88ME logo (brand asset pack, cream for the dark faces), h final pixels tall, anchored like text."""
-        im = Image.open(os.path.join(A, "sd88me_logo.png")).convert("RGBA")
-        im = im.crop(im.getbbox())
-        im = im.resize((round(im.width * h * SS / im.height), h * SS), Image.LANCZOS)
-        cx = {"l": x * SS + im.width / 2, "m": x * SS, "r": x * SS - im.width / 2}[anchor[0]]
-        self.hi.alpha_composite(im, (int(round(cx - im.width / 2)), int(round(y * SS - im.height / 2))))
+    def brand(self, svg, cx, cy, h, alpha=0.8):
+        """An SD88ME brand piece (assets/brand/*.svg, cream), h final px tall at its own aspect, centred on (cx, cy)."""
+        import cairosvg, io
+        png = cairosvg.svg2png(url=os.path.join(A, "brand", svg), output_height=int(h * SS * 2))
+        im = Image.open(io.BytesIO(png)).convert("RGBA")
+        im = im.resize((max(1, im.width // 2), int(h * SS)), Image.LANCZOS)
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
+        self.hi.alpha_composite(im, (int(cx * SS - im.width / 2), int(cy * SS - im.height / 2)))
+
+    def logo(self, x, y, pedal, h=44, anchor="lm"):
+        """The SD88ME mark, a divider and the pedal's own sigil (as Jupe-6's header), h px tall; x is the left end, or the
+        middle with anchor "mm"."""
+        w = 2 * h + 20
+        x0 = x - w / 2 if anchor[0] == "m" else x
+        self.brand("mark-large-cream.svg", x0 + h / 2, y, h)
+        self.line(x0 + h + 10, y - h * 0.4, x0 + h + 10, y + h * 0.4, 1.2, (170, 170, 166))
+        self.brand("sigil-%s-cream.svg" % pedal, x0 + h * 1.5 + 20, y, h * 0.96)
 
     def line(self, x0, y0, x1, y1, w=2, fill=INK):
         self.draw.line([(x0 * SS, y0 * SS), (x1 * SS, y1 * SS)], fill=fill, width=max(1, int(w * SS)))

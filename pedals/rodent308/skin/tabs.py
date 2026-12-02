@@ -10,7 +10,7 @@ NAME_DY = -88
 
 
 def nameplate(t):
-    t.logo(X0 + 30, 46, 36, "lm")
+    t.logo(X0 + 30, 46, "rodent308", 44)
     italic(t, X1 - 28, 38, "RODENT-308", 26, True)
     italic(t, X1 - 28, 62, "OP-AMP DISTORTION", 16, True)
 
@@ -30,8 +30,8 @@ def pedal_tab(params, out):
     t.controls.append(dict(kind="pair", key="effect", cx=round(fx), cy=round(fy), w=s, h=s, draw=lambda st: spr))
     # the plugin's own: INPUT on the left, the effect lamp on the right
     lx = art.PX0 // 2
-    t.logo(lx, 60, 32, "mm")
-    t.text(lx, 92, "RODENT-308", 16, False, (170, 170, 164))
+    t.logo(lx, 60, "rodent308", 48, "mm")
+    t.text(lx, 100, "RODENT-308", 16, False, (170, 170, 164))
     t.text(lx, 214, "INPUT", 18, True, INK)
     K(t, "input", lx, 300, 44, "in_db", None, ring=58, bw=124)
     rx = (art.PX0 + art.OW * art.MM + m.W) // 2

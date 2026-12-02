@@ -10,7 +10,7 @@ NAME_DY = -88
 
 
 def nameplate(t):
-    t.logo(X0 + 30, 46, 36, "lm")
+    t.logo(X0 + 30, 46, "frq107", 44)
     italic(t, X1 - 28, 38, "FRQ-107", 26, True)
     italic(t, X1 - 28, 62, "SYNC OSCILLATOR", 16, True)
 
