@@ -1,0 +1,165 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Basic Sync",
+   "values": {
+    "freq": 3.5,
+    "sync": "ON",
+    "wave": 5.5,
+    "env": 0,
+    "fm": 0,
+    "mix": 6
+   }
+  },
+  {
+   "name": "Sync+FM",
+   "values": {
+    "freq": 4.5,
+    "sync": "ON",
+    "wave": 6.5,
+    "env": 0,
+    "fm": 2.5,
+    "mix": 6
+   }
+  },
+  {
+   "name": "AutoSyncSweep",
+   "values": {
+    "freq": 4,
+    "sync": "ON",
+    "wave": 6.5,
+    "env": 6.5,
+    "fm": 0.5,
+    "mix": 6
+   }
+  },
+  {
+   "name": "Drone",
+   "values": {
+    "freq": 3.5,
+    "sync": "OFF",
+    "wave": 6.5,
+    "env": 0,
+    "fm": 0,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Foot Theremin",
+   "values": {
+    "freq": 1.5,
+    "sync": "OFF",
+    "wave": 3,
+    "env": 0,
+    "fm": 0,
+    "mix": 3.5
+   }
+  },
+  {
+   "name": "FM Gongs",
+   "values": {
+    "freq": 6,
+    "sync": "OFF",
+    "wave": 1.5,
+    "env": 0,
+    "fm": 7.5,
+    "mix": 9.5
+   }
+  },
+  {
+   "name": "FM Sizzler",
+   "values": {
+    "freq": 6,
+    "sync": "OFF",
+    "wave": 1,
+    "env": 5,
+    "fm": 7.5,
+    "mix": 5.5
+   }
+  },
+  {
+   "name": "Electro Drumz",
+   "values": {
+    "freq": 3,
+    "sync": "OFF",
+    "wave": 1,
+    "env": 9.5,
+    "fm": 0,
+    "mix": 6
+   }
+  },
+  {
+   "name": "Sync Lead",
+   "values": {
+    "freq": 5.5,
+    "sync": "ON",
+    "wave": 4,
+    "env": 3,
+    "fm": 0,
+    "mix": 8,
+    "drive": 4
+   }
+  },
+  {
+   "name": "Square Grind",
+   "values": {
+    "freq": 4.5,
+    "sync": "ON",
+    "wave": 7,
+    "env": 2,
+    "fm": 1,
+    "mix": 7,
+    "drive": 6
+   }
+  },
+  {
+   "name": "Thin Pulse",
+   "values": {
+    "freq": 6,
+    "sync": "ON",
+    "wave": 9.5,
+    "env": 1.5,
+    "fm": 0,
+    "mix": 6
+   }
+  },
+  {
+   "name": "Octave Ghost",
+   "values": {
+    "freq": 2.5,
+    "sync": "ON",
+    "wave": 2,
+    "env": 0,
+    "fm": 0,
+    "mix": 5
+   }
+  },
+  {
+   "name": "Bass Synth",
+   "values": {
+    "freq": 3,
+    "sync": "ON",
+    "wave": 5,
+    "env": 4,
+    "fm": 0,
+    "mix": 9,
+    "drive": 4
+   }
+  },
+  {
+   "name": "Ring Clang",
+   "values": {
+    "freq": 7,
+    "sync": "OFF",
+    "wave": 3,
+    "env": 1,
+    "fm": 5,
+    "mix": 7
+   }
+  }
+ ]
+}

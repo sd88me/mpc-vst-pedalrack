@@ -327,6 +327,8 @@ DIALS = {
     "trim_db": ([((v + 24) / 36, ("+" if v > 0 else "") + str(v)) for v in (-24, -12, 0, 12)], [(v + 24) / 36 for v in range(-24, 13, 6)]),
     "in_db": ([((v + 12) / 36, ("+" if v > 0 else "") + str(v)) for v in (-12, 0, 12, 24)], [(v + 12) / 36 for v in range(-12, 25, 6)]),  # OPD-308: INPUT
     "fb_pm": ([(0, "-"), (0.5, "0"), (1, "+")], lin(11)),  # CFX-108: FEEDBACK, zero at mid-position
+    "frq_hz": ([(0, "25"), (1 / 3, "100"), (2 / 3, "400"), (1, "1.6k")], lin(13)),  # FRQ-107: FREQ, an octave every two minor ticks
+    "frq_wave": ([(0, "TRI"), (1 / 3, "SAW"), (2 / 3, "SQR"), (1, "PULSE")], lin(10)),  # FRQ-107: WAVEFORM
     "plain": ([], lin(11)),
     "drywet": ([(0, "DRY"), (1, "WET")], lin(11)),
     "ends": ([(0, "0"), (1, "10")], lin(11)),

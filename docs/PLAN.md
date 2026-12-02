@@ -79,6 +79,13 @@ No Moog marks anywhere (README trademark note only).
   setups + 8); skin (FLUX, SETUP, PRESETS). Ranges measured from an impulse: FLANGE 0.64-10.07 ms, CHORUS 5.01-50.09 ms;
   oscillation from 4 divisions either side; negative feedback rings an octave down. engine test OK, host 105 + threads,
   host_sim PASS. Live III standalone: A55 5.1 %, A76 1.5 %.
+- **FRQ-107** (2026-12-02): engine from the 3 sheets (drive, the envelope follower with its two-speed release and gate, the
+  sync detector: limiter + 271 Hz Sallen-Key + comparator, the expo VCO with ENV / FM through their OTAs, a reset core
+  band-limited with polyBLEP, the waveshaper's triangle -> saw -> square -> pulse from the manual, the VCO's VCA, the mix
+  into R9 / C6); 15 presets (the manual's 8 setups + 7); skin (VCO, SETUP, PRESETS). FREQ 25 Hz - 1.6 kHz exactly; the
+  free-running pitch heard at the output within 0.1 %; SYNC: periodicity 1.000 at the input's period, one pulse a cycle
+  with a strong 2nd harmonic; the gate silences the VCO. engine test OK, host 99 + threads, host_sim PASS. Live III
+  standalone: A55 5.1 %, A76 1.5 %.
 - The shared front end now applies the knobs before the block's MIDI (a note and a knob move in one block: the note wins).
 
 ## Estimates to check (the models are from the schematics, not recordings)
@@ -95,3 +102,7 @@ No Moog marks anywhere (README trademark note only).
   the whole range), the loop gain's calibration (unity 4 divisions from mid, from the manual), the BBDs' input swing (3 V),
   the noise level (no compander: -76 dB under 1 V), the zener limiter's knee.
 - RODENT-308: Lemus's own (its docs/model.md); the INPUT level convention (0 dBFS = +4 dBu) is Lemus's.
+- FRQ-107: the 1.06 kHz pole at the mix node (R9 100k || C6 1500p, read twice off the schematic) darkens the dry too when
+  the effect is on: check by ear against a unit; the waveshaper's morph (behavioural, from the manual's order); FM AMOUNT's
+  reach (4 octaves at U11-B's saturation); the VCO's level against the dry (calibrated equal at a 1 V input); the gate's
+  threshold (the P8 trim); ENV AMOUNT's OTA saturating near 0.4 V of envelope (from R81 / R80).

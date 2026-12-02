@@ -1,0 +1,16 @@
+{
+  "name": "FRQ-107",
+  "manufacturer": "sd88me",
+  "version": "0.1.0",
+  "kind": "effect",
+  "uid": "F107",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/frq107-arm32.so",
+  "file64": "VST/frq107-arm64.so",
+  "description": "A circuit-modelled sync-oscillator pedal after the Moog MF-107 FreqBox (Lemus nodal method): a VCO hard-synced and frequency-modulated by your playing, its pitch and level following your dynamics, triangle to pulse.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-pedalrack",
+  "license": "AGPL-3.0-only"
+}

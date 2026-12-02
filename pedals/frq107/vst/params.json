@@ -1,0 +1,80 @@
+{
+ "params": [
+  {
+   "key": "freq",
+   "name": "Frequency",
+   "min": 0,
+   "max": 10,
+   "default": 4
+  },
+  {
+   "key": "wave",
+   "name": "Waveform",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "env",
+   "name": "Env Amount",
+   "min": 0,
+   "max": 10,
+   "default": 0
+  },
+  {
+   "key": "fm",
+   "name": "FM Amount",
+   "min": 0,
+   "max": 10,
+   "default": 0
+  },
+  {
+   "key": "mix",
+   "name": "Mix",
+   "min": 0,
+   "max": 10,
+   "default": 6
+  },
+  {
+   "key": "drive",
+   "name": "Drive",
+   "min": 0,
+   "max": 10,
+   "default": 3
+  },
+  {
+   "key": "output",
+   "name": "Output",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "sync",
+   "name": "Sync",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  },
+  {
+   "key": "effect",
+   "name": "Effect",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  },
+  {
+   "key": "notes",
+   "name": "MIDI Notes",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  }
+ ]
+}
