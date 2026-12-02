@@ -88,6 +88,22 @@ No Moog marks anywhere (README trademark note only).
   standalone: A55 5.1 %, A76 1.5 %.
 - The shared front end now applies the knobs before the block's MIDI (a note and a knob move in one block: the note wins).
 
+## Cost on the Live III (2026-12-02)
+
+Each engine run standalone over ssh, pinned with taskset, 4 s of different left / right input at 48 kHz (the build's flags,
+-mcpu=cortex-a55). BBD-104's A76 figure equals the 2.5 % measured inside MPC with the profile build, so MPC's audio thread
+appears to run on the A76 cores: plan with that column.
+
+| Pedal | Setting | A55 (1.8 GHz) | A76 (2.4 GHz) |
+|---|---|---|---|
+| BBD-104 | feedback 6, LFO 3 | 9.1 % | 2.5 % |
+| LPF-101 | STEREO / MONO, resonance 7 | 18.9 / 10.7 % | 6.1 / 3.6 % |
+| PHS-103 | 6 stages / 12 res 7 / 12 STEREO res 7 | 9.1 / 13.2 / 24.6 % | 3.3 / 5.1 / 9.7 % |
+| MRF-105 | MONO or STEREO | 6.8 % | 1.6 % |
+| RODENT-308 | x8 / x4 / x2, per channel | 39 / 22 / 15 % | 10.5 / 5.9 / 4.3 % |
+| CFX-108 | FLANGE or CHORUS | 5.1 % | 1.5 % |
+| FRQ-107 | ENV 3, FM 3 | 5.1 % | 1.5 % |
+
 ## Estimates to check (the models are from the schematics, not recordings)
 
 - LPF-101: the resonance coupling (C11) corner, the envelope's AMOUNT scale (manual: up to five octaves), the OTA levels
