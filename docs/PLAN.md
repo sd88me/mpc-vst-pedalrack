@@ -69,6 +69,18 @@ No Moog marks anywhere (README trademark note only).
 - Shared code added: `common/src/pedal_dsp.h`, `common/src/pedal_plugin.h`, `common/tests/host_harness.h`; the skin library
   draws the browser tile from each pedal's first tab (`tabs.TILE_BOX`). BBD-104 still uses its own front end and DSP copy.
 
+- **RODENT-308** (was OPD-308; 2026-12-02): Lemus's RAT core vendored (pedals/rodent308/src/rat/), QUALITY x8/x4/x2,
+  lockstep, MONO, sleep, true bypass; 14 presets; the PEDAL page is the real 1984 White Face top from Lemus's panel
+  measurements (the user's choice for this pedal only). engine test OK, host 97 + threads, host_sim PASS. Live III, measured
+  standalone per channel at x4: A55 22 %, A76 5.9 % (x8: 39 / 10.5 %, x2: 15 / 4.3 %).
+- **CFX-108** (2026-12-02): engine from sheets 1-3 (drive, feedback summing with the zener limit, input / output Chebyshev
+  filters, MN3009 / + MN3007 chains, the mix VCAs and the R OUT configurations), the MCU's functions from the manual (TIME
+  laws, LFO 0.05-50 Hz in 7 waves, TAP, SYNC, MIDI notes as tuned combs, the x2-x8 multiplier); 15 presets (the manual's 7
+  setups + 8); skin (FLUX, SETUP, PRESETS). Ranges measured from an impulse: FLANGE 0.64-10.07 ms, CHORUS 5.01-50.09 ms;
+  oscillation from 4 divisions either side; negative feedback rings an octave down. engine test OK, host 105 + threads,
+  host_sim PASS. Live III standalone: A55 5.1 %, A76 1.5 %.
+- The shared front end now applies the knobs before the block's MIDI (a note and a knob move in one block: the note wins).
+
 ## Estimates to check (the models are from the schematics, not recordings)
 
 - LPF-101: the resonance coupling (C11) corner, the envelope's AMOUNT scale (manual: up to five octaves), the OTA levels
@@ -79,3 +91,7 @@ No Moog marks anywhere (README trademark note only).
 - MRF-105: RATE's range (0.25-25 steps/s: the manual gives none), the ENVELOPE shapes between the manual's five described
   points, Bank B's LFO speed (one cycle per pattern loop, LFO/SWEEP x0.25..x4: "the rate is determined by the pattern"), the
   input amplifier's gain range (1-10), the VCA's soft limit, the filtered sum's level (calibrated to unity broadband).
+- CFX-108: the TIME law (exponential between the manual's ends; the firmware's own law unknown), LFO AMOUNT's reach (10 =
+  the whole range), the loop gain's calibration (unity 4 divisions from mid, from the manual), the BBDs' input swing (3 V),
+  the noise level (no compander: -76 dB under 1 V), the zener limiter's knee.
+- RODENT-308: Lemus's own (its docs/model.md); the INPUT level convention (0 dBFS = +4 dBu) is Lemus's.

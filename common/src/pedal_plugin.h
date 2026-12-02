@@ -155,8 +155,8 @@ public:
         const float* inR = ctx.numInputs > 1 && ctx.inputs ? ctx.inputs[1] : inL;
         float* outL = ctx.outputs[0];
         float* outR = ctx.numOutputs > 1 ? ctx.outputs[1] : nullptr;
+        applyPending(); // the knobs first, then the block's MIDI (a note in the same block as a knob move wins)
         for (int i = 0; i < ctx.numMidiEvents; ++i) onMidi(ctx.midi[i]);
-        applyPending();
         if (tapPending_.exchange(false)) onTap();
         HostTime ht;
         ht.valid = ctx.transport.valid && ctx.transport.tempoValid;

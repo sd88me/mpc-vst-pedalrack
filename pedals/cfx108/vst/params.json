@@ -1,0 +1,146 @@
+{
+ "params": [
+  {
+   "key": "time",
+   "name": "Delay Time",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "feedback",
+   "name": "Feedback",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "mix",
+   "name": "Mix",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "rate",
+   "name": "LFO Rate",
+   "min": 0,
+   "max": 10,
+   "default": 4
+  },
+  {
+   "key": "amount",
+   "name": "LFO Amount",
+   "min": 0,
+   "max": 10,
+   "default": 3
+  },
+  {
+   "key": "wave",
+   "name": "LFO Wave",
+   "options": [
+    "SINE",
+    "TRIANGLE",
+    "SQUARE",
+    "SAW",
+    "RAMP",
+    "RANDOM",
+    "SMOOTH RND"
+   ],
+   "default": "SINE"
+  },
+  {
+   "key": "range",
+   "name": "Range",
+   "options": [
+    "FLANGE",
+    "CHORUS"
+   ],
+   "default": "CHORUS"
+  },
+  {
+   "key": "drive",
+   "name": "Drive",
+   "min": 0,
+   "max": 10,
+   "default": 3
+  },
+  {
+   "key": "output",
+   "name": "Output",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "effect",
+   "name": "Effect",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  },
+  {
+   "key": "sync",
+   "name": "LFO Sync",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "OFF"
+  },
+  {
+   "key": "div",
+   "name": "LFO Division",
+   "options": [
+    "1/32",
+    "1/16T",
+    "1/16",
+    "1/8T",
+    "1/16D",
+    "1/8",
+    "1/4T",
+    "1/8D",
+    "1/4",
+    "1/2T",
+    "1/4D",
+    "1/2",
+    "1/1",
+    "2/1",
+    "4/1"
+   ],
+   "default": "1/4"
+  },
+  {
+   "key": "rout",
+   "name": "R Out",
+   "options": [
+    "WET INVERTED",
+    "DRY INVERTED",
+    "SAME AS L"
+   ],
+   "default": "WET INVERTED"
+  },
+  {
+   "key": "mult",
+   "name": "Time Multiplier",
+   "options": [
+    "x1",
+    "x2",
+    "x4",
+    "x8"
+   ],
+   "default": "x1"
+  },
+  {
+   "key": "notes",
+   "name": "MIDI Notes",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  }
+ ]
+}

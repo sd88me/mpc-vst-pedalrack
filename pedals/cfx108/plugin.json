@@ -1,0 +1,16 @@
+{
+  "name": "CFX-108",
+  "manufacturer": "sd88me",
+  "version": "0.1.0",
+  "kind": "effect",
+  "uid": "C108",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Modulation",
+  "file32": "VST/cfx108-arm32.so",
+  "file64": "VST/cfx108-arm64.so",
+  "description": "A circuit-modelled bucket-brigade chorus / flanger after the Moog MF-108M Cluster Flux (Lemus nodal method): FLANGE 0.6-10 ms and CHORUS 5-50 ms, +/- feedback to self-oscillation, six LFO waves, tap tempo, tempo sync, MIDI-note tuned combs.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-pedalrack",
+  "license": "AGPL-3.0-only"
+}

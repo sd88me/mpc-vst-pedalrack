@@ -1,0 +1,178 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Classic Flanging",
+   "values": {
+    "time": 4,
+    "range": "FLANGE",
+    "feedback": 7.5,
+    "mix": 8,
+    "wave": "TRIANGLE",
+    "rate": 2,
+    "amount": 7.5
+   }
+  },
+  {
+   "name": "Classic Chorus",
+   "values": {
+    "time": 3,
+    "range": "CHORUS",
+    "feedback": 5.5,
+    "mix": 5,
+    "wave": "SINE",
+    "rate": 4,
+    "amount": 3
+   }
+  },
+  {
+   "name": "Vibrato",
+   "values": {
+    "time": 6,
+    "range": "CHORUS",
+    "feedback": 5,
+    "mix": 10,
+    "wave": "SINE",
+    "rate": 5,
+    "amount": 3
+   }
+  },
+  {
+   "name": "Random Flange",
+   "values": {
+    "time": 3,
+    "range": "FLANGE",
+    "feedback": 3,
+    "mix": 8,
+    "wave": "RANDOM",
+    "rate": 5,
+    "amount": 5
+   }
+  },
+  {
+   "name": "Pedal Flange",
+   "values": {
+    "time": 5,
+    "range": "FLANGE",
+    "feedback": 7,
+    "mix": 9,
+    "wave": "SINE",
+    "rate": 3,
+    "amount": 1
+   }
+  },
+  {
+   "name": "Square Wave Chorus",
+   "values": {
+    "time": 7,
+    "range": "CHORUS",
+    "feedback": 6,
+    "mix": 5,
+    "wave": "SQUARE",
+    "rate": 6,
+    "amount": 4
+   }
+  },
+  {
+   "name": "Ramp Wave Pitch Mod",
+   "values": {
+    "time": 3,
+    "range": "CHORUS",
+    "feedback": 6.5,
+    "mix": 8,
+    "wave": "RAMP",
+    "rate": 4.5,
+    "amount": 5
+   }
+  },
+  {
+   "name": "Jet Plane",
+   "values": {
+    "time": 2,
+    "range": "FLANGE",
+    "feedback": 8.8,
+    "mix": 7,
+    "wave": "TRIANGLE",
+    "rate": 1.5,
+    "amount": 9
+   }
+  },
+  {
+   "name": "Hollow Negative",
+   "values": {
+    "time": 4,
+    "range": "FLANGE",
+    "feedback": 1.5,
+    "mix": 7,
+    "wave": "SINE",
+    "rate": 2.5,
+    "amount": 6
+   }
+  },
+  {
+   "name": "Ringing Comb",
+   "values": {
+    "time": 5,
+    "range": "FLANGE",
+    "feedback": 9.1,
+    "mix": 8,
+    "wave": "SINE",
+    "rate": 0,
+    "amount": 0
+   }
+  },
+  {
+   "name": "Thick Chorus",
+   "values": {
+    "time": 5,
+    "range": "CHORUS",
+    "feedback": 6,
+    "mix": 5,
+    "wave": "SMOOTH RND",
+    "rate": 5.5,
+    "amount": 4
+   }
+  },
+  {
+   "name": "Lo-Fi Echo",
+   "values": {
+    "time": 8,
+    "range": "CHORUS",
+    "feedback": 7,
+    "mix": 5,
+    "wave": "SINE",
+    "rate": 3,
+    "amount": 1,
+    "mult": "x8"
+   }
+  },
+  {
+   "name": "Drum Flange",
+   "values": {
+    "time": 3,
+    "range": "FLANGE",
+    "feedback": 7.8,
+    "mix": 6,
+    "wave": "TRIANGLE",
+    "rate": 3.5,
+    "amount": 6,
+    "drive": 4
+   }
+  },
+  {
+   "name": "Fast Warble",
+   "values": {
+    "time": 4,
+    "range": "CHORUS",
+    "feedback": 5,
+    "mix": 6,
+    "wave": "SINE",
+    "rate": 7.2,
+    "amount": 1.5
+   }
+  }
+ ]
+}

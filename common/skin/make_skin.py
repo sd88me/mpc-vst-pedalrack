@@ -326,6 +326,7 @@ DIALS = {
     "phs_rate": ([(math.log(v) / math.log(250), str(v)) for v in (1, 4, 16, 64, 250)], [math.log(v) / math.log(250) for v in (1, 2, 4, 8, 16, 32, 64, 125, 250)]),  # PHS-103: RATE's legend
     "trim_db": ([((v + 24) / 36, ("+" if v > 0 else "") + str(v)) for v in (-24, -12, 0, 12)], [(v + 24) / 36 for v in range(-24, 13, 6)]),
     "in_db": ([((v + 12) / 36, ("+" if v > 0 else "") + str(v)) for v in (-12, 0, 12, 24)], [(v + 12) / 36 for v in range(-12, 25, 6)]),  # OPD-308: INPUT
+    "fb_pm": ([(0, "-"), (0.5, "0"), (1, "+")], lin(11)),  # CFX-108: FEEDBACK, zero at mid-position
     "plain": ([], lin(11)),
     "drywet": ([(0, "DRY"), (1, "WET")], lin(11)),
     "ends": ([(0, "0"), (1, "10")], lin(11)),
