@@ -11,6 +11,6 @@
   "file64": "VST/mrf105-arm64.so",
   "description": "A circuit-modelled 8-band resonant filter array with 24 animation patterns after the Moog MF-105 MuRF: 200 Hz - 3.4 kHz, envelope morph, LFO shift, tap and tempo sync.",
   "author": "sd88me",
-  "url": "https://github.com/sd88me/mpc-vst-bbd104",
+  "url": "https://github.com/sd88me/mpc-vst-pedalrack",
   "license": "AGPL-3.0-only"
 }

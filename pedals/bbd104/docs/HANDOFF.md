@@ -2,7 +2,7 @@
 
 A circuit-modelled bucket-brigade analog delay for the MPC's plugin host, after the Moog MF-104 (SD/Z board set,
 schematic BRD-10-011-360 rev E, with the MF-104M's panel functions). Effect, stereo in/out, VST2 on the MPC Plugin SDK
-framework, AGPL-3.0. Repo `~/mpc-vst-bbd104`, local git only (no GitHub remote yet). Start with `README.md`, then
+framework, AGPL-3.0. Repo `~/mpc-vst-pedalrack` (GitHub sd88me/mpc-vst-pedalrack, private). Start with `README.md`, then
 `docs/PLAN.md` (the dated status log: read its newest entries first).
 
 ## State

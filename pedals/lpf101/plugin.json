@@ -11,6 +11,6 @@
   "file64": "VST/lpf101-arm64.so",
   "description": "A circuit-modelled transistor-ladder lowpass filter with envelope follower after the Moog MF-101 (Lemus nodal method): 15 Hz - 12 kHz, 2/4-pole, self-oscillation, drive.",
   "author": "sd88me",
-  "url": "https://github.com/sd88me/mpc-vst-bbd104",
+  "url": "https://github.com/sd88me/mpc-vst-pedalrack",
   "license": "AGPL-3.0-only"
 }

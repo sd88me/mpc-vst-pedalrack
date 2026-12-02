@@ -1,7 +1,7 @@
 THIRD-PARTY NOTICES FOR BBD-104
 
 BBD-104 is free software under the GNU Affero General Public License, version 3 (LICENSE). Its source is at
-https://github.com/sd88me/mpc-vst-bbd104 (each release's tag is the corresponding source).
+https://github.com/sd88me/mpc-vst-pedalrack (each release's tag is the corresponding source).
 
 Lemus (AGPL-3.0)
   https://github.com/lemus-dev/lemus   commit 31dbe96, machines/rat/core
