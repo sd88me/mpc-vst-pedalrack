@@ -17,8 +17,12 @@ The two Moog modular manuals there are scans of the modular system, not pedals: 
 | `pedals/lpf101` | LPF-101 | MF-101 lowpass filter (11-320C, 2003) | TL072 DRIVE stage; 4-stage transistor ladder (LM3086 x 3), its resonance OTA (LM13700) with C11 coupling; 2-pole tap via U11A; envelope follower (LM324 full-wave rectifier, FAST/SMOOTH peak detector, 3080 AMOUNT VCA into the expo converter); LM13700 MIX crossfade (Q3/Q4), bypass = all dry through the VCA (DRIVE stays active, as the manual says) | DRIVE, CUTOFF (15 Hz - 12 kHz, printed in Hz), RESONANCE, AMOUNT, MIX, SMOOTH/FAST, 2-POLE/4-POLE, BYPASS |
 | `pedals/phs103` | PHS-103 | MF-103 12-stage phaser (11-340B, 2003) | TL072 DRIVE stage; 12 OTA all-pass stages (LM13700 x 6 + MPQ3906 expo arrays), 6/12 switch (4053), RESONANCE feedback, LFO (0.01-250 Hz, LO/HI), AUDIO and AUX (complementary) outputs, OUTPUT LEVEL | DRIVE, OUTPUT, RATE, AMOUNT, SWEEP, RESONANCE, LO/HI, 6/12, BYPASS; stereo = AUDIO left / AUX right as an option |
 | `pedals/mrf105` | MRF-105 | MF-105 MuRF (BRD-10-011-480/485, 2004-05) | input VCA; 8 multiple-feedback band-pass filters (LM837, per-filter caps from the scanned analog sheets) with the 70 kHz SHIFT switching (CD4066 duty cycle = average conductance), 8 BC850 VCAs, odd/even output sums, direct VCA; the pattern sequencer re-created from the manual (24 patterns, Appendix A, ENVELOPE morph, RATE, TAP, Bank B LFO) | 8 level sliders, PATTERN (12) + BANK A/B, ENVELOPE, RATE, MIX, DRIVE, OUTPUT, TAP, BYPASS; tempo sync to the MPC |
+| `pedals/opd308` | OPD-308 | ProCo RAT (1984 White Face, LM308), via Lemus `machines/rat` | Lemus's whole-circuit DK model, ported as is (`pedal.cpp`, `unit.cpp`, `devices.h` from lemus 65f2da7; it builds on our `common/src/lemus` solver bit-identically): input network, LM308 macromodel (30 pF slew/GBW), DISTORTION legs, 1N914 clippers, FILTER, 2N5458 follower, VOLUME; the Captured calibration | DISTORTION, FILTER, VOLUME, BYPASS; INPUT trim; QUALITY (8x/4x/2x); MONO/STEREO |
+| `pedals/frq107` | FRQ-107 | MF-107 FreqBox (2006) | from `Moog-MF-107-Schematic.pdf` (3 sheets, scans): DRIVE stage, the VCO (expo converter, saw core, WAVEFORM morph), hard sync from the input's zero crossings, FM from the input (FM AMOUNT), envelope follower (ENV AMOUNT) on the VCO's pitch, the input envelope on the VCO's VCA, MIX, OUTPUT | DRIVE, FREQ, WAVEFORM, FM AMOUNT, ENV AMOUNT, MIX, OUTPUT, SYNC on/off, BYPASS; FREQ from MIDI notes as an option |
+| `pedals/cfx108` | CFX-108 | MF-108M Cluster Flux (2010) | from `Moog-MF-108m-Schematics.pdf` (9 sheets): DRIVE, the short BBD line (dual range: chorus / flange, BBD-104's BBD model and compander reused), FEEDBACK (+/-), the multi-wave LFO (sine, triangle, square, saw, ramp, S&H, smooth random...), MIX, OUTPUT; LFO sync to the MPC tempo (the M's MIDI clock) | TIME, FEEDBACK, MIX, LFO RATE, LFO AMOUNT, WAVEFORM, RANGE (chorus/flange), DRIVE, OUTPUT, BYPASS, SYNC |
 
-Names are placeholders in BBD-104's pattern (function + number); uids `L101`/`L10B`, `P103`/`P10B`, `M105`/`M10B` (release/beta).
+Names are placeholders in BBD-104's pattern (function + number); uids `L101`/`L10B`, `P103`/`P10B`, `M105`/`M10B`, `O308`/`O30B`, `F107`/`F10B`, `C108`/`C10B` (release/beta).
+OPD-308 is not a Moog: it joins the rack as a pedal of the same kind (the user's choice, 2026-12-02); no ProCo or RAT marks either.
 No Moog marks anywhere (README trademark note only).
 
 ## Order and steps
@@ -39,7 +43,13 @@ No Moog marks anywhere (README trademark note only).
    front end, presets, skin, Live III. LFO SYNC to the MPC tempo as on BBD-104.
 5. **MRF-105**: transcribe the 8 filters' parts from the scanned sheets and the 24 patterns from the manual's Appendix A,
    engine + sequencer (host-synced, tap), tests, front end, presets, skin (sliders), Live III.
-6. Then: Force for all four, release (one GitHub repo, one tag per plugin, catalog entries).
+6. **OPD-308** (2026-12-02, next): vendor the RAT core into `pedals/opd308/src/rat/`, Lemus's tests as engine tests
+   (golden renders from its tools), QUALITY for the Live III's CPU (x86: 9 % mono, 18 % stereo at 8x), front end, presets, skin.
+7. **CFX-108**: transcribe the 9 sheets; BBD-104's BBD and compander as shared code (`common/src/bbd*`) once a compare test
+   shows BBD-104 unchanged; the LFO shapes from the manual; MIDI clock = the MPC's tempo.
+8. **FRQ-107**: transcribe the 3 sheets; the sync oscillator band-limited (PolyBLEP / minBLEP on the reset), FM through the expo
+   converter, tests (sync locks to the input's period, FM depth, envelope).
+9. Then: Force for all seven, release (one GitHub repo, one tag per plugin, catalog entries).
 
 ## Status (2026-12-02)
 
