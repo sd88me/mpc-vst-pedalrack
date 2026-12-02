@@ -52,7 +52,7 @@ shared by every project and instance. A preset holds the sound: not OUTPUT LEVEL
     ./build.sh bbd104         # -> build/folder/sd88me - VST - BBD-104/ (arm32 + arm64, skin, validation)
     ./build.sh bbd104 beta     # the same as "BBD-104 Beta" (uid B10B), to install beside a release
 
-Needs the MPC plugin builder (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-1.1`), zig 0.14, g++, Python 3 with Pillow.
+Needs the MPC plugin builder (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-preview`), zig 0.14, g++, Python 3 with Pillow.
 The skin is generated: `python3 tools/make_tui.py` (art: `skin/make_skin.py` + `skin/tabs.py`), previews with
 `python3 tools/preview_tui.py [kb=1]` into `docs/skin-preview/`. The look follows photos of the MF-104M: the case (black
 powder-coated face, oiled oak cheeks) is rendered in Blender (`tools/blender/panel.py`, Cycles, in Docker: the image from
