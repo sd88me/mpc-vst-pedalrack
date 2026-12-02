@@ -1,0 +1,16 @@
+{
+  "name": "RODENT-308",
+  "manufacturer": "sd88me",
+  "version": "0.1.0",
+  "kind": "effect",
+  "uid": "R308",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Distortion",
+  "file32": "VST/rodent308-arm32.so",
+  "file64": "VST/rodent308-arm64.so",
+  "description": "A circuit-modelled op-amp distortion pedal after the 1984 ProCo RAT (LM308), the whole circuit solved per sample with the nodal DK method: Lemus's RAT model.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-pedalrack",
+  "license": "AGPL-3.0-only"
+}

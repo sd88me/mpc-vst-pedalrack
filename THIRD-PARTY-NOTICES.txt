@@ -1,4 +1,4 @@
-THIRD-PARTY NOTICES FOR THE PEDALRACK PLUGINS (BBD-104, LPF-101, PHS-103, MRF-105, OPD-308)
+THIRD-PARTY NOTICES FOR THE PEDALRACK PLUGINS (BBD-104, LPF-101, PHS-103, MRF-105, RODENT-308)
 
 Each plugin is free software under the GNU Affero General Public License, version 3 (LICENSE). Its source is at
 https://github.com/sd88me/mpc-vst-pedalrack (each release's tag is the corresponding source).
@@ -12,17 +12,17 @@ Lemus (AGPL-3.0)
   common/src/lemus/ and serve every pedal; LPF-101's, PHS-103's and MRF-105's circuit models are likewise their own.
 
   https://github.com/lemus-dev/lemus   commit 65f2da7, machines/rat/core
-  OPD-308's circuit model is Lemus's ProCo RAT model: pedals/opd308/src/rat/ (pedal.h, pedal.cpp, devices.h, unit.h,
+  RODENT-308's circuit model is Lemus's ProCo RAT model: pedals/rodent308/src/rat/ (pedal.h, pedal.cpp, devices.h, unit.h,
   unit.cpp), unchanged except a Channel::prepare overload that takes the oversampling factor and the op amp's tanh computed
   through one exp (both marked "pedalrack").
   Copyright the Lemus authors.
 
-  OPD-308's PEDAL page is drawn from Lemus's measurements of a 1984 ProCo RAT's top (machines/rat/docs/panel.json, copied
-  as pedals/opd308/skin/assets/rat-panel.json; panel.md there says how they were made). No maker's marks are drawn.
+  RODENT-308's PEDAL page is drawn from Lemus's measurements of a 1984 ProCo RAT's top (machines/rat/docs/panel.json, copied
+  as pedals/rodent308/skin/assets/rat-panel.json; panel.md there says how they were made). No maker's marks are drawn.
 
 Nimbus Sans Bold (AGPL-3.0 with an exception, URW base 35, tag 20200910)
-  Copyright 2014 (URW)++ Design & Development   pedals/opd308/skin/assets/NimbusSans-Bold.ttf, COPYING-urw-base35.txt,
-  LICENSE-urw-base35.txt (via Lemus machines/rat/fonts, unmodified). OPD-308's pedal legends, baked into its pictures.
+  Copyright 2014 (URW)++ Design & Development   pedals/rodent308/skin/assets/NimbusSans-Bold.ttf, COPYING-urw-base35.txt,
+  LICENSE-urw-base35.txt (via Lemus machines/rat/fonts, unmodified). RODENT-308's pedal legends, baked into its pictures.
 
 CA-72 pictures (GPL-3.0-or-later)
   Copyright (C) 2026 Idle Foundry Ltd.   https://github.com/idlefoundry/ca-72   commit 3f99076
