@@ -1,74 +1,59 @@
-# BBD-104
+# mpc-vst-pedalrack
 
-A circuit-modelled bucket-brigade analog delay for the MPC's built-in plugin host (MPC OS 3.x standalone: Force, MPC Live /
-One / X / Key, and the Gen2 units such as the Live III), after the Moog MF-104 analog delay. Built on the MPC Plugin SDK
-framework with a native MPC skin.
+Circuit-modelled effects pedals for the MPC's built-in plugin host: MPC OS 3.x standalone on the Force, MPC Live, One, X and Key, and the Gen2 units such as the Live III. Each pedal is modelled from its schematic and service manual. The analog stages are netlists solved the way [Lemus](https://github.com/lemus-dev/lemus) solves its machines: trapezoidal discretisation, the nodal DK method, and Newton on the nonlinear parts. Every pedal is built on the MPC Plugin SDK framework and has a native MPC skin.
 
-![The DELAY tab](docs/skin-preview/1_delay.png)
+| Pedal | After | What it is | uid (beta) |
+|---|---|---|---|
+| [BBD-104](pedals/bbd104/README.md) | MF-104 analog delay | 2 × MN3005 bucket-brigade delay, compander, LFO, tap tempo | B104 (B10B) |
+| LPF-101 | MF-101 low-pass filter | 2/4-pole ladder filter, envelope follower | L101 (L10B) |
+| PHS-103 | MF-103 12-stage phaser | 6/12-stage OTA phaser, LFO | P103 (P10B) |
+| MRF-105 | MF-105 MuRF | 8-band resonant filter bank, animation patterns | M105 (M10B) |
+| FRQ-107 | MF-107 FreqBox | VCO with hard sync to the input, envelope and FM | F107 (F10B) |
+| CFX-108 | MF-108M cluster flux | MN3009/MN3007 chorus / flanger, 7-wave LFO, tap, MIDI notes | C108 (C10B) |
+| RODENT-308 | ProCo RAT | The Lemus RAT circuit, optimised (quality ×2 / ×4 / ×8), with a skin of the real pedal | R308 (R30B) |
 
-## How it is modelled
+![CFX-108](pedals/cfx108/docs/skin-preview/1_flux.png)
 
-The analog stages are the real circuit's parts (MF-104 "SD"/"Z" board set, BRD-10-011-360 rev E), built as netlists and
-solved the way [Lemus](https://github.com/lemus-dev/lemus) solves its machines: trapezoidal discretisation, the nodal DK
-method, and Newton on the nonlinear parts (Lemus' own DK solver and half-band oversampler, from its ProCo RAT model).
+## What every pedal has
 
-| Stage | Parts | Model |
-|---|---|---|
-| Input buffer + DRIVE | U1-A TL072, C1 47n, R1 10k, R2 1M, C2 220p, P1 50k audio taper, R3 1.5k + C3 22u | netlist, op amp as a transconductance with a saturating output stage, Newton every sample; about 31 dB of drive |
-| Anti-alias filter | U11/U12, three unity-gain Sallen-Key stages per range (SHORT: 22k/47k 12n/270p, 4.7n/1n, 15k/47k 3.9n/2.7n; LONG: 27n/560p, 10n/2.2n, 13k/43k 8.2n/5.6n) | linear netlist, compiled to state space; ~3 kHz SHORT, ~1.7 kHz LONG |
-| Compander | SA572, 2:1 before the line, 1:2 after it | gain cell + averaging rectifier, attack 3 ms, recovery 40 ms: the breathing and the low noise of the real line |
-| Delay line | 2 x MN3005 (8192 buckets), clocked by the LM13700 / LM311 VCO, the two outputs averaged | a clocked bucket chain sampled at the clock's own instants: delay = 4096 / f(clock), 40-400 ms SHORT, 80-800 ms LONG (the range switch halves the clock, so the line's contents drop an octave) |
-| Reconstruction filter | U19, two Sallen-Key stages per range | linear netlist |
-| VCAs | LM13700 delay, feedback, direct-mix and delay-mix VCAs behind 10k / 150 R input dividers | tanh of the attenuated input (the warmth of the mix and of a saturating feedback loop) |
-| Op amps on the 15 V supply | rails about 6 V either side of the bias | soft limits |
+- Hiss, clock drift and part tolerances are always on. A bypassed signal comes out bit for bit as it went in.
+- Factory presets taken from the manual's own setups, plus 64 user presets: + SAVE / − DELETE on the PRESETS tab, named on a drawn keyboard. They are shared by every project and instance, and kept in `<slug>-presets.dat` in the plugin folder.
+- Q-Links in panel-shaped groups, readouts in real units (ms, Hz, dB), and MIDI where the hardware has it.
+- A beta identity ("<Name> Beta", its own uid) that installs beside the release.
 
-Hiss and clock drift are always on (Lemus' rule), the bucket noise inside the compander. The circuit runs at twice the
-host rate up to 48 kHz; the bypass is mixed in at the host rate, so a bypassed signal comes out exactly as it went in.
+## Cost on the Live III (one instance, standalone)
 
-## Controls
+| Pedal | A76 core |
+|---|---|
+| BBD-104 | 2.5 % |
+| LPF-101 stereo / mono | 6.1 / 3.6 % |
+| PHS-103 6 / 12 / 12 stereo | 3.3 / 5.1 / 9.7 % |
+| MRF-105 | 1.6 % |
+| FRQ-107 | 1.5 % |
+| CFX-108 | 1.5 % |
+| RODENT-308 ×2 / ×4 / ×8 | 4.3 / 5.9 / 10.5 % |
 
-DELAY tab: TIME, RANGE (SHORT / LONG), FEEDBACK (unity near 8, self-oscillation above), DRIVE, OUTPUT LEVEL, MIX, the
-LFO's WAVE (sine, triangle, square, saw, ramp, sample & hold, smooth S&H), RATE (0.05-50 Hz) and AMOUNT (the TIME range
-narrows as AMOUNT grows, as on the hardware), and the TAP TEMPO and BYPASS footswitches with the SPILLOVER toggle (bypass
-lets the line ring out).
+## Repository
 
-SYNC tab: TIME SYNC and LFO SYNC to the MPC's tempo with a division each, what TAP TEMPO sets (TIME or LFO), and OUTPUTS:
-MIX (the mix on both sides) or SPLIT (the mix out on the left, the delay out alone on the right, like the hardware's two
-output jacks).
-
-MIDI: the MF-104M's panel controller numbers: 7/39 OUTPUT, 12/44 TIME, 13/45 FEEDBACK, 14/46 MIX, 15/47 RATE,
-16/48 AMOUNT (14-bit pairs), 102 WAVE, 86 RANGE, 80 BYPASS.
-
-## Presets
-
-The PRESET menu lists 20 factory presets (among them the manual's four setups: Stretching Tape, Vibrolay, Stair Stepper,
-Square Root) and 64 user slots. On the PRESETS tab, + SAVE PRESET names the sound on the drawn keyboard and stores it;
-- DELETE PRESET removes the user preset that is picked. User presets live in `bbd104-presets.dat` in the plugin's folder,
-shared by every project and instance. A preset holds the sound: not OUTPUT LEVEL, BYPASS or the OUTPUTS routing.
+    pedals/<slug>/   one pedal: src/ (circuit engine.h, front end, parameter table), presets, skin/ (tabs.py), skins/ (generated), tests/
+    common/          the shared parts: Lemus DK solver and oversampler, the plugin base (user presets, MIDI, readouts), the skin library
+    tools/           parameter, skin and preview generators
+    docs/PLAN.md     the series plan, status and open estimates
 
 ## Build and test
 
-    ./build.sh test     # offline: the circuit's checks, the front end under ASan/UBSan and TSan, the SDK's host simulator
-    ./build.sh          # -> build/folder/sd88me - VST - BBD-104/ (arm32 + arm64, skin, validation)
-    ./build.sh beta     # the same as "BBD-104 Beta" (uid B10B), to install beside a release
+    ./build.sh <slug> test     # offline: circuit checks, front end under ASan/UBSan and TSan, the SDK's host simulator
+    ./build.sh <slug>          # -> build/folder/sd88me - VST - <Name>/ (arm32 + arm64, skin, validation)
+    ./build.sh <slug> beta     # the same as "<Name> Beta"
+    ./build.sh all [beta]
 
-Needs the MPC plugin builder (`MPC_SDK`, default `~/mpc-plugin-builder-sdk`), zig 0.14, g++, Python 3 with Pillow.
-The skin is generated: `python3 tools/make_tui.py` (art: `skin/make_skin.py` + `skin/tabs.py`), previews with
-`python3 tools/preview_tui.py [kb=1]` into `docs/skin-preview/`. The look follows photos of the MF-104M: the case (black
-powder-coated face, oiled oak cheeks) is rendered in Blender (`tools/blender/panel.py`, Cycles, in Docker: the image from
-mpc-vst-acid303's `tools/blender/Dockerfile`, named by `BLENDER_IMAGE`, default `analogspice-blender`), re-rendered only when
-the Blender scripts change. The controls are not modelled again: they are the existing CA-72 pictures (knobs, pointer knob,
-toggles, ivory rocker as the SHORT / LONG slider, jewel lamps, jack and push button as the footswitches, screws), laid on the
-render with their shadows. The silkscreen is drawn in URW Gothic; no maker's logos are reproduced. Layout: the hardware's LEVEL column is a section of its own (DRIVE, OUTPUT LEVEL, MIX in a row, each named above its knob), every knob has a recessed amber value display, and notes are label chips with their description beside them.
+It needs MPC Plugin SDK 1.1 (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-1.1`). Build `host_sim` into its `.sdk-tools/` once. It also needs zig 0.14, g++, and Python 3 with Pillow. The skins are generated with `PEDAL_DIR=pedals/<slug> python3 tools/make_tui.py`, and the previews with `tools/preview_tui.py`. The SD88ME logo comes from the brand asset pack (`common/skin/assets/sd88me_logo.png`).
 
 ## Install
 
-- MPC OS 3.10.1 and later: copy the folder `sd88me - VST - BBD-104` into `VST2 Plugins` on the internal drive, restart.
-- MPC OS 3.9 (e.g. a Force): copy it to `/sdcard/Synths/` and add a plugin-list entry (uid `42313034`, file
-  `VST/bbd104-arm32.so`) in `MPC.settings` with the MPC app stopped.
+- **MPC OS 3.10.1 and later:** copy `sd88me - VST - <Name>` into `VST2 Plugins` on the internal drive, then restart.
+- **MPC OS 3.9 (for example a Force):** copy it to `/sdcard/Synths/`. Then, with the MPC app stopped, add a plugin-list entry (its uid and `VST/<slug>-arm32.so`) to `MPC.settings`.
 
 ## Licence
 
-AGPL-3.0 (the Lemus solver it builds on). See THIRD-PARTY-NOTICES.txt for the parts from Lemus, CA-72, URW, the MPC
-Plugin SDK and sd88me's other ports. Moog, Moogerfooger and MF-104 are Moog Music's trademarks, used only to say what is
-modelled; BBD-104 is not affiliated with Moog Music.
+AGPL-3.0, because the pedals build on the Lemus solver and RAT model. See THIRD-PARTY-NOTICES.txt. Moog, Moogerfooger, MF-101 to MF-108M, ProCo and RAT are their owners' trademarks. They are used only to say what is modelled, and these plugins are not affiliated with either company. The SD88ME logo is © SD88ME.
