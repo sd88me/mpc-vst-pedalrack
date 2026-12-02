@@ -243,6 +243,14 @@ class Tab:
     def text(self, x, y, s, size=14, bold=True, fill=INK, anchor="mm"):
         self.draw.text((x * SS, y * SS), s, font=font(size, bold), fill=fill, anchor=anchor)
 
+    def logo(self, x, y, h=36, anchor="lm"):
+        """The SD88ME logo (brand asset pack, cream for the dark faces), h final pixels tall, anchored like text."""
+        im = Image.open(os.path.join(A, "sd88me_logo.png")).convert("RGBA")
+        im = im.crop(im.getbbox())
+        im = im.resize((round(im.width * h * SS / im.height), h * SS), Image.LANCZOS)
+        cx = {"l": x * SS + im.width / 2, "m": x * SS, "r": x * SS - im.width / 2}[anchor[0]]
+        self.hi.alpha_composite(im, (int(round(cx - im.width / 2)), int(round(y * SS - im.height / 2))))
+
     def line(self, x0, y0, x1, y1, w=2, fill=INK):
         self.draw.line([(x0 * SS, y0 * SS), (x1 * SS, y1 * SS)], fill=fill, width=max(1, int(w * SS)))
 

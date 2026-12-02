@@ -10,7 +10,7 @@ NAME_DY = -88
 
 
 def nameplate(t):
-    t.text(X0 + 30, 46, "sd88me", 34, True, INK, "lm")
+    t.logo(X0 + 30, 46, 36, "lm")
     italic(t, X1 - 28, 38, "PHS-103", 26, True)
     italic(t, X1 - 28, 62, "TWELVE STAGE PHASER", 16, True)
 

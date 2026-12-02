@@ -10,7 +10,7 @@ NAME_DY = -88  # every knob's name on one line, 88 px above the row's centre
 
 
 def nameplate(t):
-    t.text(X0 + 30, 46, "sd88me", 34, True, INK, "lm")
+    t.logo(X0 + 30, 46, 36, "lm")
     italic(t, X1 - 28, 38, "LPF-101", 26, True)
     italic(t, X1 - 28, 62, "LOWPASS FILTER", 16, True)
 
