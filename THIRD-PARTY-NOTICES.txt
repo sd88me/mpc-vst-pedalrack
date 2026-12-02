@@ -1,6 +1,6 @@
-THIRD-PARTY NOTICES FOR BBD-104
+THIRD-PARTY NOTICES FOR THE PEDALRACK PLUGINS (BBD-104, LPF-101, PHS-103, MRF-105, OPD-308)
 
-BBD-104 is free software under the GNU Affero General Public License, version 3 (LICENSE). Its source is at
+Each plugin is free software under the GNU Affero General Public License, version 3 (LICENSE). Its source is at
 https://github.com/sd88me/mpc-vst-pedalrack (each release's tag is the corresponding source).
 
 Lemus (AGPL-3.0)
@@ -8,7 +8,13 @@ Lemus (AGPL-3.0)
   The nodal DK circuit solver (src/lemus/dk.h, dk.cpp) and the half-band oversampler (src/lemus/oversampler.h, .cpp),
   from the ProCo RAT model. Modified for BBD-104: a linear voltage-controlled current source element (ideal op amp
   stages) in the netlist, and 16-byte alignment of the oversampler's vector type. The circuit model of BBD-104
-  (src/engine.h) is BBD-104's own, built with them in the Lemus manner.
+  (src/engine.h) is BBD-104's own, built with them in the Lemus manner. The solver and oversampler now live in
+  common/src/lemus/ and serve every pedal; LPF-101's, PHS-103's and MRF-105's circuit models are likewise their own.
+
+  https://github.com/lemus-dev/lemus   commit 65f2da7, machines/rat/core
+  OPD-308's circuit model is Lemus's ProCo RAT model: pedals/opd308/src/rat/ (pedal.h, pedal.cpp, devices.h, unit.h,
+  unit.cpp), unchanged except a Channel::prepare overload that takes the oversampling factor (marked "pedalrack").
+  Copyright the Lemus authors.
 
 CA-72 pictures (GPL-3.0-or-later)
   Copyright (C) 2026 Idle Foundry Ltd.   https://github.com/idlefoundry/ca-72   commit 3f99076

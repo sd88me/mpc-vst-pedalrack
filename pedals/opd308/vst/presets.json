@@ -1,0 +1,119 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Classic Crunch",
+   "values": {
+    "distortion": 4,
+    "filter": 4,
+    "volume": 5
+   }
+  },
+  {
+   "name": "Full Rodent",
+   "values": {
+    "distortion": 10,
+    "filter": 3,
+    "volume": 4
+   }
+  },
+  {
+   "name": "Clean Boost",
+   "values": {
+    "distortion": 0,
+    "filter": 0,
+    "volume": 7
+   }
+  },
+  {
+   "name": "Edge Of Breakup",
+   "values": {
+    "distortion": 2,
+    "filter": 2,
+    "volume": 6
+   }
+  },
+  {
+   "name": "Dark Fuzz",
+   "values": {
+    "distortion": 8,
+    "filter": 8,
+    "volume": 6
+   }
+  },
+  {
+   "name": "Bright Lead",
+   "values": {
+    "distortion": 7,
+    "filter": 1,
+    "volume": 5
+   }
+  },
+  {
+   "name": "Bass Grit",
+   "values": {
+    "distortion": 5,
+    "filter": 6,
+    "volume": 5,
+    "input": -3
+   }
+  },
+  {
+   "name": "Doom Wall",
+   "values": {
+    "distortion": 10,
+    "filter": 7,
+    "volume": 5,
+    "input": 6
+   }
+  },
+  {
+   "name": "Drum Smash",
+   "values": {
+    "distortion": 6,
+    "filter": 3,
+    "volume": 4,
+    "input": 6
+   }
+  },
+  {
+   "name": "Synth Bite",
+   "values": {
+    "distortion": 3,
+    "filter": 5,
+    "volume": 5,
+    "input": -6
+   }
+  },
+  {
+   "name": "Lo-Fi Telephone",
+   "values": {
+    "distortion": 9,
+    "filter": 0,
+    "volume": 3,
+    "input": -12
+   }
+  },
+  {
+   "name": "Hot Input",
+   "values": {
+    "distortion": 5,
+    "filter": 4,
+    "volume": 4,
+    "input": 12
+   }
+  },
+  {
+   "name": "Gentle Warmth",
+   "values": {
+    "distortion": 1,
+    "filter": 6,
+    "volume": 6,
+    "input": -6
+   }
+  }
+ ]
+}

@@ -37,7 +37,7 @@ if [ "$MODE" = beta ] || [ "$MODE" = profile ]; then NAME="$NAME Beta"; UIDS=$BE
 EXTRA=(); if [ "$MODE" = profile ]; then EXTRA=(-DBB_PROFILE); fi
 python3 -P tools/gen_params.py
 FLAGS=(-std=c++17 -pthread -fPIC -shared -fvisibility=hidden -fvisibility-inlines-hidden -ffunction-sections -fdata-sections
-       -Wall -Wextra -O3 -ffast-math -fno-finite-math-only -I"$SDK/framework" -Icommon/src -I"$P/src"
+       -Wall -Wextra -O3 -ffast-math -fno-finite-math-only -I"$SDK/framework" -Icommon/src -Icommon/src/lemus -I"$P/src"
        -Wl,--gc-sections -Wl,-s -Wl,--version-script="$SDK/tools/exports.map")
 SRCS=("${SOURCES[@]/#/$P/}" common/src/lemus/dk.cpp common/src/lemus/oversampler.cpp)
 
