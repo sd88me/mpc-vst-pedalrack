@@ -1,9 +1,9 @@
-"""OPD-308's tabs for the MPC's 1280x628 plugin area, in the series' look (BBD-104's: a black face between oak cheeks, white
-legends, white-outlined sections under white title plates, the lamp and the footswitch below): INPUT (the plugin's gain in
-front of the pedal), then the pedal's own three knobs in its order, DISTORTION, FILTER, VOLUME. SETUP: OUTPUT, QUALITY, CHANNELS.
-Every control is an existing picture (CA-72's, via make_skin.py). No maker's marks."""
+"""OPD-308's tabs for the MPC's 1280x628 plugin area. PEDAL is the real pedal (the 1984 White Face's top, drawn at its
+measured size from Lemus's measurements: pedal_art.py), unlike the rest of the series; SETUP and PRESETS keep the series' look.
+No maker's marks."""
 import make_skin as m
 from parts import *  # noqa: F401,F403
+import pedal_art as art
 
 ROW = 252
 NAME_DY = -88
@@ -16,21 +16,25 @@ def nameplate(t):
 
 
 def pedal_tab(params, out):
+    """The pedal as it is: the 1984 White Face's top at its measured size (pedal_art.py). Beside it, what the pedal does
+    not have: INPUT (the plugin's gain in front of it) on the left, the effect's lamp on the right (the hardware has no LED)."""
     t = Tab("PEDAL", ["input", "distortion", "filter", "volume", "effect"])
-    nameplate(t)
-    a0, a1 = X0, X0 + 220
-    b0, b1 = a1 + 12, X1
-    plate_box(t, a0, a1, 78, 428, "INPUT")
-    K(t, "input", (a0 + a1) // 2, ROW, 44, "in_db", "GAIN", ring=58, bw=124, name_dy=NAME_DY)
-    plate_box(t, b0, b1, 78, 428, "DISTORTION")
-    w = (b1 - b0) // 3
-    for i, (key, name, dial) in enumerate([("distortion", "DISTORTION", "ten"), ("filter", "FILTER", "ten"), ("volume", "VOLUME", "ten")]):
-        K(t, key, b0 + w // 2 + i * w, ROW, 56, dial, name, kind="big", ring=78, bw=150, name_dy=NAME_DY - 8)
-    chip(t, b0 + 18, 402, "FILTER", 14, "solid", pad=11)
-    t.text(b0 + 110, 402, "clockwise is darker", 16, False, INK, "lm")
-    bypass_lamp(t, 950, 466, "BYPASS")
-    footswitch(t, "effect", 950, 556, "BYPASS")
-    name_plate(t, 400, 556, 280, 56, "OP AMP + DIODE CLIPPER", "CIRCUIT MODEL")
+    art.draw_page(t)
+    for key in ("distortion", "filter", "volume"):
+        cx, cy = art.knob_centre(key)
+        r = int(art.KN["skirt_d"] / 2 * art.MM) + 6
+        K(t, key, round(cx), round(cy), r, None, None, kind=art.knob, vs=0, sweep=150)
+    fx, fy = art.footswitch_centre()
+    s = art.footswitch_side()
+    spr = art.footswitch(s)
+    t.controls.append(dict(kind="pair", key="effect", cx=round(fx), cy=round(fy), w=s, h=s, draw=lambda st: spr))
+    # the plugin's own: INPUT on the left, the effect lamp on the right
+    lx = art.PX0 // 2
+    t.text(lx, 214, "INPUT", 18, True, INK)
+    K(t, "input", lx, 300, 44, "in_db", None, ring=58, bw=124)
+    rx = (art.PX0 + art.OW * art.MM + m.W) // 2
+    bypass_lamp(t, round(rx), 300, "EFFECT")
+    t.text(round(rx), 360, "true bypass", 14, False, (150, 150, 146))
     return t
 
 
@@ -69,4 +73,4 @@ QBLOCKS = {
 
 PRESET_FILE = "opd308-presets.dat"
 PRESET_HOLDS = "The knobs and INPUT: not OUTPUT, BYPASS, QUALITY or CHANNELS."
-TILE_BOX = (232, 30, 772, 250)   # the browser tile: DISTORTION and FILTER
+TILE_BOX = art.TILE_BOX           # the browser tile: the legend box and the three knobs

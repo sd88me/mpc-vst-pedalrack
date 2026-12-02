@@ -470,14 +470,17 @@ def readout_box(t, cx, cy, rr, w=92):
                              outline=(84, 84, 80, 255), width=SS)
 
 
-def add_knob(t, key, cx, cy, r, spec, name, kind="knob", vs=22, bw=104, ring=None, name_dy=-1):
+def add_knob(t, key, cx, cy, r, spec, name, kind="knob", vs=22, bw=104, ring=None, name_dy=-1, sweep=135):
     """A knob: scale and name into the background, its value display, a 64-frame filmstrip, the layout line. name_dy: the
-    name's baseline relative to the knob's centre (the same on every knob of a row puts the names on one line)."""
+    name's baseline relative to the knob's centre (the same on every knob of a row puts the names on one line). spec None:
+    no scale or name (the tab drew them). kind: a picture name, or a function (hi-res side, degrees) -> RGBA. sweep: the
+    travel either side of 12 o'clock."""
     side = 2 * r + 10
-    t.dial(cx, cy, r, spec, name, name_dy=name_dy, ring=ring)
+    if spec is not None:
+        t.dial(cx, cy, r, spec, name, name_dy=name_dy, ring=ring)
     if vs:
         readout_box(t, cx, cy, r)
-    t.controls.append(dict(kind="knob", key=key, cx=cx, cy=cy, r=r, side=side, sprite=kind, vs=vs, bw=bw))
+    t.controls.append(dict(kind="knob", key=key, cx=cx, cy=cy, r=r, side=side, sprite=kind, vs=vs, bw=bw, sweep=sweep))
 
 
 def add_selector(t, key, cx, cy, r, labels, name, vs=22, name_dy=None):
@@ -537,7 +540,8 @@ def age(t, seed=11):
 
 
 def render_controls(t, out, params, preview):
-    age(t)
+    if not getattr(t, "no_age", False):      # a tab that draws its own face (OPD-308's pedal) keeps it as drawn
+        age(t)
     final_bg = t.hi.convert("RGB").resize((W, H), Image.LANCZOS)
     prev = final_bg.convert("RGBA")
     for c in t.controls:
@@ -546,15 +550,19 @@ def render_controls(t, out, params, preview):
         if k in ("knob", "selector"):
             side, r = c["side"], c["r"]
             kind = c.get("sprite", "pointer" if k == "selector" else "knob")
-            d = 2 * r - (0 if kind != "pointer" else 4)
-            spr, cap = knob_sprite(kind, d if kind != "big" else d)
+            sweep = c.get("sweep", 135)   # degrees either side of 12 o'clock
+            if callable(kind):            # a knob drawn per angle by its tab: kind(hi-res side, degrees) -> RGBA
+                spr = cap = None
+            else:
+                d = 2 * r - (0 if kind != "pointer" else 4)
+                spr, cap = knob_sprite(kind, d if kind != "big" else d)
             n = c.get("n", 6) if k == "selector" else FRAMES
             frames = []
             for i in range(n):
                 v = i / (n - 1)
-                deg = sel_angle(i, n) if k == "selector" else -135 + 270 * v
+                deg = sel_angle(i, n) if k == "selector" else -sweep + 2 * sweep * v
                 bgc = crop_hi(t, c["cx"], c["cy"], side, side)
-                kn = turned(spr, cap, deg)
+                kn = kind(bgc.width, deg) if callable(kind) else turned(spr, cap, deg)
                 bgc.alpha_composite(kn, ((bgc.width - kn.width) // 2, (bgc.height - kn.height) // 2))
                 frames.append(to_rgb_final(bgc, side, side))
             out.save(strip_from(frames, side, side), key + ".png")

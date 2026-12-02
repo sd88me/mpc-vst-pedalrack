@@ -17,6 +17,13 @@ Lemus (AGPL-3.0)
   through one exp (both marked "pedalrack").
   Copyright the Lemus authors.
 
+  OPD-308's PEDAL page is drawn from Lemus's measurements of a 1984 ProCo RAT's top (machines/rat/docs/panel.json, copied
+  as pedals/opd308/skin/assets/rat-panel.json; panel.md there says how they were made). No maker's marks are drawn.
+
+Nimbus Sans Bold (AGPL-3.0 with an exception, URW base 35, tag 20200910)
+  Copyright 2014 (URW)++ Design & Development   pedals/opd308/skin/assets/NimbusSans-Bold.ttf, COPYING-urw-base35.txt,
+  LICENSE-urw-base35.txt (via Lemus machines/rat/fonts, unmodified). OPD-308's pedal legends, baked into its pictures.
+
 CA-72 pictures (GPL-3.0-or-later)
   Copyright (C) 2026 Idle Foundry Ltd.   https://github.com/idlefoundry/ca-72   commit 3f99076
   skin/assets/*.png (knobs, pointer knob, toggles, rockers, jack, jewel, push button, screws), as drawn into the skin's
