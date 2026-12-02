@@ -327,6 +327,27 @@ def qlinks_for(pages):
             "Program Mode Q-Links": prog}
 
 
+def browser_images():
+    """Sounds mode tile and Track Edit icon with the SDK's tools/make_tile.py (MPC_SDK): the pedal's tile area of its first page
+    (tabs.TILE_BOX) as the background, its name in the panel's URW Gothic Demi. Without make_tile, the plain crop (ART/tile.png).
+    The MPC only shows these for instruments: for an effect they are a finished-looking folder, not something MPC OS displays."""
+    import subprocess, tempfile
+    out = os.path.join(OUT, "browser_images")
+    sdk = os.environ.get("MPC_SDK") or os.path.expanduser("~/mpc-plugin-builder-sdk-main")
+    tool = os.path.join(sdk, "tools", "make_tile.py")
+    name = re.search(r'^NAME="([^"]+)"', open(os.path.join(ROOT, "pedal.sh")).read(), re.M).group(1)
+    page = os.path.join(ROOT, "vst", "preview", (getattr(tb, "ALL")[0].__name__.replace("_tab", "")) + ".png")
+    if not os.path.isfile(tool) or not os.path.isfile(page):
+        print("make_tile.py or %s not found: the plain tile instead" % page)
+        shutil.copy(os.path.join(ART, "tile.png"), os.path.join(out, "soundsmode.png"))
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        bg = os.path.join(tmp, "bg.png")
+        Image.open(page).crop(getattr(tb, "TILE_BOX", (20, 30, 560, 250))).save(bg)
+        subprocess.run([sys.executable, tool, "--name", name, "--background", bg,
+                        "--font", os.path.join(REPO, "common", "skin", "assets", "URWGothic-Demi.otf"), "--out", out], check=True)
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -351,7 +372,7 @@ def main():
         raise SystemExit("controls without a Q-Link: %s" % sorted(missing))
     pages.append(presets_page(len(order)))
     os.makedirs(os.path.join(OUT, "browser_images"))
-    shutil.copy(os.path.join(ART, "tile.png"), os.path.join(OUT, "browser_images", "soundsmode.png"))
+    browser_images()
     tui = {"pageData": {"version": 1,
                         "componentDefinitions": {"version": 2, "importFiles": [],
                                                  "localComponentDefinitions": [overlay_def()] + [{"key": k, "value": v} for k, v in DEFS.items()]},

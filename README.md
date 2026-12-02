@@ -47,7 +47,7 @@ Circuit-modelled effects pedals for the MPC's built-in plugin host: MPC OS 3.x s
     ./build.sh <slug> beta     # the same as "<Name> Beta"
     ./build.sh all [beta]
 
-It needs the MPC Plugin SDK with preset files (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-preview`). Build `host_sim` into its `.sdk-tools/` once. It also needs zig 0.14, g++, and Python 3 with Pillow. The skins are generated with `PEDAL_DIR=pedals/<slug> python3 tools/make_tui.py`, and the previews with `tools/preview_tui.py`. Each skin carries the SD88ME mark, a divider and the series' Pedal Rack sigil (ratio 1:6), from the asset pack (`common/skin/assets/brand/`).
+It needs the MPC Plugin SDK with preset files (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-preview`). Build `host_sim` into its `.sdk-tools/` once. It also needs zig 0.14, g++, and Python 3 with Pillow. The skins are generated with `PEDAL_DIR=pedals/<slug> python3 tools/make_tui.py`, and the previews with `tools/preview_tui.py`. The Sounds mode tile and Track Edit icon (`skins/browser_images/`) come from the SDK's `tools/make_tile.py` (`MPC_SDK`, else `~/mpc-plugin-builder-sdk-main`): the first page's tile area behind the name in URW Gothic. Each skin carries the SD88ME mark, a divider and the series' Pedal Rack sigil (ratio 1:6), from the asset pack (`common/skin/assets/brand/`).
 
 ## Install
 
