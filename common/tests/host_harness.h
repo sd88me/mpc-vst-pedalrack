@@ -202,6 +202,20 @@ static void userPresets(ControlFn control, int fl, float fv, int sw, int sv)
     CHECK(pd_dbg_presets(e) == before + 1, "one more user preset (%d)", pd_dbg_presets(e));
     CHECK(progName(e, kFactory + before) == (before < 9 ? "U0" : "U") + std::to_string(before + 1) + " My Sound", "program name %s", progName(e, kFactory + before).c_str());
     CHECK(std::lround(e->getParameter(e, kKbOpen)) == 0, "SAVE closes the keyboard");
+    if (const char* pf = std::getenv("MPC_PLUGIN_FOLDER")) // the MPC preset file, in the MPC's user-preset folder and mirrored into Presets/
+    {
+        const std::string plug = pf, name = plug.substr(plug.rfind('/') + 1), drive = plug.substr(0, plug.rfind('/', plug.rfind('/') - 1));
+        const std::string file = drive + "/MPC Documents/Plugin Presets/Insert Effects/" + name + "/My Sound.xpl";
+        std::FILE* x = std::fopen(file.c_str(), "rb");
+        std::string text;
+        if (x) { char buf[8192]; size_t n; while ((n = std::fread(buf, 1, sizeof buf, x)) > 0) text.append(buf, n); std::fclose(x); }
+        CHECK(text.find("<pluginstate>") != std::string::npos && text.find("<state64>") != std::string::npos &&
+              text.find("isInstrument=\"0\"") != std::string::npos && text.find("<preset>My Sound</preset>") != std::string::npos,
+              "SAVE writes the MPC preset file %s", file.c_str());
+        std::FILE* m = std::fopen((plug + "/Presets/100-User-My Sound.xpl").c_str(), "rb");
+        CHECK(m != nullptr, "the user preset is mirrored into Presets/ for the MPC's picker");
+        if (m) std::fclose(m);
+    }
     AEffect* f = open();
     pd_dbg_tick(f);
     CHECK(progName(f, kFactory + before).find("My Sound") != std::string::npos, "the second instance lists it: %s", progName(f, kFactory + before).c_str());
@@ -217,6 +231,12 @@ static void userPresets(ControlFn control, int fl, float fv, int sw, int sv)
     pd_dbg_tick(f);
     CHECK(pd_dbg_presets(f) == before, "deleted (%d left)", pd_dbg_presets(f));
     CHECK(progName(f, kFactory + before).find("--") != std::string::npos, "the slot is free: %s", progName(f, kFactory + before).c_str());
+    if (const char* pf = std::getenv("MPC_PLUGIN_FOLDER"))
+    {
+        std::FILE* m = std::fopen((std::string(pf) + "/Presets/100-User-My Sound.xpl").c_str(), "rb");
+        CHECK(m == nullptr, "DELETE removes its copy in Presets/");
+        if (m) std::fclose(m);
+    }
     pd_dbg_tick(e);
     CHECK(pd_dbg_presets(e) == before, "the first instance sees the delete");
     pd_dbg_no_guards(e);

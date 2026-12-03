@@ -18,10 +18,10 @@ g++ -std=c++17 -O3 -ffast-math -fno-finite-math-only -Wall -Wextra -Wno-dangling
 "$T/engine_compare"
 SRC=("$P/src/Bbd104Plugin.cpp" "${ENG[@]}" "$P/tests/host_test.cpp")
 FLAGS=(-std=c++17 -g -pthread -Wall -Wextra -DBB_TEST -I"$SDK/framework" "${INC[@]}")
-# MPC_PLUGIN_FOLDER: the user presets file lands in $T.
+# MPC_PLUGIN_FOLDER: the user preset files land in $T/drive/MPC Documents/Plugin Presets.
 g++ "${FLAGS[@]}" -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -o "$T/host_test" "${SRC[@]}" -lm
-rm -f "$T/bbd104-presets.dat"
-MPC_PLUGIN_FOLDER="$T" ASAN_OPTIONS=detect_leaks=1 "$T/host_test" all "$T"
+rm -rf "$T/drive"; PF="$T/drive/VST2 Plugins/sd88me - VST - bbd104"; mkdir -p "$PF/Presets"   # a fake drive: the plugin folder, and the MPC's user-preset folder beside it
+MPC_PLUGIN_FOLDER="$PF" ASAN_OPTIONS=detect_leaks=1 "$T/host_test" all "$T"
 g++ "${FLAGS[@]}" -O1 -fsanitize=thread -o "$T/host_test_tsan" "${SRC[@]}" -lm
-MPC_PLUGIN_FOLDER="$T" TSAN_OPTIONS=halt_on_error=1 "$T/host_test_tsan" threads
-rm -f "$T/bbd104-presets.dat"
+MPC_PLUGIN_FOLDER="$PF" TSAN_OPTIONS=halt_on_error=1 "$T/host_test_tsan" threads
+rm -rf "$T/drive"; PF="$T/drive/VST2 Plugins/sd88me - VST - bbd104"; mkdir -p "$PF/Presets"   # a fake drive: the plugin folder, and the MPC's user-preset folder beside it

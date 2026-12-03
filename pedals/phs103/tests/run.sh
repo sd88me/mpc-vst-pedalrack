@@ -15,8 +15,8 @@ g++ -std=c++17 -O3 -ffast-math -fno-finite-math-only -Wall -Wextra "${INC[@]}" -
 SRC=("$P/src/Phs103Plugin.cpp" "${ENG[@]}" "$P/tests/host_test.cpp")
 FLAGS=(-std=c++17 -g -pthread -Wall -Wextra -Wno-format-truncation -DBB_TEST -I"$SDK/framework" "${INC[@]}" -Icommon/tests)
 g++ "${FLAGS[@]}" -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -o "$T/host_test" "${SRC[@]}" -lm
-rm -f "$T/phs103-presets.dat"
-MPC_PLUGIN_FOLDER="$T" ASAN_OPTIONS=detect_leaks=1 "$T/host_test" all
+rm -rf "$T/drive"; PF="$T/drive/VST2 Plugins/sd88me - VST - phs103"; mkdir -p "$PF/Presets"   # a fake drive: the plugin folder, and the MPC's user-preset folder beside it
+MPC_PLUGIN_FOLDER="$PF" ASAN_OPTIONS=detect_leaks=1 "$T/host_test" all
 g++ "${FLAGS[@]}" -O1 -fsanitize=thread -o "$T/host_test_tsan" "${SRC[@]}" -lm
-MPC_PLUGIN_FOLDER="$T" TSAN_OPTIONS=halt_on_error=1 "$T/host_test_tsan" threads
-rm -f "$T/phs103-presets.dat"
+MPC_PLUGIN_FOLDER="$PF" TSAN_OPTIONS=halt_on_error=1 "$T/host_test_tsan" threads
+rm -rf "$T/drive"; PF="$T/drive/VST2 Plugins/sd88me - VST - phs103"; mkdir -p "$PF/Presets"   # a fake drive: the plugin folder, and the MPC's user-preset folder beside it

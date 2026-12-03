@@ -86,5 +86,24 @@ PY
 [ -f "$P/skins/TUI.json" ] || python3 -P tools/make_tui.py
 cp -r "$P/skins/." "$FOLDER/Plugin Skins/"
 cp LICENSE THIRD-PARTY-NOTICES.txt "$FOLDER/"
+# The factory presets as MPC preset files (as Jupe-6): Presets/000-Init.xpl, NNN-Factory-<name>.xpl, made by the SDK's
+# tools/presets.py from vst/presets.json, through a native build of this identity (it reads the plugin's real state and
+# checks every file loads back). Their library path is the marker @LIBRARY@ until install fills it in (presets.py retarget).
+XP="build/$PEDAL/xpl"; rm -rf "$XP"; mkdir -p "$XP/build/native" "$XP/presets"
+cp "$FOLDER/plugin.json" "$XP/"
+XSLUG=$(python3 -c 'import re,sys; print(re.sub(r"[^a-z0-9]", "-", sys.argv[1].lower()))' "$NAME")
+"$ZIG" c++ "${FLAGS[@]}" "${DEFS[@]}" -target x86_64-linux-gnu.2.31 -o "$XP/build/native/$XSLUG.so" "${SRCS[@]}"
+python3 -P - "$P/vst/presets.json" "$XP/presets/presets.json" <<'PY'
+import json, sys
+src = json.load(open(sys.argv[1]))["presets"]
+out = [{"name": "Init", "number": 0}]
+for p in src:
+    if p["name"] == "Init":
+        continue
+    out.append({"folder": "Factory", "name": p["name"].replace("-", " "), "values": p.get("values", {})})
+json.dump({"presets": out}, open(sys.argv[2], "w"), indent=1)
+PY
+rm -rf "$FOLDER/Presets"
+python3 "$SDK/tools/presets.py" build "$XP" --out "$FOLDER" | tail -1
 python3 "$SDK/tools/validate.py" "$FOLDER" || true
 echo "built: $FOLDER"

@@ -6,16 +6,17 @@
 // pending bit; process() hands pending values to the circuit at the start of the block. The audio thread takes no lock.
 // A worker thread does what the presets need: the preset file, releasing the momentary buttons, telling the host.
 //
-// Presets: the PRESET menu (VST programs) lists the factory presets (vst/presets.json), then kFavSlots user presets
-// ("U01 <name>", user_presets.h). SAVE opens the drawn keyboard (kb_open = 1) with the picked preset's name, and its SAVE key
-// stores the sound as it was when the keyboard opened: over the user preset of that name, else in the first free slot.
-// DELETE removes the user preset that is picked. The buttons and keys are parameters after the circuit's (local_params.py).
+// Presets: the PRESET menu (VST programs) lists the factory presets (vst/presets.json; also shipped as MPC preset files in the
+// plugin folder's Presets/), then kFavSlots user presets ("U01 <name>"): the user's MPC preset files (xpl_presets.h), which the
+// MPC's own save icon writes too. SAVE opens the drawn keyboard (kb_open = 1) with the picked preset's name, and its SAVE key
+// writes the sound as it was when the keyboard opened as <name>.xpl (over a file of that name). DELETE removes the picked user
+// preset's file. The buttons and keys are parameters after the circuit's (local_params.py).
 #pragma once
 
 #include "mpc_plugin.h"
 
 #include "pedal_dsp.h"
-#include "user_presets.h"
+#include "xpl_presets.h"
 
 #include <algorithm>
 #include <atomic>
@@ -23,6 +24,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <cstdio>
 #include <mutex>
 #include <string>
 #include <strings.h>
@@ -52,7 +54,7 @@ inline long long nowMs()
 class PluginBase : public mpc::Plugin
 {
 public:
-    // slug: names the user presets file (<slug>-presets.dat) and the profile log.
+    // slug: names the old user presets file (<slug>-presets.dat, moved to preset files once) and the profile log.
     PluginBase(const mpc::PluginInfo& info, const char* slug) : mpc::Plugin(info), slug_(slug)
     {
         for (int i = 0; i < NPARAMS; ++i)
@@ -87,7 +89,8 @@ public:
     {
         // (Not mpc::contentPath(): a function-local static std::string segfaults at dlclose.)
         const std::string folder = mpc::detail::computePluginFolder();
-        if (!folder.empty()) user_.open(folder + "/" + slug_ + "-presets.dat");
+        user_.open(folder, slug_);
+        moveOldPresets();
         reloadPresets();
         for (int i = 0; i < NPARAMS; ++i) toEngine(i, get(i));
         enginePrepare(48000);
@@ -276,7 +279,7 @@ public:
         for (const Change& c : changes) change(c);
         if ((force || ++ticks_ % 100 == 0) && changes.empty()) // another instance may have saved
         {
-            std::lock_guard<std::mutex> file(UserPresets::lock());
+            std::lock_guard<std::mutex> file(XplPresets::lock());
             if (user_.stamp() != stamp_)
             {
                 reloadLocked();
@@ -340,7 +343,7 @@ public:
     {
         std::lock_guard<std::mutex> g(mutex_);
         int n = 0;
-        for (const UserPreset& p : names_) n += p.used() ? 1 : 0;
+        for (const XplPresets::Slot& p : names_) n += p.used() ? 1 : 0;
         return n;
     }
 #endif
@@ -365,7 +368,7 @@ protected:
     }
 
 private:
-    struct Change { bool save; int slot; std::string name, state; }; // save: name + state; else delete slot (named name)
+    struct Change { bool save; std::string name, state, path; }; // save: name + state; else delete the file at path
 
     float* scratch(int n)
     {
@@ -410,7 +413,7 @@ private:
         {
             const int slot = currentProgram() - kFactory;
             if (slot >= 0 && slot < kFavSlots && names_[(size_t)slot].used())
-                changes_.push_back({false, slot, names_[(size_t)slot].name, ""});
+                changes_.push_back({false, names_[(size_t)slot].name, "", names_[(size_t)slot].path});
         }
         else if (index >= kKbFirst && index < kKbFirst + kKbCount && kbOpen_.load())
             key(index - kKbFirst);
@@ -439,7 +442,7 @@ private:
             std::string name = kbName_;
             while (!name.empty() && name.back() == ' ') name.pop_back();
             if (name.empty()) name = "User";
-            changes_.push_back({true, -1, name, kbState_});
+            changes_.push_back({true, name, kbState_, ""});
             kbOpen_.store(false);
         }
         kbDirty_.store(true);
@@ -447,35 +450,91 @@ private:
 
     void change(const Change& c) // worker
     {
-        std::lock_guard<std::mutex> file(UserPresets::lock());
+        std::lock_guard<std::mutex> file(XplPresets::lock());
+        if (c.save) user_.write(c.name, xplText(c.name, c.state));
+        else user_.remove(c.path);
         user_.load();
-        int slot = -1;
-        if (c.save)
-        {
-            for (int i = 0; i < kFavSlots && slot < 0; ++i)
-                if (user_.slots[(size_t)i].used() && !strcasecmp(user_.slots[(size_t)i].name.c_str(), c.name.c_str())) slot = i;
-            for (int i = 0; i < kFavSlots && slot < 0; ++i)
-                if (!user_.slots[(size_t)i].used()) slot = i;
-            if (slot >= 0) user_.slots[(size_t)slot] = {c.name, c.state};
-        }
-        else if (user_.slots[(size_t)c.slot].name == c.name) // still the preset that was picked
-            user_.slots[(size_t)c.slot] = UserPreset();
-        user_.save();
         stamp_ = user_.stamp();
         std::lock_guard<std::mutex> g(mutex_);
-        names_ = user_.slots; // (what we meant to write, also when the drive refused)
+        names_ = user_.slots;
         nameProgramsLocked();
-        if (c.save && slot >= 0) currentProgram_ = kFactory + slot; // the new preset is the picked one
+        if (c.save) // the new preset is the picked one
+            for (int i = 0; i < kFavSlots; ++i)
+                if (names_[(size_t)i].used() && !strcasecmp(names_[(size_t)i].name.c_str(), UserPresets::clean(XplPresets::fileName(c.name)).c_str()))
+                    currentProgram_ = kFactory + i;
         display_ = true;
+    }
+
+    // The MPC preset file for a sound: the framework's state chunk (every parameter at its default, the preset's values over
+    // it) in a VST bank, in the MPC's XML, naming this library's path and uid (the MPC loads it only then).
+    std::string xplText(const std::string& name, const std::string& state)
+    {
+        std::vector<float> v((size_t)numParams());
+        for (int i = 0; i < numParams(); ++i) v[(size_t)i] = param(i).def;
+        forFields(state.c_str(), state.c_str() + state.size(), [&](int i, float plain) { v[(size_t)i] = plain; });
+        std::vector<uint8_t> chunk, extra;
+        auto putU32 = [&chunk](uint32_t x) { for (int k = 0; k < 4; ++k) chunk.push_back((uint8_t)(x >> (8 * k))); };
+        auto putF32 = [&putU32](float f) { uint32_t x; std::memcpy(&x, &f, 4); putU32(x); };
+        chunk.insert(chunk.end(), {'M', 'P', 'C', 'P'});
+        putU32(2);
+        putU32((uint32_t)numParams());
+        for (int i = 0; i < numParams(); ++i)
+        {
+            const std::string& id = param(i).id;
+            chunk.push_back((uint8_t)std::min<size_t>(id.size(), 255));
+            chunk.insert(chunk.end(), id.begin(), id.begin() + (long)std::min<size_t>(id.size(), 255));
+            putF32(v[(size_t)i]);
+            putF32(param(i).toNormalised(v[(size_t)i]));
+        }
+        saveExtraState(extra);
+        putU32((uint32_t)extra.size());
+        chunk.insert(chunk.end(), extra.begin(), extra.end());
+        std::vector<uint8_t> bank;
+        auto be32 = [&bank](uint32_t x) { for (int k = 3; k >= 0; --k) bank.push_back((uint8_t)(x >> (8 * k))); };
+        bank.insert(bank.end(), {'C', 'c', 'n', 'K'});
+        be32((uint32_t)(160 + chunk.size() - 8));
+        bank.insert(bank.end(), {'F', 'B', 'C', 'h'});
+        be32(1);
+        be32((uint32_t)info().uniqueId);
+        be32((uint32_t)info().version);
+        be32((uint32_t)programs_.size());
+        bank.resize(156, 0);
+        be32((uint32_t)chunk.size());
+        bank.insert(bank.end(), chunk.begin(), chunk.end());
+        char uid[16], when[32];
+        std::snprintf(uid, sizeof uid, "%x", (unsigned)info().uniqueId);
+        const std::time_t t = std::time(nullptr);
+        std::strftime(when, sizeof when, "%Y-%m-%d-%H-%M", std::localtime(&t));
+        using X = XplPresets;
+        return std::string("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<pluginstate>\n  <version file=\"1\" date=\"") + when + "\"/>\n" +
+               "  <PLUGIN name=\"" + X::xmlText(info().name) + "\" format=\"VST\" category=\"" + X::xmlText(user_.manifest("category")) +
+               "\" manufacturer=\"" + X::xmlText(info().vendor) + "\" version=\"" + X::xmlText(user_.manifest("version")) + "\" file=\"" +
+               X::xmlText(mpc::detail::libraryPath()) + "\" uid=\"" + uid + "\" isInstrument=\"0\" fileTime=\"0\" infoUpdateTime=\"0\" numInputs=\"" +
+               std::to_string(info().numInputs) + "\" numOutputs=\"" + std::to_string(info().numOutputs) + "\" isShell=\"0\"/>\n" +
+               "  <preset>" + X::xmlText(XplPresets::fileName(name)) + "</preset>\n  <state64>" + X::toBase64(bank) + "</state64>\n</pluginstate>\n";
+    }
+
+    // Once: the old <slug>-presets.dat's slots become preset files, and the .dat is renamed .dat.moved.
+    void moveOldPresets()
+    {
+        std::lock_guard<std::mutex> file(XplPresets::lock());
+        if (!user_.hasOldFile() || user_.dir().empty()) return;
+        UserPresets old;
+        old.open(user_.oldFile());
+        old.load();
+        bool ok = true;
+        for (const UserPreset& p : old.slots)
+            if (p.used()) ok = user_.write(p.name, xplText(p.name, p.state)) && ok;
+        if (ok) std::rename(user_.oldFile().c_str(), (user_.oldFile() + ".moved").c_str());
     }
 
     void reloadPresets()
     {
-        std::lock_guard<std::mutex> file(UserPresets::lock());
+        std::lock_guard<std::mutex> file(XplPresets::lock());
         reloadLocked();
     }
 
-    void reloadLocked() // UserPresets::lock() held
+    void reloadLocked() // XplPresets::lock() held
     {
         user_.load();
         stamp_ = user_.stamp();
@@ -634,11 +693,11 @@ private:
     uint64_t report_ = 0;
     int reportWait_ = 0;
     // presets
-    UserPresets user_;                // UserPresets::lock()
-    unsigned long long stamp_ = 0;    // UserPresets::lock(): the file as last read
+    XplPresets user_;                 // XplPresets::lock()
+    unsigned long long stamp_ = 0;    // XplPresets::lock(): the folder as last read
     std::mutex mutex_;                // the names, the program names, the keyboard's text, the queued changes
     std::mutex tickMutex_;            // one worker pass at a time
-    std::vector<UserPreset> names_;   // mutex_
+    std::vector<XplPresets::Slot> names_; // mutex_
     std::vector<Change> changes_;     // mutex_
     std::string kbName_, kbState_;    // mutex_: the name being typed, the sound SAVE took
     bool shift_ = false;              // mutex_

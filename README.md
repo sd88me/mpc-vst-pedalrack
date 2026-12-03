@@ -1,6 +1,6 @@
 # SD88ME Pedal Rack
 
-Seven circuit-modelled effects pedals for the MPC's built-in plugin host. Each one is modelled from its schematic and service manual, and has a native MPC screen, Q-Links, factory presets from the original manual, and 64 user presets.
+Seven circuit-modelled effects pedals for the MPC's built-in plugin host. Each one is modelled from its schematic and service manual, and has a native MPC screen, Q-Links, factory presets from the original manual, and user presets, all as MPC preset files.
 
 | Pedal | Modelled on | Effect |
 |---|---|---|
@@ -22,7 +22,7 @@ Version 1.0.0. Runs on MPC OS 3.10.1 and later with External Plugin Support on: 
 - **Real-world character always on.** Hiss, clock drift and part tolerances are part of the sound, as on the hardware.
 - **True bypass.** With BYPASS on, the signal comes out bit for bit as it went in, and the circuit sleeps to save CPU. LPF-101 is the exception: like the hardware, its dry signal still passes the DRIVE stage.
 - **The manuals' own sounds.** Each pedal's factory presets include the setups printed in its original manual, plus more for drums, synths and bass.
-- **64 user presets per pedal.** Save and name presets on the PRESETS page. They are shared by every project and instance of that pedal.
+- **MPC preset files.** Factory and user presets are `.xpl` files that the MPC's own preset browser lists and loads. Save and name up to 64 user presets on the PRESETS page, or with the MPC's save icon. They are shared by every project and instance of that pedal.
 - **MPC integration.** Q-Links in groups matching the panel, readouts in real units (ms, Hz, dB), tempo sync to the MPC's clock where the hardware has an LFO, tap tempo, and MIDI notes where the hardware has a pitch input.
 - **Light on CPU.** One instance costs 1.5–6 % of a Live III core in its default setting (see [CPU](#cpu)).
 
@@ -38,11 +38,15 @@ Load a pedal as an insert effect on a track, a program, a submix or the master (
 
 ### Presets
 
-- **Picking a preset:** use the MPC's **PRESET** menu at the top of the plugin screen. It lists the factory presets first, then the 64 user slots (U01–U64).
-- **Saving:** go to the **PRESETS** page and press **+ SAVE PRESET**. Type a name on the keyboard and press **ENTER**. The preset goes into the first free user slot, or replaces the picked user preset.
-- **Deleting:** pick a user preset, then press **− DELETE PRESET**.
-- **What a preset holds:** the sound. Settings about how the pedal sits in your setup are not changed by a preset: OUTPUT level, BYPASS, routing, channels and quality, sync and MIDI switches. Each pedal's PRESETS page lists what its presets hold.
-- User presets are kept in `<pedal>-presets.dat` in the plugin's folder. Back that file up to keep them.
+Every preset is an MPC preset file (`.xpl`), so the pedals work with the MPC's own preset browser as well as their own buttons.
+
+- **Factory presets** ship in the plugin folder's `Presets/` folder: `000-Init`, then a **Factory** folder with the manual's setups and the rest.
+- **Picking a preset:** use the MPC's **PRESET** menu at the top of the plugin screen. It lists the factory presets, then up to 64 user presets (U01–U64, by name).
+- **Saving:** go to the **PRESETS** page and press **+ SAVE PRESET**. Type a name on the keyboard and press **ENTER**. The sound is saved as `<name>.xpl` in the MPC's user-preset folder, `MPC Documents/Plugin Presets/Insert Effects/sd88me - VST - <Name>/`, replacing a preset of the same name. The MPC's own save icon saves to the same folder, and those presets appear in the list too.
+- **In the MPC's picker:** each user preset is also copied into the plugin's `Presets/` folder as `100-User-<name>.xpl`, so it shows in a **User** folder after the factory presets.
+- **Deleting:** pick a user preset, then press **− DELETE PRESET**. Its file and its copy are removed.
+- **What a preset holds:** picked from the PRESET menu, a preset sets the sound only. OUTPUT level, BYPASS, routing, channels and quality, and the sync and MIDI switches stay as they are. Each pedal's PRESETS page lists what its presets hold. A preset loaded from the MPC's own browser restores the whole plugin state.
+- **From version 0.1 betas:** user presets kept in the old `<pedal>-presets.dat` are moved to preset files the first time the pedal loads, and the old file is renamed `.dat.moved`.
 
 ### Tempo sync and tap tempo
 
@@ -239,7 +243,9 @@ Bypassed pedals sleep and cost almost nothing.
 - **MPC OS 3.10.1 and later:** copy each `sd88me - VST - <Name>` folder into `VST2 Plugins` on the internal drive (or a drive the MPC uses for plugins), then restart the MPC. The pedals appear under **sd88me** in the effect list.
 - **MPC OS 3.9 (for example a Force):** copy the folder to `/sdcard/Synths/`. Then, with the MPC app stopped, add a plugin-list entry to `MPC.settings` with the pedal's uid and `VST/<slug>-arm32.so`.
 
-When updating, keep `<pedal>-presets.dat` from the old folder to keep your user presets.
+User presets live in `MPC Documents/Plugin Presets/Insert Effects/`, outside the plugin folder, so updating a pedal keeps them.
+
+**Preset files belong to one install.** The MPC loads a preset file only if it names the plugin's library by its exact path. The SDK's installers (`mpc_remote.py`, `mpc_local.py`) fill that in. If you copy a folder by hand, first point its presets at the final place: `presets.py retarget "<folder>" --root "/media/<drive>/VST2 Plugins" --platform file64` (or `file32` on a 32-bit MPC). The pedals and their PRESET menu work either way.
 
 | Pedal | uid | Library |
 |---|---|---|
