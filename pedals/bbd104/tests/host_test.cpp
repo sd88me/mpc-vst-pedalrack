@@ -170,7 +170,7 @@ static void basics()
     AEffect* e = open();
     char b[64] = {0};
     e->dispatcher(e, effGetEffectName, 0, 0, b, 0);
-    CHECK(!std::strcmp(b, "BBD-104"), "name %s", b);
+    CHECK(!std::strcmp(b, "BBD-104 Analog Delay"), "name %s", b);
     CHECK(e->uniqueID == 0x42313034, "uid %x", e->uniqueID);
     CHECK(e->numParams == NTOTAL && e->numInputs == 2 && e->numOutputs == 2, "params %d in %d out %d", e->numParams, e->numInputs, e->numOutputs);
     CHECK(e->numPrograms == kFactory + kFavSlots, "programs %d", e->numPrograms);

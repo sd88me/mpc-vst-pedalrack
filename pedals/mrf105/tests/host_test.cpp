@@ -12,7 +12,7 @@ static void basics()
     AEffect* e = open();
     char b[64] = {0};
     e->dispatcher(e, effGetEffectName, 0, 0, b, 0);
-    CHECK(!std::strcmp(b, "MRF-105"), "name %s", b);
+    CHECK(!std::strcmp(b, "MRF-105 Filter Array"), "name %s", b);
     CHECK(e->numParams == NTOTAL, "params %d", e->numParams);
     for (int i = 0; i < NPARAMS; ++i)
         CHECK(std::fabs(mrf_dbg_control(e, i) - (PARAMS[i].nopts ? std::lround(PARAMS[i].def * (PARAMS[i].nopts - 1)) : PARAMS[i].min + PARAMS[i].def * (PARAMS[i].max - PARAMS[i].min))) < 1e-4,

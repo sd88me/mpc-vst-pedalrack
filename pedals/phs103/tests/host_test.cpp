@@ -12,7 +12,7 @@ static void basics()
     AEffect* e = open();
     char b[64] = {0};
     e->dispatcher(e, effGetEffectName, 0, 0, b, 0);
-    CHECK(!std::strcmp(b, "PHS-103"), "name %s", b);
+    CHECK(!std::strcmp(b, "PHS-103 Phaser"), "name %s", b);
     CHECK(e->numInputs == 2 && e->numOutputs == 2 && e->numParams == NTOTAL, "ins/outs/params");
     for (int i = 0; i < NPARAMS; ++i)
         CHECK(std::fabs(phs_dbg_control(e, i) - (PARAMS[i].nopts ? std::lround(PARAMS[i].def * (PARAMS[i].nopts - 1)) : PARAMS[i].min + PARAMS[i].def * (PARAMS[i].max - PARAMS[i].min))) < 1e-4,

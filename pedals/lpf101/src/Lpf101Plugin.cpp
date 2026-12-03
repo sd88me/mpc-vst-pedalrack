@@ -11,7 +11,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "LPF-101"
+#define BB_NAME "LPF-101 Lowpass Filter"
 #endif
 #ifndef BB_UID
 #define BB_UID 'L', '1', '0', '1' // released identity: never change. The beta build passes its own (build.sh).

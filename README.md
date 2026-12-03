@@ -12,6 +12,8 @@ Seven circuit-modelled effects pedals for the MPC's built-in plugin host. Each o
 | [CFX-108](#cfx-108-chorus--flanger) | Moog MF-108M Cluster Flux | Bucket-brigade chorus / flanger |
 | [RODENT-308](#rodent-308-distortion) | 1984 ProCo RAT | Op-amp distortion |
 
+In the MPC's plugin list each pedal appears with what it is: **BBD-104 Analog Delay**, **LPF-101 Lowpass Filter**, **PHS-103 Phaser**, **MRF-105 Filter Array**, **FRQ-107 Sync Oscillator**, **CFX-108 Chorus Flanger** and **RODENT-308 Distortion**.
+
 Version 1.0.0. Runs on MPC OS 3.10.1 and later with External Plugin Support on: MPC Live III, XL and other 64-bit units, and the 32-bit MPC X, Live, Live II, One, Key and Force. On MPC OS 3.9 the plugins can be added by hand (see [Install](#install)).
 
 ---

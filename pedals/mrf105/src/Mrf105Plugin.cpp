@@ -11,7 +11,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "MRF-105"
+#define BB_NAME "MRF-105 Filter Array"
 #endif
 #ifndef BB_UID
 #define BB_UID 'M', '1', '0', '5' // released identity: never change. The beta build passes its own (build.sh).
