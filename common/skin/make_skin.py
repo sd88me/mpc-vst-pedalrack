@@ -631,6 +631,23 @@ def render_controls(t, out, params, preview):
             prev.alpha_composite(frames[int(round(dn * (n - 1)))].convert("RGBA"), (int(c["cx"] - w / 2), int(c["cy"] - h / 2)))
             out.add('slider_v cx=%d cy=%d w=%d h=%d label="" key=%s strip=art/%s.png frames=%d ns=0 vs=%d' %
                     (c["cx"], c["cy"] + Y_OFF, w, h, key, key, n, c.get("vs", 0)))
+        elif k == "film":
+            # ready-made frames (final size, RGBA) laid over the face: a rendered knob (layout "knob") or a fader / slide switch ("slider_v")
+            w, h, fr = c["w"], c["h"], c["frames"]
+            frames = []
+            for f in fr:
+                bgc = to_rgb_final(crop_hi(t, c["cx"], c["cy"], w, h), w, h).convert("RGBA")
+                bgc.alpha_composite(f, ((w - f.width) // 2, (h - f.height) // 2))
+                frames.append(bgc.convert("RGB"))
+            n = len(frames)
+            out.save(strip_from(frames, w, h), key + ".png")
+            dn = default_norm(params, key)
+            prev.alpha_composite(frames[int(round(dn * (n - 1)))].convert("RGBA"), (int(c["cx"] - w / 2), int(c["cy"] - h / 2)))
+            if c.get("layout", "knob") == "knob":
+                out.add('knob cx=%d cy=%d r=%d label="" key=%s strip=art/%s.png frames=%d ns=0 vs=0 bw=%d' %
+                        (c["cx"], c["cy"] + Y_OFF, max(w, h) // 2, key, key, n, max(w, 60)))
+            else:
+                out.add('slider_v cx=%d cy=%d w=%d h=%d label="" key=%s strip=art/%s.png frames=%d ns=0 vs=0' % (c["cx"], c["cy"] + Y_OFF, w, h, key, key, n))
         elif k == "picture":
             # display only: one picture per value of its parameter (a lamp that follows a switch), no touch area
             files = []

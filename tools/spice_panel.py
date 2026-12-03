@@ -1,0 +1,78 @@
+"""The panels of the units that came from Analog Spice (DST-1, TS808, VCF-101, VCF-JUNO, VCF-PROFIT), drawn by that repo's own skin code
+(plugin-chain/skin/pages.py: the Blender-rendered pedals and filter plates, the ports' knobs and faders) and handed to a pedal's tabs.py as a
+1280 x 350 background and its moving parts, each with every frame it can show.
+
+    import spice_panel
+    bg, parts = spice_panel.panel("distortion")       # distortion, overdrive, four_pole, mono, juno
+    parts: [dict(key="K3", cx, cy (in the 350 px panel), w, h, kind="knob"|"pos"|"fader"|"state"|"toggle", frames=[RGBA...], default=index)]
+
+ANALOGSPICE: that repo's checkout (default ~/mpc-vst-analogspice). Its renders (plugin-chain/skin/rendered/) must be there."""
+import os
+import sys
+
+AS = os.environ.get("ANALOGSPICE", os.path.expanduser("~/mpc-vst-analogspice"))
+SKIN = os.path.join(AS, "plugin-chain", "skin")
+
+_pages = None
+
+
+def pages():
+    global _pages
+    if _pages is None:
+        if not os.path.isdir(SKIN):
+            sys.exit("need Analog Spice's checkout for the panels (ANALOGSPICE, now %s)" % AS)
+        sys.path.insert(0, SKIN)
+        cwd = os.getcwd()
+        os.chdir(SKIN)
+        try:
+            import pages as pg
+        finally:
+            os.chdir(cwd)
+        _pages = pg
+    return _pages
+
+
+DRAWERS = {"distortion": "distortion_panel", "overdrive": "overdrive_panel", "four_pole": "four_pole_panel", "mono": "mono_panel",
+           "juno": "juno_panel"}
+
+
+def panel(name):
+    P = pages()
+    cwd = os.getcwd()
+    os.chdir(SKIN)
+    try:
+        pg = P.Page(transparent=True, y0=0)
+        getattr(P, DRAWERS[name])(pg, 0)
+        bg = pg.im.crop((0, 0, P.W, 350))
+        parts = []
+        for p in pg.parts:
+            kind = p["kind"]
+            if p.get("frames"):
+                frames = list(p["frames"])
+            elif p.get("imgs"):
+                frames = list(p["imgs"])
+            elif p.get("img"):
+                frames = [p["img"](a) for a in range(p.get("n") or 2)]
+            elif kind == "knob":
+                frames = [pg.frame(p, a) for a in P.knob_angles(*p["angles"])]
+            elif kind == "pos":
+                frames = [pg.frame(p, a) for a in p["angles"]]
+            else:
+                frames = [pg.frame(p, a) for a in range(p.get("n") or 2)]
+            if kind == "toggle" and p.get("bid") == 0:
+                frames = frames[::-1]   # imgs are (not chosen, chosen); bid 0 = chosen when the value is 0
+            frames = [f.convert("RGBA") for f in frames]
+            d = p["default"]
+            if kind == "pos" and p.get("angles") and d not in range(len(frames)):
+                d = min(range(len(p["angles"])), key=lambda i: abs(p["angles"][i] - d))
+            parts.append(dict(key=p["key"], cx=p["cx"], cy=p["cy"] - 0, w=frames[0].width, h=frames[0].height, kind=kind, frames=frames,
+                              default=int(d) if isinstance(d, (int, float)) else 0))
+        return bg, parts
+    finally:
+        os.chdir(cwd)
+
+
+if __name__ == "__main__":
+    for n in sys.argv[1:] or DRAWERS:
+        bg, parts = panel(n)
+        print(n, bg.size, [(p["key"], p["kind"], len(p["frames"]), round(p["cx"]), round(p["cy"])) for p in parts])

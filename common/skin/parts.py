@@ -1,6 +1,8 @@
 """The pedal series' shared panel parts, after the MF-104M photos: section plates, label chips, note rows, name plates, sloped
 lettering, lamps, footswitches, the BYPASS lamp, rockers and toggles, all from existing pictures (CA-72's, via make_skin.py).
 Each pedal's skin/tabs.py lays its tabs out with them: `from parts import *`."""
+import os
+import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 import make_skin as m
@@ -218,3 +220,27 @@ def fader(t, key, cx, cy, h, name, w=40, vs=16):
         return im
 
     t.controls.append(dict(kind="strip", key=key, cx=cx, cy=cy, w=w, h=h, frames=48, vs=vs, draw=draw))
+
+
+def spice_panel(t, name, keys, y0, fader_keys=()):
+    """A unit's own panel from Analog Spice (tools/spice_panel.py: its Blender-rendered pedal or filter plate and the ports' parts), pasted
+    across the page at y0 (1280 x 350), its parts as this pedal's controls: keys maps the chain's part names (K1 ..) to this pedal's keys.
+    Rendered knobs are film strips; two-state switches are toggles; faders and slide switches are vertical strips."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
+    import spice_panel as sp
+    bg, parts = sp.panel(name)
+    big = bg.resize((bg.width * m.SS, bg.height * m.SS), Image.LANCZOS)
+    t.hi.alpha_composite(big, (0, int(y0 * m.SS)))
+    for p in parts:
+        key = keys.get(p["key"])
+        if not key:
+            continue
+        cx, cy = int(round(p["cx"])), int(round(p["cy"] + y0))
+        w, h = m.even(p["w"]), m.even(p["h"])
+        fr = p["frames"]
+        if len(fr) == 2:
+            hi = [f.resize((f.width * m.SS, f.height * m.SS), Image.LANCZOS) for f in fr]
+            t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=w, h=h, draw=lambda st, hi=hi: hi[st]))
+        else:
+            layout = "slider_v" if p["kind"] in ("fader", "state") else "knob"
+            t.controls.append(dict(kind="film", key=key, cx=cx, cy=cy, w=w, h=h, frames=fr, layout=layout))

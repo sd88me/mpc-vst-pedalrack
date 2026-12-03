@@ -1,0 +1,118 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Classic Crunch",
+   "values": {
+    "dist": 4,
+    "tone": 5,
+    "level": 6
+   }
+  },
+  {
+   "name": "Full Gain",
+   "values": {
+    "dist": 10,
+    "tone": 6,
+    "level": 5
+   }
+  },
+  {
+   "name": "Mid Scoop",
+   "values": {
+    "dist": 7,
+    "tone": 5,
+    "level": 6
+   }
+  },
+  {
+   "name": "Dark Lead",
+   "values": {
+    "dist": 8,
+    "tone": 2,
+    "level": 6
+   }
+  },
+  {
+   "name": "Bright Edge",
+   "values": {
+    "dist": 3,
+    "tone": 8,
+    "level": 6
+   }
+  },
+  {
+   "name": "Bass Grit",
+   "values": {
+    "dist": 5,
+    "tone": 3,
+    "level": 6,
+    "input": -3
+   }
+  },
+  {
+   "name": "Drum Crush",
+   "values": {
+    "dist": 7,
+    "tone": 6,
+    "level": 5,
+    "input": 6
+   }
+  },
+  {
+   "name": "Synth Fuzz",
+   "values": {
+    "dist": 9,
+    "tone": 4,
+    "level": 5,
+    "input": -6
+   }
+  },
+  {
+   "name": "Low Gain",
+   "values": {
+    "dist": 0,
+    "tone": 5,
+    "level": 8
+   }
+  },
+  {
+   "name": "Hot Input",
+   "values": {
+    "dist": 5,
+    "tone": 5,
+    "level": 5,
+    "input": 12
+   }
+  },
+  {
+   "name": "Lo-Fi Radio",
+   "values": {
+    "dist": 10,
+    "tone": 10,
+    "level": 4,
+    "input": -12
+   }
+  },
+  {
+   "name": "Warm Drive",
+   "values": {
+    "dist": 2,
+    "tone": 3,
+    "level": 7
+   }
+  },
+  {
+   "name": "Wall Of Noise",
+   "values": {
+    "dist": 10,
+    "tone": 7,
+    "level": 5,
+    "input": 12
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "DST-1 Distortion",
+  "manufacturer": "sd88me",
+  "version": "1.0.0",
+  "kind": "effect",
+  "uid": "D001",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Distortion",
+  "file32": "VST/dst1-arm32.so",
+  "file64": "VST/dst1-arm64.so",
+  "description": "A circuit-modelled compact distortion pedal after the 1978 Boss DS-1: transistor booster, op-amp gain stage, silicon clipping pair and tone network, solved from the schematic.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-pedalrack",
+  "license": "AGPL-3.0-only"
+}

@@ -48,6 +48,8 @@ static AEffect* open(float rate = 48000.f, int block = 256)
     return e;
 }
 static void close(AEffect* e) { e->dispatcher(e, effMainsChanged, 0, 0, nullptr, 0); e->dispatcher(e, effClose, 0, 0, nullptr, 0); }
+// suspend and resume: a circuit rebuilt on a worker (the Analog Spice units) takes its controls at once
+static void resume(AEffect* e) { e->dispatcher(e, effMainsChanged, 0, 0, nullptr, 0); e->dispatcher(e, effMainsChanged, 0, 1, nullptr, 0); }
 
 static float norm(int i, float plain)
 {
