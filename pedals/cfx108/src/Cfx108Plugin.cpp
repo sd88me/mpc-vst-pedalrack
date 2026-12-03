@@ -26,7 +26,7 @@ mpc::PluginInfo makeInfo()
     i.name = BB_NAME;
     i.vendor = "sd88me";
     i.uniqueId = BB_FOURCC(BB_UID);
-    i.version = 100; // 0.1.0
+    i.version = 1000; // 1.0.0
     i.isInstrument = false;
     i.wantsMidi = true; // notes set the delay time
     i.numInputs = 2;

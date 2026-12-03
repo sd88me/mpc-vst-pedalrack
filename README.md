@@ -1,59 +1,269 @@
-# mpc-vst-pedalrack
+# SD88ME Pedal Rack
 
-Circuit-modelled effects pedals for the MPC's built-in plugin host: MPC OS 3.x standalone on the Force, MPC Live, One, X and Key, and the Gen2 units such as the Live III. Each pedal is modelled from its schematic and service manual. The analog stages are netlists solved the way [Lemus](https://github.com/lemus-dev/lemus) solves its machines: trapezoidal discretisation, the nodal DK method, and Newton on the nonlinear parts. Every pedal is built on the MPC Plugin SDK framework and has a native MPC skin.
+Seven circuit-modelled effects pedals for the MPC's built-in plugin host. Each one is modelled from its schematic and service manual, and has a native MPC screen, Q-Links, factory presets from the original manual, and 64 user presets.
 
-| Pedal | After | What it is | uid (beta) |
-|---|---|---|---|
-| [BBD-104](pedals/bbd104/README.md) | MF-104 analog delay | 2 × MN3005 bucket-brigade delay, compander, LFO, tap tempo | B104 (B10B) |
-| LPF-101 | MF-101 low-pass filter | 2/4-pole ladder filter, envelope follower | L101 (L10B) |
-| PHS-103 | MF-103 12-stage phaser | 6/12-stage OTA phaser, LFO | P103 (P10B) |
-| MRF-105 | MF-105 MuRF | 8-band resonant filter bank, animation patterns | M105 (M10B) |
-| FRQ-107 | MF-107 FreqBox | VCO with hard sync to the input, envelope and FM | F107 (F10B) |
-| CFX-108 | MF-108M cluster flux | MN3009/MN3007 chorus / flanger, 7-wave LFO, tap, MIDI notes | C108 (C10B) |
-| RODENT-308 | ProCo RAT | The Lemus RAT circuit, optimised (quality ×2 / ×4 / ×8), with a skin of the real pedal | R308 (R30B) |
+| Pedal | Modelled on | Effect |
+|---|---|---|
+| [BBD-104](#bbd-104-analog-delay) | Moog MF-104 | Bucket-brigade analog delay, 40–800 ms |
+| [LPF-101](#lpf-101-lowpass-filter) | Moog MF-101 | Transistor-ladder lowpass filter with envelope follower |
+| [PHS-103](#phs-103-phaser) | Moog MF-103 | 6/12-stage OTA phaser |
+| [MRF-105](#mrf-105-resonant-filter-array) | Moog MF-105 MuRF | 8-band resonant filter array with animation patterns |
+| [FRQ-107](#frq-107-sync-oscillator) | Moog MF-107 FreqBox | VCO hard-synced and frequency-modulated by your playing |
+| [CFX-108](#cfx-108-chorus--flanger) | Moog MF-108M Cluster Flux | Bucket-brigade chorus / flanger |
+| [RODENT-308](#rodent-308-distortion) | 1984 ProCo RAT | Op-amp distortion |
+
+Version 1.0.0. Runs on MPC OS 3.10.1 and later with External Plugin Support on: MPC Live III, XL and other 64-bit units, and the 32-bit MPC X, Live, Live II, One, Key and Force. On MPC OS 3.9 the plugins can be added by hand (see [Install](#install)).
+
+---
+
+## Features
+
+- **Circuit models, not approximations.** The analog stages are the real parts (op amps, transistors, diodes, OTAs, bucket-brigade chips) built as netlists. They are solved every sample the way [Lemus](https://github.com/lemus-dev/lemus) solves its machines: trapezoidal discretisation, the nodal DK method, and Newton on the nonlinear parts. Saturation, self-oscillation and the breathing of the compander come out of the circuit, not out of a preset curve.
+- **Real-world character always on.** Hiss, clock drift and part tolerances are part of the sound, as on the hardware.
+- **True bypass.** With BYPASS on, the signal comes out bit for bit as it went in, and the circuit sleeps to save CPU. LPF-101 is the exception: like the hardware, its dry signal still passes the DRIVE stage.
+- **The manuals' own sounds.** Each pedal's factory presets include the setups printed in its original manual, plus more for drums, synths and bass.
+- **64 user presets per pedal.** Save and name presets on the PRESETS page. They are shared by every project and instance of that pedal.
+- **MPC integration.** Q-Links in groups matching the panel, readouts in real units (ms, Hz, dB), tempo sync to the MPC's clock where the hardware has an LFO, tap tempo, and MIDI notes where the hardware has a pitch input.
+- **Light on CPU.** One instance costs 1.5–6 % of a Live III core in its default setting (see [CPU](#cpu)).
+
+---
+
+## Using the pedals
+
+Load a pedal as an insert effect on a track, a program, a submix or the master (**FX Select > External plugins > sd88me**). Each pedal opens on its main page. A tab bar along the bottom leads to its other pages and to **PRESETS**.
+
+- **Knobs** turn by dragging on the screen or with the Q-Links. The printed scale is the hardware's 0–10; the readout below the knob shows the real value.
+- **Footswitches** at the bottom are tapped like the real ones: **BYPASS** on every pedal, plus **TAP TEMPO** where the hardware has it. The lamp above shows the state.
+- **Q-Links**: each page's controls are in groups of four, outlined on the screen in the order the Q-Links take them.
+
+### Presets
+
+- **Picking a preset:** use the MPC's **PRESET** menu at the top of the plugin screen. It lists the factory presets first, then the 64 user slots (U01–U64).
+- **Saving:** go to the **PRESETS** page and press **+ SAVE PRESET**. Type a name on the keyboard and press **ENTER**. The preset goes into the first free user slot, or replaces the picked user preset.
+- **Deleting:** pick a user preset, then press **− DELETE PRESET**.
+- **What a preset holds:** the sound. Settings about how the pedal sits in your setup are not changed by a preset: OUTPUT level, BYPASS, routing, channels and quality, sync and MIDI switches. Each pedal's PRESETS page lists what its presets hold.
+- User presets are kept in `<pedal>-presets.dat` in the plugin's folder. Back that file up to keep them.
+
+### Tempo sync and tap tempo
+
+Where a pedal has an LFO or a step clock (BBD-104, PHS-103, MRF-105, CFX-108), turn **SYNC** on to follow the MPC's tempo and song position at the chosen division. **TAP TEMPO** takes the rate from three taps; turning the RATE knob gives control back to the knob. The RATE readout shows `SYNC 1/4` or `TAP 2.00 Hz` while either is in charge.
+
+---
+
+## BBD-104 analog delay
+
+![BBD-104](pedals/bbd104/docs/skin-preview/1_delay.png)
+
+An analog delay built around two MN3005 bucket-brigade chips (8192 stages) clocked by a voltage-controlled oscillator, with a 2:1 compander around the line. The tone darkens and the noise breathes as on the hardware, and the repeats bend in pitch when you move TIME, as a real clocked line does.
+
+**DELAY page**
+
+| Control | What it does |
+|---|---|
+| TIME | Delay time: 40–400 ms on SHORT, 80–800 ms on LONG. The readout shows milliseconds. |
+| RANGE | SHORT (brighter, ~3 kHz bandwidth) or LONG (darker, ~1.7 kHz). |
+| FEEDBACK | Repeats. Unity is near 8; above it the delay runs away into self-oscillation. |
+| DRIVE | Input gain into the circuit, up to about 31 dB. Grit and compression. |
+| OUTPUT LEVEL | Final level. |
+| MIX | Dry to wet. |
+| LFO WAVE | Sine, triangle, square, saw, ramp, sample & hold, smooth S&H. |
+| LFO RATE | 0.05–50 Hz. |
+| LFO AMOUNT | Modulation depth. The TIME range narrows as AMOUNT grows, as on the hardware. |
+| TAP TEMPO | Three taps set the delay time, or the LFO (choose on the SYNC page). |
+| BYPASS / SPILLOVER | With SPILLOVER on, the delay rings out after you bypass. |
+
+**SYNC page:** TIME SYNC and LFO SYNC to the MPC's tempo, each with its own division. TAP sets TIME or LFO. **OUTPUTS**: MIX (the mix on both sides) or SPLIT (the mix on the left, the delay alone on the right, like the hardware's two output jacks).
+
+**MIDI:** the MF-104M's controller numbers. 7/39 OUTPUT, 12/44 TIME, 13/45 FEEDBACK, 14/46 MIX, 15/47 RATE and 16/48 AMOUNT (14-bit pairs); 102 WAVE, 86 RANGE, 80 BYPASS.
+
+**Factory presets (20)**, including the manual's Stretching Tape, Vibrolay, Stair Stepper and Square Root.
+
+---
+
+## LPF-101 lowpass filter
+
+![LPF-101](pedals/lpf101/docs/skin-preview/1_filter.png)
+
+The Moog transistor-ladder lowpass filter with an envelope follower that opens it as you play: wah, auto-filter, resonant sweeps, and a filter that sings by itself at high resonance.
+
+| Control | What it does |
+|---|---|
+| CUTOFF | 15 Hz to 12 kHz, an octave per division. |
+| RESONANCE | Emphasis at the cutoff. Past 8 the filter sings at the cutoff frequency. |
+| ENV AMOUNT | How far your playing opens the filter, up to five octaves. |
+| ENVELOPE | FAST (drums, picking) or SMOOTH (chords, pads). |
+| MODE | 2-POLE (brighter, 12 dB/oct) or 4-POLE (the classic 24 dB/oct). |
+| DRIVE | Input gain into the ladder. |
+| MIX | Dry to filtered. |
+| OUTPUT | Level, −24 to +12 dB. |
+| BYPASS | As on the hardware, the dry signal still passes the DRIVE stage. |
+| CHANNELS (SETUP) | STEREO: a filter per side (twice the CPU). MONO: left and right summed through one filter. |
+
+**Factory presets (15):** Init, Lowpass Wah, Stronger Wah, Hyper-Punch, Screaming Wah, Tuba-Wah, Overdrive Wah, Talking Lead, Synth Drums, Whistling Drums, Dark Lowpass, Bright 2-Pole, Fat Half Mix, Drone at 500 Hz, Sub Thump.
+
+---
+
+## PHS-103 phaser
+
+![PHS-103](pedals/phs103/docs/skin-preview/1_phaser.png)
+
+An OTA phaser with 6 or 12 stages, an LFO from a slow 0.01 Hz drift up to 250 Hz ring-modulator territory, and the hardware's AUDIO and AUX outputs.
+
+| Control | What it does |
+|---|---|
+| LFO RATE | Sweep speed: 0.01–2.5 Hz on LO, 1–250 Hz on HI. |
+| LFO RANGE | LO or HI. |
+| LFO AMOUNT | How far the LFO sweeps the notches, up to ±3 octaves. |
+| SWEEP | The notches' centre position (with AMOUNT at 0, a fixed comb). |
+| RESONANCE | Feedback: deeper, ringing notches. |
+| STAGES | 6-STAGE (gentle, three notches) or 12-STAGE (deep, six notches). |
+| DRIVE | Input gain. |
+| OUTPUT LEVEL | Final level. |
+| OUTPUTS (SETUP) | AUDIO: the phaser's notches. AUX: the opposite, peaks where AUDIO has notches. AUDIO \| AUX: AUDIO left, AUX right, which swirls like a rotating speaker. STEREO: two circuits sharing one LFO (twice the CPU). |
+| LFO SYNC / DIVISION (SETUP) | The LFO follows the MPC's tempo and song position. |
+
+**Factory presets (15):** Init, Deep Phaser, Rotating Speaker, Fast Rotor, Phase-Wah, RingMod Phase, Slow Swoosh, Classic Six, Vibrato Phase, Swirl Stereo, Comb Static, Dual Stereo Sweep, Hollow Aux, Driven Phaser, Bar Sync Sweep.
+
+---
+
+## MRF-105 resonant filter array
+
+![MRF-105](pedals/mrf105/docs/skin-preview/1_filters.png)
+
+Eight resonant band-pass filters from 200 Hz to 3.4 kHz, opened in rhythm by a step sequencer playing one of 24 animation patterns. The result ranges from a static formant filter bank to staircases, swirls, tremolos and polyrhythms.
+
+| Control | What it does |
+|---|---|
+| FILTER 1–8 sliders | Each band's level: 200, 300, 450, 675 Hz, 1, 1.5, 2.2 and 3.4 kHz. |
+| PATTERN | 1–12, from the manual's Appendix A. On each step, every filter with a hit in that step opens. |
+| BANK | A, or B/LFO (twelve more patterns, with the LFO shifting the filters). |
+| RATE | Step speed. |
+| ENVELOPE | Each step's shape: 0 choppy, 2 sharp with a smooth decay, 5 tremolo, 6 swirling crossfades, 8 backwards. |
+| LFO/SWEEP | On bank B, how far the LFO shifts the filter frequencies. |
+| MIX, DRIVE, OUTPUT | Dry/wet, input gain, level. |
+| TAP TEMPO | Three taps set the steps to twice the tapped rate; turning RATE gives it back. |
+| OUTPUTS (SETUP) | STEREO: filters 1, 3, 5, 7 on the left and 2, 4, 6, 8 on the right. MONO: all on both. |
+| SYNC / STEP DIVISION (SETUP) | Steps follow the MPC's tempo. |
+
+**Factory presets (18):** Init, Filter Bank, Upward Staircase, Staircase Rhythm, Swirling Cascades, Growing Tremolo, Crisscross, Tremolo, Brownian Drift, Random-like, Polyrhythm, Rhythmicon, Backwards Steps, Seesaw Panner, Pulsar, Low Formants, Sixteenths Sync, Half Mix Shimmer.
+
+---
+
+## FRQ-107 sync oscillator
+
+![FRQ-107](pedals/frq107/docs/skin-preview/1_vco.png)
+
+Not a filter: a voltage-controlled oscillator played by your input. The input's pitch hard-syncs the VCO, its level shapes the VCO's volume and can sweep its pitch, and the input itself can frequency-modulate it. The result is tearing sync leads, clangs, gongs and synth bass from any monophonic source.
+
+| Control | What it does |
+|---|---|
+| FREQUENCY | The VCO's pitch, 25 Hz to 1.6 kHz. |
+| WAVEFORM | Morphs triangle → saw → square → narrow pulse. |
+| SYNC | On: the input's zero crossings (after a 271 Hz low-pass, so on the fundamental) restart the VCO. That locks it to your note, and FREQUENCY sets the timbre. |
+| ENV AMOUNT | Your playing's envelope sweeps the VCO up, as far as eight octaves. |
+| FM AMOUNT | The input frequency-modulates the VCO: clangs, gongs and sizzle. Louder playing gives more sidebands. |
+| MIX | Dry to VCO. |
+| DRIVE | Input gain. |
+| OUTPUT LEVEL | Final level. |
+| MIDI NOTES (SETUP) | A MIDI note sets FREQUENCY (the hardware's 1 V/oct input) until you move the knob. |
+
+The VCO only sounds while you play: an envelope gate closes it when the input goes quiet.
+
+**Factory presets (15):** Init, Basic Sync, Sync+FM, AutoSyncSweep, Drone, Foot Theremin, FM Gongs, FM Sizzler, Electro Drumz, Sync Lead, Square Grind, Thin Pulse, Octave Ghost, Bass Synth, Ring Clang.
+
+---
+
+## CFX-108 chorus / flanger
 
 ![CFX-108](pedals/cfx108/docs/skin-preview/1_flux.png)
 
-## What every pedal has
+A bucket-brigade chorus and flanger (MN3009 and MN3007 chips) with positive and negative feedback, a seven-wave LFO, tap tempo, and MIDI notes that tune the comb to a pitch.
 
-- Hiss, clock drift and part tolerances are always on. A bypassed signal comes out bit for bit as it went in.
-- Factory presets taken from the manual's own setups, plus 64 user presets: + SAVE / − DELETE on the PRESETS tab, named on a drawn keyboard. They are shared by every project and instance, and kept in `<slug>-presets.dat` in the plugin folder.
-- Q-Links in panel-shaped groups, readouts in real units (ms, Hz, dB), and MIDI where the hardware has it.
-- A beta identity ("<Name> Beta", its own uid) that installs beside the release.
+| Control | What it does |
+|---|---|
+| TIME | Delay time: 0.6–10 ms on FLANGE, 5–50 ms on CHORUS. The readout shows milliseconds. |
+| RANGE | FLANGE or CHORUS. |
+| FEEDBACK | Zero at the centre. It sings from four divisions either side; negative feedback sounds an octave down and hollow. |
+| LFO WAVE | Sine, triangle, square, saw, ramp, random, smooth random. |
+| LFO RATE / AMOUNT | Modulation speed and depth. |
+| DRIVE, OUTPUT, MIX | Input gain, level, dry/wet. |
+| TAP TEMPO | Three taps set the LFO; turning RATE gives it back. |
+| LFO SYNC / DIVISION (SETUP) | The LFO follows the MPC's tempo. |
+| R OUT (SETUP) | What the right output carries. WET INVERTED (the factory setting): dry plus inverted wet, wide in stereo, but the wet cancels in mono. DRY INVERTED: the dry side inverted instead. SAME AS L: the same as the left, safe in mono. |
+| TIME x (SETUP) | x1, x2, x4, x8: longer delays with less bandwidth, for lo-fi echoes. |
+| MIDI NOTES (SETUP) | A note sets the delay to that note's period, so the comb rings at its pitch, until TIME moves. |
 
-## Cost on the Live III (one instance, standalone)
+**Factory presets (15):** Init, Classic Flanging, Classic Chorus, Vibrato, Random Flange, Pedal Flange, Square Wave Chorus, Ramp Wave Pitch Mod, Jet Plane, Hollow Negative, Ringing Comb, Thick Chorus, Lo-Fi Echo, Drum Flange, Fast Warble.
 
-| Pedal | A76 core |
+---
+
+## RODENT-308 distortion
+
+![RODENT-308](pedals/rodent308/docs/skin-preview/1_pedal.png)
+
+The whole 1984 ProCo RAT circuit (LM308 op amp, clipping diodes, FILTER network and JFET output buffer), solved every sample with Lemus's RAT model and optimised to run on the MPC. The screen is drawn after the real pedal.
+
+| Control | What it does |
+|---|---|
+| DISTORTION | The op amp's gain, from clean boost to full fuzz. |
+| FILTER | Turns clockwise to darken the tone. |
+| VOLUME | The pedal's output level. |
+| INPUT | Gain in front of the pedal, −12 to +24 dB. At 0 dB, full scale is treated as a hot guitar pickup; raise it so line-level drums and synths hit harder. |
+| BYPASS | True bypass. |
+| OUTPUT (SETUP) | Plugin output level, −24 to +12 dB. |
+| QUALITY (SETUP) | Oversampling: x8 BEST is cleanest at high DISTORTION; x4 is the default; x2 LIGHT uses less than half the CPU of x8. Changing it can click. |
+| CHANNELS (SETUP) | STEREO: a circuit per side (a mono source costs one). MONO: left and right summed through one circuit. |
+
+**Factory presets (14):** Init, Classic Crunch, Full Rodent, Clean Boost, Edge Of Breakup, Dark Fuzz, Bright Lead, Bass Grit, Doom Wall, Drum Smash, Synth Bite, Lo-Fi Telephone, Hot Input, Gentle Warmth.
+
+---
+
+## CPU
+
+One instance on an MPC Live III (one A76 core, standalone):
+
+| Pedal | CPU |
 |---|---|
 | BBD-104 | 2.5 % |
 | LPF-101 stereo / mono | 6.1 / 3.6 % |
-| PHS-103 6 / 12 / 12 stereo | 3.3 / 5.1 / 9.7 % |
+| PHS-103 6-stage / 12-stage / 12-stage stereo | 3.3 / 5.1 / 9.7 % |
 | MRF-105 | 1.6 % |
 | FRQ-107 | 1.5 % |
 | CFX-108 | 1.5 % |
-| RODENT-308 ×2 / ×4 / ×8 | 4.3 / 5.9 / 10.5 % |
+| RODENT-308 x2 / x4 / x8 | 4.3 / 5.9 / 10.5 % |
 
-## Repository
-
-    pedals/<slug>/   one pedal: src/ (circuit engine.h, front end, parameter table), presets, skin/ (tabs.py), skins/ (generated), tests/
-    common/          the shared parts: Lemus DK solver and oversampler, the plugin base (user presets, MIDI, readouts), the skin library
-    tools/           parameter, skin and preview generators
-    docs/PLAN.md     the series plan, status and open estimates
-
-## Build and test
-
-    ./build.sh <slug> test     # offline: circuit checks, front end under ASan/UBSan and TSan, the SDK's host simulator
-    ./build.sh <slug>          # -> build/folder/sd88me - VST - <Name>/ (arm32 + arm64, skin, validation)
-    ./build.sh <slug> beta     # the same as "<Name> Beta"
-    ./build.sh all [beta]
-
-It needs the MPC Plugin SDK with preset files (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-preview`). Build `host_sim` into its `.sdk-tools/` once. It also needs zig 0.14, g++, and Python 3 with Pillow. The skins are generated with `PEDAL_DIR=pedals/<slug> python3 tools/make_tui.py`, and the previews with `tools/preview_tui.py`. The Sounds mode tile and Track Edit icon (`skins/browser_images/`) come from the SDK's `tools/make_tile.py` (`MPC_SDK`, else `~/mpc-plugin-builder-sdk-main`): the first page's tile area behind the name in URW Gothic. Each skin carries the SD88ME mark, a divider and the series' Pedal Rack sigil (ratio 1:6), from the asset pack (`common/skin/assets/brand/`).
+Bypassed pedals sleep and cost almost nothing.
 
 ## Install
 
-- **MPC OS 3.10.1 and later:** copy `sd88me - VST - <Name>` into `VST2 Plugins` on the internal drive, then restart.
-- **MPC OS 3.9 (for example a Force):** copy it to `/sdcard/Synths/`. Then, with the MPC app stopped, add a plugin-list entry (its uid and `VST/<slug>-arm32.so`) to `MPC.settings`.
+- **MPC OS 3.10.1 and later:** copy each `sd88me - VST - <Name>` folder into `VST2 Plugins` on the internal drive (or a drive the MPC uses for plugins), then restart the MPC. The pedals appear under **sd88me** in the effect list.
+- **MPC OS 3.9 (for example a Force):** copy the folder to `/sdcard/Synths/`. Then, with the MPC app stopped, add a plugin-list entry to `MPC.settings` with the pedal's uid and `VST/<slug>-arm32.so`.
+
+When updating, keep `<pedal>-presets.dat` from the old folder to keep your user presets.
+
+| Pedal | uid | Library |
+|---|---|---|
+| BBD-104 | B104 | bbd104 |
+| LPF-101 | L101 | lpf101 |
+| PHS-103 | P103 | phs103 |
+| MRF-105 | M105 | mrf105 |
+| FRQ-107 | F107 | frq107 |
+| CFX-108 | C108 | cfx108 |
+| RODENT-308 | R308 | rodent308 |
+
+## Building from source
+
+    ./build.sh <slug> test     # offline: circuit checks, the plugin under ASan/UBSan and TSan, the SDK's host simulator
+    ./build.sh <slug>          # -> build/folder/sd88me - VST - <Name>/ (arm32 + arm64, skin, validation)
+    ./build.sh all
+
+It needs the MPC Plugin SDK (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-main`, with `host_sim` built into its `.sdk-tools/`), zig 0.14, g++, Python 3 with Pillow and cairosvg.
+
+- **Repo layout:** each pedal is in `pedals/<slug>/` (circuit `src/engine.h`, front end, parameter table, presets, skin, tests). The shared parts are in `common/`: the Lemus DK solver, the plugin base and the skin library.
+- **Skins:** generated with `PEDAL_DIR=pedals/<slug> python3 tools/make_tui.py`. They carry the SD88ME mark and the series' Pedal Rack sigil.
+- **Tiles:** the Sounds mode tile and Track Edit icon come from the SDK's `tools/make_tile.py`.
+- **Plan:** `docs/PLAN.md` has the series plan and the measurements.
 
 ## Licence
 
-AGPL-3.0, because the pedals build on the Lemus solver and RAT model. See THIRD-PARTY-NOTICES.txt. Moog, Moogerfooger, MF-101 to MF-108M, ProCo and RAT are their owners' trademarks. They are used only to say what is modelled, and these plugins are not affiliated with either company. The SD88ME logo is © SD88ME.
+AGPL-3.0, because the pedals build on the Lemus solver and RAT model. See THIRD-PARTY-NOTICES.txt. Moog, Moogerfooger, MF-101 to MF-108M, ProCo and RAT are their owners' trademarks. They are used only to say which circuits are modelled; these plugins are not affiliated with either company. The SD88ME mark and sigil are © SD88ME.

@@ -5,7 +5,7 @@ set -euo pipefail
 P="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$P/../.."
 export PEDAL_DIR="$P"
-SDK="${MPC_SDK:-$HOME/mpc-plugin-builder-sdk-preview}"
+SDK="${MPC_SDK:-$HOME/mpc-plugin-builder-sdk-main}"
 python3 -P tools/gen_params.py >/dev/null
 T=build/rodent308/test; mkdir -p "$T"
 ENG=(common/src/lemus/dk.cpp common/src/lemus/oversampler.cpp "$P/src/rat/pedal.cpp" "$P/src/rat/unit.cpp")
