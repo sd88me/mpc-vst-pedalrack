@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <ctime>
 #include <dirent.h>
@@ -139,6 +140,36 @@ public:
                 }
         }
         return state.empty() ? "x=0;" : state; // a file of this plugin with no preset parameter still takes a slot
+    }
+
+    // A folder copied by hand (the release zip) still has the SDK's placeholder "@LIBRARY@" in Presets/*.xpl, and the MPC
+    // loads a preset only when its path is the library's own: fill it in at load (the picker shows them from the next load).
+    void retarget(const std::string& lib)
+    {
+        if (plugin_.empty() || lib.empty()) return;
+        DIR* d = opendir((plugin_ + "/Presets").c_str());
+        if (!d) return;
+        std::vector<std::string> files;
+        while (dirent* e = readdir(d))
+        {
+            const std::string n = e->d_name;
+            if (n.size() > 4 && strcasecmp(n.c_str() + n.size() - 4, ".xpl") == 0) files.push_back(plugin_ + "/Presets/" + n);
+        }
+        closedir(d);
+        const std::string marker = "@LIBRARY@", path = xmlText(lib);
+        for (const std::string& f : files)
+        {
+            std::string t = readAll(f);
+            size_t at = t.find(marker);
+            if (at == std::string::npos) continue;
+            for (; at != std::string::npos; at = t.find(marker, at + path.size())) t.replace(at, marker.size(), path);
+            if (FILE* o = std::fopen((f + ".tmp").c_str(), "wb"))
+            {
+                const bool ok = std::fwrite(t.data(), 1, t.size(), o) == t.size();
+                if (std::fclose(o) == 0 && ok) std::rename((f + ".tmp").c_str(), f.c_str());
+                else std::remove((f + ".tmp").c_str());
+            }
+        }
     }
 
     static std::string readAll(const std::string& path)

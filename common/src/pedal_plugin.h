@@ -90,6 +90,7 @@ public:
         // (Not mpc::contentPath(): a function-local static std::string segfaults at dlclose.)
         const std::string folder = mpc::detail::computePluginFolder();
         user_.open(folder, slug_);
+        user_.retarget(mpc::detail::libraryPath());
         moveOldPresets();
         reloadPresets();
         for (int i = 0; i < NPARAMS; ++i) toEngine(i, get(i));

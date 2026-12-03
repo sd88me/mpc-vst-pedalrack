@@ -185,7 +185,17 @@ static void factoryPresets(const std::vector<float>& input, size_t from, size_t 
 // fl / fv: a continuous parameter and a value; sw / sv: a switch and a position (both preset parameters).
 static void userPresets(ControlFn control, int fl, float fv, int sw, int sv)
 {
+    const char* pf0 = std::getenv("MPC_PLUGIN_FOLDER");
+    const std::string marked = pf0 ? std::string(pf0) + "/Presets/000-Marked.xpl" : "";
+    if (pf0) if (std::FILE* w = std::fopen(marked.c_str(), "wb")) { std::fputs("<PLUGIN file=\"@LIBRARY@\"/>", w); std::fclose(w); }
     AEffect* e = open();
+    if (pf0) // a hand-copied factory file: the plugin fills in its library's path at load
+    {
+        std::string text;
+        if (std::FILE* x = std::fopen(marked.c_str(), "rb")) { char buf[512]; size_t n; while ((n = std::fread(buf, 1, sizeof buf, x)) > 0) text.append(buf, n); std::fclose(x); }
+        CHECK(!text.empty() && text.find("@LIBRARY@") == std::string::npos, "factory preset retargeted at load: %s", text.c_str());
+        std::remove(marked.c_str());
+    }
     pd_dbg_no_guards(e);
     const int before = pd_dbg_presets(e);
     setp(e, fl, fv);
