@@ -6,9 +6,16 @@
     bg, parts = spice_panel.panel("distortion")       # distortion, overdrive, four_pole, mono, juno
     parts: [dict(key="K3", cx, cy (in the 350 px panel), w, h, kind="knob"|"pos"|"fader"|"state"|"toggle", frames=[RGBA...], default=index)]
 
-ANALOGSPICE: that repo's checkout (default ~/mpc-vst-analogspice). Its renders (plugin-chain/skin/rendered/) must be there."""
+The panels are kept here, exported (common/skin/assets/spice/<name>/: bg.png, parts.json, one strip per part), so the skins build without
+Analog Spice. `python3 tools/spice_panel.py export [name ...]` exports them again from Analog Spice's checkout (ANALOGSPICE, default
+~/mpc-vst-analogspice, with its renders in plugin-chain/skin/rendered/), for when a panel is changed there."""
+import json
 import os
 import sys
+
+from PIL import Image
+
+STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "common", "skin", "assets", "spice")
 
 AS = os.environ.get("ANALOGSPICE", os.path.expanduser("~/mpc-vst-analogspice"))
 SKIN = os.path.join(AS, "plugin-chain", "skin")
@@ -37,6 +44,36 @@ DRAWERS = {"distortion": "distortion_panel", "overdrive": "overdrive_panel", "fo
 
 
 def panel(name):
+    d = os.path.join(STORE, name)
+    if os.path.exists(os.path.join(d, "parts.json")):
+        bg = Image.open(os.path.join(d, "bg.png")).convert("RGBA")
+        parts = json.load(open(os.path.join(d, "parts.json")))
+        for p in parts:
+            st = Image.open(os.path.join(d, p["key"] + ".png")).convert("RGBA")
+            p["frames"] = [st.crop((0, i * p["h"], p["w"], (i + 1) * p["h"])) for i in range(p["n"])]
+        return bg, parts
+    return draw(name)
+
+
+def export(name):
+    bg, parts = draw(name)
+    d = os.path.join(STORE, name)
+    os.makedirs(d, exist_ok=True)
+    bg.save(os.path.join(d, "bg.png"), optimize=True)
+    meta = []
+    for p in parts:
+        w = max(f.width for f in p["frames"])
+        h = max(f.height for f in p["frames"])
+        st = Image.new("RGBA", (w, h * len(p["frames"])), (0, 0, 0, 0))
+        for i, f in enumerate(p["frames"]):
+            st.alpha_composite(f, ((w - f.width) // 2, i * h + (h - f.height) // 2))
+        st.save(os.path.join(d, p["key"] + ".png"), optimize=True)
+        meta.append({k: p[k] for k in ("key", "cx", "cy", "kind", "default")} | {"w": w, "h": h, "n": len(p["frames"])})
+    json.dump(meta, open(os.path.join(d, "parts.json"), "w"), indent=1)
+    return len(meta)
+
+
+def draw(name):
     P = pages()
     cwd = os.getcwd()
     os.chdir(SKIN)
@@ -73,6 +110,10 @@ def panel(name):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["export"]:
+        for n in sys.argv[2:] or DRAWERS:
+            print(n, export(n), "parts")
+        sys.exit()
     for n in sys.argv[1:] or DRAWERS:
         bg, parts = panel(n)
         print(n, bg.size, [(p["key"], p["kind"], len(p["frames"]), round(p["cx"]), round(p["cy"])) for p in parts])

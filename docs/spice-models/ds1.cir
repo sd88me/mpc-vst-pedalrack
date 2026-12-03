@@ -1,0 +1,73 @@
+* Distortion pedal, DS-1 style (made-in-Japan version, TA7136): effect-on signal path
+* Source: P. Schmidt's redrawn schematic "BOSS DS-1 Distortion" (traced from a unit; thermionic-studios.com wiki image Boss_DS-1Schematic.png,
+*         private/schematics/ds1/ds1_mij.png, sha1 208b134e26ba / 04f2d51ed334 (later version)), read 2026-11-26. Not the maker's service notes.
+* Reading: Q1 2SC2240 emitter follower (470K to the 4.5 V reference, 10K emitter); 0.47u; 100K to 4.5 V; Q6 (JFET switch, on: a short here); 47n;
+*   Q2 2SC2240 (100K base to 0 V, 470K || 250p collector-base, 10K collector from 9 V, 22R emitter); 0.47u; IC1 non-inverting (the redraw's + / -
+*   marks taken as swapped: signal + 100K bias on +, feedback on -): - input <- 100K <- DIST wiper; DIST 100KB from the output to 4K7 + 0.47u to 0 V;
+*   250p wiper-output; 2K2 + 0.47u (NP) to the clipping node: D4 / D5 (silicon pair) and 10n to 4.5 V; tone: node -> 6K8 -> L (100n to 4.5 V) =
+*   TONE 20KB end 8; node -> 22n -> 2K2 -> H (6K8 to 4.5 V) = TONE end 7; TONE wiper -> LEVEL 100KB (other end on 4.5 V), wiper -> 10K -> Q7 (switch,
+*   a short here) -> 47n -> Q3 2SC732 follower (1M to 4.5 V, 1K emitter) -> 10K -> 1u -> out (100K).
+* PLACEHOLDERS: the op-amp (gain 1e5, 1 MHz GBW, soft output limit +-3.5 V about 4.5 V: TA7136 data to come), diode type (silicon, 1N4148 model).
+.param DIST=0.5 TONE=0.5 LEVEL=0.5 VLIM=3.5
+.subckt ds1 in out
+V9   v9   0     9
+V45  v45  0     4.5
+R1   in   a1    1k
+C1   a1   b1    47n
+R2   b1   v45   470k
+Q1   v9   b1   e1   Q2240
+R3   e1   0     10k
+C2   e1   s6    0.47u
+R4   s6   v45   100k
+C3   s6   b2    47n
+R6   b2   0     100k
+R5   c2   b2    470k
+C4   c2   b2    250p
+R7   v9   c2    10k
+Q2   c2   b2   e2   Q2240
+R8   e2   0     22
+C5   c2   p     0.47u
+R9   p    v45   100k
+* op-amp: open-loop gain 1e5 with a dominant pole at 10 Hz (1 MHz gain-bandwidth: placeholder), then a soft output limit (+-VLIM about 4.5 V)
+GOP  v45  x     p  n  1e-3
+ROP  x    v45   1e8
+COP  x    v45   159p
+* internal clamp (no wind-up in saturation: a real op-amp's output sits at the rail until the input brings it back)
+VXH  xh   v45   {VLIM+0.2}
+VXL  v45  xl    {VLIM+0.2}
+DXH  x    xh    DIDEAL
+DXL  xl   x     DIDEAL
+B1   o    0     V = 4.5 + {VLIM}*tanh((V(x)-4.5)/{VLIM})
+R10  w    n     100k
+RDa  o    w     {100k*DIST+1}
+RDb  w    d47   {100k*(1-DIST)+1}
+R11  d47  d47b  4.7k
+C6   d47b 0     0.47u
+C7   w    o     250p
+R12  o    k1    2.2k
+C8   k1   dn    0.47u
+D4   dn   v45   DSI
+D5   v45  dn    DSI
+C9   dn   v45   10n
+R13  dn   tl    6.8k
+C10  tl   v45   100n
+C11  dn   th1   22n
+R14  th1  th    2.2k
+R15  th   v45   6.8k
+RTa  th   tw    {20k*(1-TONE)+1}
+RTb  tw   tl    {20k*TONE+1}
+RLa  tw   lw    {100k*(1-LEVEL)+1}
+RLb  lw   v45   {100k*LEVEL+1}
+R16  lw   b3    10k
+C12  b3   b3x   47n
+R17  b3x  v45   1Meg
+Q3   v9   b3x  e3   Q732
+R18  e3   0     1k
+R19  e3   o1    10k
+C13  o1   out   1u
+R20  out  0     100k
+.ends
+.model Q2240 NPN (IS=2e-14 BF=300 VAF=100 CJC=3p CJE=8p TF=0.4n)
+.model Q732 NPN (IS=2e-14 BF=250 VAF=100 CJC=4p CJE=10p TF=0.5n)
+.model DSI D (IS=2.52e-9 N=1.752 RS=0.568 CJO=4p)
+.model DIDEAL D (IS=1e-14 N=0.05)

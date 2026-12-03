@@ -1,6 +1,6 @@
 # SD88ME Pedal Rack
 
-Seven circuit-modelled effects pedals for the MPC's built-in plugin host. Each one is modelled from its schematic and service manual, and has a native MPC screen, Q-Links, factory presets from the original manual, and user presets, all as MPC preset files.
+Twelve circuit-modelled effects pedals and filters for the MPC's built-in plugin host. Each one is modelled from its schematic and service manual, and has a native MPC screen, Q-Links, factory presets from the original manual, and user presets, all as MPC preset files.
 
 | Pedal | Modelled on | Effect |
 |---|---|---|
@@ -11,8 +11,15 @@ Seven circuit-modelled effects pedals for the MPC's built-in plugin host. Each o
 | [FRQ-107](#frq-107-sync-oscillator) | Moog MF-107 FreqBox | VCO hard-synced and frequency-modulated by your playing |
 | [CFX-108](#cfx-108-chorus--flanger) | Moog MF-108M Cluster Flux | Bucket-brigade chorus / flanger |
 | [RODENT-308](#rodent-308-distortion) | 1984 ProCo RAT | Op-amp distortion |
+| [DST-1](#dst-1-distortion) | 1978 Boss DS-1 | Compact distortion: booster, op-amp stage, silicon clipping |
+| [TS808](#ts808-overdrive) | 1979 Ibanez TS808 Tube Screamer | Op-amp overdrive with the diode pair in its feedback |
+| [VCF-PROFIT](#vcf-profit-four-pole-filter) | Sequential Prophet-5 (rev 1/2 and rev 3) | Four-pole OTA lowpass filter, two chips |
+| [VCF-101](#vcf-101-filter) | Roland SH-101 | Four-pole IR3109 filter |
+| [VCF-JUNO](#vcf-juno-filter) | Roland Juno-6 / Juno-106 | Four-pole OTA filter with the Juno resonance and HPF |
 
-In the MPC's plugin list each pedal appears with what it is: **BBD-104 Analog Delay**, **LPF-101 Lowpass Filter**, **PHS-103 Phaser**, **MRF-105 Filter Array**, **FRQ-107 Sync Oscillator**, **CFX-108 Chorus Flanger** and **RODENT-308 Distortion**.
+In the MPC's plugin list each pedal appears with what it is: **BBD-104 Analog Delay**, **LPF-101 Lowpass Filter**, **PHS-103 Phaser**, **MRF-105 Filter Array**, **FRQ-107 Sync Oscillator**, **CFX-108 Chorus Flanger**, **RODENT-308 Distortion**, **DST-1 Distortion**, **TS808 Overdrive**, **VCF-PROFIT Four Pole Filter**, **VCF-101 Filter** and **VCF-JUNO Filter**.
+
+The originals are vintage units and are referred to by their model numbers, as they commonly are. Those names belong to their owners; there is no affiliation, and the panels carry no maker's logo.
 
 Version 1.0.0. Runs on MPC OS 3.10.1 and later with External Plugin Support on: MPC Live III, XL and other 64-bit units, and the 32-bit MPC X, Live, Live II, One, Key and Force. On MPC OS 3.9 the plugins can be added by hand (see [Install](#install)).
 
@@ -224,6 +231,88 @@ The whole 1984 ProCo RAT circuit (LM308 op amp, clipping diodes, FILTER network 
 
 ---
 
+## DST-1 distortion
+
+![DST-1](pedals/dst1/docs/skin-preview/1_pedal.png)
+
+The 1978 DS-1 (the made-in-Japan circuit) solved from its schematic: the input buffer, the transistor booster, the op-amp gain stage with the DIST pot, the silicon clipping pair, the dual-path tone network, LEVEL and the output follower, as three exactly coupled parts. Checked against ngspice (output level within 2.5 %). The pedal on the screen is the Blender render of the original, with its own knobs; its CHECK lamp shows BYPASS. Moved here from Analog Spice (model notes: [docs/spice-models/ds1-model.md](docs/spice-models/ds1-model.md)).
+
+| Control | What it does |
+|---|---|
+| DIST | The op amp's gain. The pedal is never clean: the booster alone clips the diodes at guitar level. |
+| TONE | Blends the low-pass and high-pass paths (the mid scoop near the middle). |
+| LEVEL | The pedal's output pot. |
+| INPUT | Gain in front of the pedal, −12 to +24 dB (0 dB: full scale = a hot guitar pickup). |
+| BYPASS | True bypass. |
+| OUTPUT, QUALITY, CHANNELS (SETUP) | Output level; oversampling x4 / x2 / x1; STEREO or MONO, as on RODENT-308. |
+
+**Factory presets (14):** Init, Classic Crunch, Full Gain, Mid Scoop, Dark Lead, Bright Edge, Bass Grit, Drum Crush, Synth Fuzz, Low Gain, Hot Input, Lo-Fi Radio, Warm Drive, Wall Of Noise.
+
+---
+
+## TS808 overdrive
+
+![TS808](pedals/ts808/docs/skin-preview/1_pedal.png)
+
+The 1979 TS808 solved from a traced schematic (a hobbyist trace of a unit, not a maker's drawing): the input follower, the JRC4558 stage with the DRIVE pot and the silicon diode pair in its feedback, the 1K / 0.22 µF low-pass, the TONE stage, LEVEL and the output follower. Within 0.1 dB of ngspice. The screen is the Blender render of a 1979-era unit, its lamp showing BYPASS. Moved here from Analog Spice ([docs/spice-models/ts808-model.md](docs/spice-models/ts808-model.md)).
+
+| Control | What it does |
+|---|---|
+| DRIVE | The 500K audio-taper drive pot. |
+| TONE | The 20K tone pot of the second op-amp stage. |
+| LEVEL | The 100K output pot. |
+| INPUT, BYPASS, OUTPUT, QUALITY, CHANNELS | As on DST-1. |
+
+**Factory presets (14):** Init, Classic Green, Mild Push, Lead Boost, Full Drive, Warm Mids, Bright Crunch, Bass Push, Drum Grit, Synth Warmth, Hot Input, Edge, Dark Blues, Stacked.
+
+---
+
+## VCF-PROFIT four pole filter
+
+![VCF-PROFIT](pedals/vcfprofit/docs/skin-preview/1_pedal.png)
+
+The Prophet-5's two four-pole lowpass filters, solved per sample from their circuits: **REV 1/2**, four SSM 2040 cells (I = −Iabc tanh(u / 2Vt), unity buffers, 10k / 10k / 200 Ω networks), and **REV 3**, four CEM 3320 current-mode cells with their Q network. Transcribed from the Profit-5 port's netlists and checked against ngspice. Moved here from Analog Spice ([docs/spice-models/ota-filter-model.md](docs/spice-models/ota-filter-model.md)).
+
+| Control | What it does |
+|---|---|
+| CUTOFF | 20 Hz – 20 kHz: the cells' pole frequency, where the resonance peaks. |
+| RESONANCE | The instrument's RES scale, 0–10: both revisions self-oscillate near the top (REV 3 from about 6). |
+| ENV AMOUNT | ±4 octaves of cutoff from the input's level (5 = none; 3 ms attack, 120 ms release). |
+| RATE, DEPTH (LFO) | A sine on the cutoff, 0.05–20 Hz, up to 4 octaves. |
+| MODE | The four stages' pole mixes: LP 24 (the original), LP 12, BP, HP 12, HP 24. Not on the original. |
+| REV | REV 1/2 or REV 3 (cross-faded). |
+| MIX | Dry / wet, the dry path delayed to match. |
+| INPUT | The DRIVE into the cells: the level stays put, only how hard the cells are pushed changes. |
+| BYPASS, OUTPUT, QUALITY, CHANNELS | True bypass; output level; x2 BEST (cells at twice the rate) or x1 LIGHT; STEREO or MONO. |
+
+**Factory presets (14):** Init, Warm Low Pass, Resonant Sweep, Auto Wah, Rev 3 Squelch, Dark Pad, Self Oscillate, Band Pass Talk, Thin High Pass, Slow Wobble, Fast Tremble, Drive Push, Duck Down, Half Mix.
+
+---
+
+## VCF-101 filter
+
+![VCF-101](pedals/vcf101/docs/skin-preview/1_pedal.png)
+
+The SH-101's four-pole filter: the IR3109 with its 68k / 68k / 560 Ω networks and 240 pF capacitors, the buffers, and the resonance loop through TR26 / TR27 and the D30 / D31 clamp, solved by Lemus's IR3109 model. A whisper of circuit noise (20 µV) starts the self-oscillation as on the hardware. The panel is the monosynth's own, with its fader caps.
+
+Controls as VCF-PROFIT, without REV: CUTOFF (FREQ), RESONANCE (RES), ENV, the LFO's RATE and depth (MOD), MODE, MIX and INPUT. QUALITY: x4 BEST (the circuit at four times the rate, as the SH-101 model itself runs) or x2 LIGHT.
+
+**Factory presets (14):** Init, Round Low Pass, Acid Squelch, Resonant Sweep, Dark Bass, Self Oscillate, Band Pass Talk, High Pass Air, Slow Wobble, Fast Tremble, Drive Push, Duck Down, Half Mix, Wah Pedal.
+
+---
+
+## VCF-JUNO filter
+
+![VCF-JUNO](pedals/vcfjuno/docs/skin-preview/1_pedal.png)
+
+The Juno-6 / Juno-106 filter: four OTA integrators of the IR3109 kind with the Juno-style resonance. The Juno's filter chip has no published internals, so the resonance topology is inferred, following the KR-106 emulation's reading of it; **MODEL** picks the resonance law (JUNO-6 or JUNO-106, KR-106's fits to real units), and KR-106's peak-pull fit moves the resonant peak toward the nominal cutoff. **HPF** is the Juno-106's switch ahead of the filter (BOOST, FLAT, 236 Hz, 754 Hz). Those laws come from the GPL-3.0 KR-106 emulation.
+
+Other controls as VCF-PROFIT: CUTOFF (FREQ), RESONANCE (RES), ENV, the LFO's RATE and depth, MODE, MIX, INPUT; QUALITY x2 BEST or x1 LIGHT.
+
+**Factory presets (14):** Init, Warm Strings, Bubbly Sweep, Envelope Pluck, 106 Squelch, Bass Boost, Thin 754, Self Oscillate, Band Pass Vowel, High Pass Air, Slow Swell, Drive Push, Duck Down, Half Mix.
+
+---
+
 ## CPU
 
 One instance on an MPC Live III (one A76 core, standalone):
@@ -237,6 +326,13 @@ One instance on an MPC Live III (one A76 core, standalone):
 | FRQ-107 | 1.5 % |
 | CFX-108 | 1.5 % |
 | RODENT-308 x2 / x4 / x8 | 4.3 / 5.9 / 10.5 % |
+| DST-1 x1 / x2 / x4 | 9 / 16–19 / 30 % |
+| TS808 x1 / x2 / x4 | 5 / 10 / 20 % |
+| VCF-PROFIT x1 / x2 | 10 / 19–26 % |
+| VCF-101 x2 / x4 | 16–21 / 21–38 % |
+| VCF-JUNO x1 / x2 | 10 / 22–30 % |
+
+The last five are the same circuits as Analog Spice's single plugins, benched there (stereo); not yet benched as Pedal Rack units.
 
 Bypassed pedals sleep and cost almost nothing.
 
@@ -258,6 +354,11 @@ User presets live in `MPC Documents/Plugin Presets/Insert Effects/`, outside the
 | FRQ-107 | F107 | frq107 |
 | CFX-108 | C108 | cfx108 |
 | RODENT-308 | R308 | rodent308 |
+| DST-1 | D001 | dst1 |
+| TS808 | T808 | ts808 |
+| VCF-PROFIT | VP05 | vcfprofit |
+| VCF-101 | V101 | vcf101 |
+| VCF-JUNO | VJ06 | vcfjuno |
 
 ## Building from source
 
@@ -274,4 +375,4 @@ It needs the MPC Plugin SDK (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-main`,
 
 ## Licence
 
-AGPL-3.0, because the pedals build on the Lemus solver and RAT model. See THIRD-PARTY-NOTICES.txt. Moog, Moogerfooger, MF-101 to MF-108M, ProCo and RAT are their owners' trademarks. They are used only to say which circuits are modelled; these plugins are not affiliated with either company. The SD88ME mark and sigil are © SD88ME.
+AGPL-3.0, because the pedals build on the Lemus solver and RAT model (VCF-JUNO also carries GPL-3.0 constants from the KR-106 emulation, and VCF-PROFIT netlists transcribed from the GPL-3.0 Profit-5 port). See THIRD-PARTY-NOTICES.txt. Moog, Moogerfooger, MF-101 to MF-108M, ProCo, RAT, Boss, DS-1, Ibanez, Tube Screamer, TS808, Sequential, Prophet-5, Roland, SH-101 and Juno are their owners' trademarks. They are used only to say which circuits are modelled; these plugins are not affiliated with any of those companies. The SD88ME mark and sigil are © SD88ME.

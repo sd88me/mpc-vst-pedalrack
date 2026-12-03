@@ -1,4 +1,5 @@
-THIRD-PARTY NOTICES FOR THE PEDALRACK PLUGINS (BBD-104, LPF-101, PHS-103, MRF-105, RODENT-308)
+THIRD-PARTY NOTICES FOR THE PEDALRACK PLUGINS (BBD-104, LPF-101, PHS-103, MRF-105, FRQ-107, CFX-108, RODENT-308, DST-1, TS808,
+VCF-PROFIT, VCF-101, VCF-JUNO)
 
 Each plugin is free software under the GNU Affero General Public License, version 3 (LICENSE). Its source is at
 https://github.com/sd88me/mpc-vst-pedalrack (each release's tag is the corresponding source).
@@ -38,12 +39,20 @@ Model-72 and Acid-303 (sd88me)
   The skin's art library and TUI generator (skin/make_skin.py, tools/make_tui.py, tools/preview_tui.py) and the
   preset / naming-keyboard front end (src/Bbd104Plugin.cpp, src/user_presets.h), adapted.
 
+Analog Spice (sd88me)
+  The circuit solvers and netlists of DST-1, TS808, VCF-PROFIT, VCF-101 and VCF-JUNO (common/src/spice/): the DK and linear solvers,
+  the DS-1, TS808 and OTA filter netlists, the resamplers, and the panels' Blender renders and parts (common/skin/assets/spice/), from
+  sd88me's Analog Spice project, by the same author, relicensed here under AGPL-3.0. VCF-101's IR3109 model is Lemus's (AGPL-3.0,
+  above). VCF-PROFIT's netlists were transcribed from the Profit-5 port's circuits (GPL-3.0-or-later). VCF-JUNO's resonance laws and
+  peak-pull fit are from the KR-106 emulation (GPL-3.0); GPL-3.0 code may be combined with AGPL-3.0 code (GPL-3.0 section 13).
+
 MPC Plugin SDK (MIT)
   Copyright (c) 2026 inMusic Brands, Inc.   https://github.com/inmusic-software/mpc-plugin-builder-sdk
   The plugin framework (framework/mpc_plugin.h and the VST2 interface) compiled into the plugin.
 
 LLVM libc++ / libc++abi / libunwind (Apache-2.0 WITH LLVM-exception), statically linked by the zig toolchain.
 
-Trademarks: Moog, Moogerfooger and MF-104 are trademarks of Moog Music Inc.; "VST" is a trademark of Steinberg Media
+Trademarks: Moog, Moogerfooger and MF-104 are trademarks of Moog Music Inc.; Boss and DS-1, Ibanez and Tube Screamer / TS808,
+Sequential and Prophet-5, Roland, SH-101 and Juno are their owners' trademarks; "VST" is a trademark of Steinberg Media
 Technologies GmbH. The names only describe what is modelled. BBD-104 is not affiliated with or endorsed by Moog Music
 or the Lemus authors.

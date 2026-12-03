@@ -1,0 +1,18 @@
+* DS-1 first look: OP, small-signal response at DIST 0 / 0.5 / 1 (TONE 0.5, LEVEL 1), THD and level at -20 dBV in
+.include ../netlists/ds1.cir
+VIN in 0 DC 0 AC 1 SIN(0 0.1414 1k)
+X1 in out ds1
+.control
+op
+print v(x1.e1) v(x1.c2) v(x1.e2) v(x1.p) v(x1.o) v(x1.dn) v(x1.e3)
+foreach d 0 0.5 1
+alterparam DIST=$d
+alterparam LEVEL=1
+reset
+ac dec 5 20 20k
+print vdb(out)
+tran 10u 120m 100m 2u
+fourier 1k v(out)
+end
+.endc
+.end
