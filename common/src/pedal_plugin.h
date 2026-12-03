@@ -184,6 +184,39 @@ public:
     void parameterChanged(int index, float plain) override
     {
         (void)plain;
+        if (index == kFavName) // display only (the typed name's counter): a saved state restores it, anything else the host writes does not stay
+        {
+            if (loading_.load())
+            {
+                const float n = getNormalised(index);
+                std::lock_guard<std::mutex> g(mutex_);
+                nameNorm_.store(n);
+                counter_ = (int)std::lround(n * 1023.0f);
+                shownName_ = kbName_;
+            }
+            else
+                values_[(size_t)index]->store(nameNorm_.load(), std::memory_order_relaxed);
+            return;
+        }
+        if (index == kKbOpen) // the plugin's own (SAVE opens the keyboard, CANCEL / SAVE close it): a saved state restores it as it was,
+        {                     // anything else the host writes does not stay
+            if (loading_.load())
+            {
+                const bool open = getNormalised(index) >= 0.5f;
+                std::lock_guard<std::mutex> g(mutex_);
+                if (open && !kbOpen_.load())
+                {
+                    kbState_ = presetState();
+                    kbName_ = UserPresets::clean(currentName());
+                    shift_ = false;
+                }
+                kbOpen_.store(open);
+                kbDirty_.store(true);
+            }
+            else
+                values_[(size_t)index]->store(kbOpen_.load() ? 1.0f : 0.0f, std::memory_order_relaxed);
+            return;
+        }
         if (index >= NPARAMS && index < NTOTAL)
         {
             if (!loading_.load()) pressed(index, plain); // a saved state restores values, it presses nothing
@@ -255,7 +288,7 @@ public:
         loading_.store(on);
         if (!on)
         {
-            kbOpen_.store(false); // a project saved with the keyboard open restores kb_open = 1: close it
+            // (a project saved with the keyboard open cannot open it: the host's writes to kb_open do not stay)
             kbDirty_.store(true);
             pending_.store(allBits());
         }
@@ -294,8 +327,7 @@ public:
         if (kbDirty_.exchange(false)) // the keyboard opened or closed, or the typed name changed
         {
             push(kKbOpen, kbOpen_.load() ? 1.0f : 0.0f);
-            counter_ = (counter_ + 1) % 1024; // the host re-reads a text only when its value moves
-            push(kFavName, (float)counter_);
+            notifyHostParameterChanged(kFavName); // its value moved with the text (nameMoved), in the same call as the key
             display_ = true;
         }
         const long long sig = readoutSig(); // readouts that depend on other parameters or on the circuit
@@ -408,6 +440,7 @@ private:
             kbName_ = UserPresets::clean(currentName());
             shift_ = false;
             kbOpen_.store(true);
+            nameMoved();
             kbDirty_.store(true);
         }
         else if (index == kFavDel)
@@ -446,7 +479,21 @@ private:
             changes_.push_back({true, name, kbState_, ""});
             kbOpen_.store(false);
         }
+        nameMoved();
         kbDirty_.store(true);
+    }
+
+    // The typed name changed (mutex_ held): the Preset Name field's value moves at once (the host re-reads a text only when its value moves),
+    // so a state saved after the key already holds it and nothing moves it later.
+    void nameMoved()
+    {
+        values_[(size_t)kKbOpen]->store(kbOpen_.load() ? 1.0f : 0.0f, std::memory_order_relaxed); // the keyboard's state, at once too
+        if (kbName_ == shownName_) return;
+        shownName_ = kbName_;
+        counter_ = (counter_ + 1) % 1024;
+        const float n = param(kFavName).toNormalised((float)counter_);
+        nameNorm_.store(n);
+        values_[(size_t)kFavName]->store(n, std::memory_order_relaxed);
     }
 
     void change(const Change& c) // worker
@@ -711,7 +758,9 @@ private:
     bool display_ = false;            // worker
     long long lastDisplay_ = 0;       // worker
     long long readoutSig_ = -1;       // worker
-    int counter_ = 0, ticks_ = 0;     // worker
+    int counter_ = 0, ticks_ = 0;     // counter_: mutex_ (nameMoved); ticks_: worker
+    std::string shownName_;           // mutex_: the typed name the Preset Name field's value stands for
+    std::atomic<float> nameNorm_{0};  // the Preset Name field's value (the counter), normalised
 #ifdef BB_PROFILE
     std::atomic<long long> profCalls_{0}, profFrames_{0}, profNs_{0}, profMax_{0}, profOver_{0};
     std::atomic<double> profRate_{0};

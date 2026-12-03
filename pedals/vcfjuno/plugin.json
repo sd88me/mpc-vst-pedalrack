@@ -1,0 +1,16 @@
+{
+  "name": "VCF-JUNO Filter",
+  "manufacturer": "sd88me",
+  "version": "1.0.0",
+  "kind": "effect",
+  "uid": "VJ06",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Filter",
+  "file32": "VST/vcfjuno-arm32.so",
+  "file64": "VST/vcfjuno-arm64.so",
+  "description": "The Juno-6 / Juno-106 four-pole OTA low-pass filter (IR3109-style cells, the Juno resonance laws, the 106's HPF) solved per sample, with an envelope follower, an LFO and pole-mix modes.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-pedalrack",
+  "license": "AGPL-3.0-only"
+}

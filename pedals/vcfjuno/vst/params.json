@@ -1,0 +1,121 @@
+{
+ "params": [
+  {
+   "key": "cutoff",
+   "name": "Cutoff",
+   "min": 0,
+   "max": 10,
+   "default": 6
+  },
+  {
+   "key": "resonance",
+   "name": "Resonance",
+   "min": 0,
+   "max": 10,
+   "default": 0
+  },
+  {
+   "key": "env_amount",
+   "name": "Env Amount",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "lfo_rate",
+   "name": "LFO Rate",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "lfo_depth",
+   "name": "LFO Depth",
+   "min": 0,
+   "max": 10,
+   "default": 0
+  },
+  {
+   "key": "mode",
+   "name": "Mode",
+   "options": [
+    "LP 24",
+    "LP 12",
+    "BP",
+    "HP 12",
+    "HP 24"
+   ],
+   "default": "LP 24"
+  },
+  {
+   "key": "model",
+   "name": "Model",
+   "options": [
+    "JUNO-6",
+    "JUNO-106"
+   ],
+   "default": "JUNO-6"
+  },
+  {
+   "key": "hpf",
+   "name": "HPF",
+   "options": [
+    "BOOST",
+    "FLAT",
+    "236 Hz",
+    "754 Hz"
+   ],
+   "default": "FLAT"
+  },
+  {
+   "key": "mix",
+   "name": "Mix",
+   "min": 0,
+   "max": 10,
+   "default": 10
+  },
+  {
+   "key": "effect",
+   "name": "Effect",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  },
+  {
+   "key": "input",
+   "name": "Input",
+   "min": -12,
+   "max": 24,
+   "default": 0,
+   "unit": "dB"
+  },
+  {
+   "key": "output",
+   "name": "Output",
+   "min": -24,
+   "max": 12,
+   "default": 0,
+   "unit": "dB"
+  },
+  {
+   "key": "quality",
+   "name": "Quality",
+   "options": [
+    "x2 BEST",
+    "x1 LIGHT"
+   ],
+   "default": "x2 BEST"
+  },
+  {
+   "key": "channels",
+   "name": "Channels",
+   "options": [
+    "STEREO",
+    "MONO"
+   ],
+   "default": "STEREO"
+  }
+ ]
+}

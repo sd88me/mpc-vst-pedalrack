@@ -1,0 +1,113 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Warm Strings",
+   "values": {
+    "cutoff": 5,
+    "resonance": 2
+   }
+  },
+  {
+   "name": "Bubbly Sweep",
+   "values": {
+    "cutoff": 4,
+    "resonance": 7,
+    "lfo_rate": 3,
+    "lfo_depth": 4
+   }
+  },
+  {
+   "name": "Envelope Pluck",
+   "values": {
+    "cutoff": 3,
+    "resonance": 5,
+    "env_amount": 9
+   }
+  },
+  {
+   "name": "106 Squelch",
+   "values": {
+    "model": "JUNO-106",
+    "cutoff": 4,
+    "resonance": 8,
+    "env_amount": 8
+   }
+  },
+  {
+   "name": "Bass Boost",
+   "values": {
+    "hpf": "BOOST",
+    "cutoff": 5,
+    "resonance": 3
+   }
+  },
+  {
+   "name": "Thin 754",
+   "values": {
+    "hpf": "754 Hz",
+    "cutoff": 7
+   }
+  },
+  {
+   "name": "Self Oscillate",
+   "values": {
+    "cutoff": 6,
+    "resonance": 10
+   }
+  },
+  {
+   "name": "Band Pass Vowel",
+   "values": {
+    "mode": "BP",
+    "cutoff": 6,
+    "resonance": 6,
+    "env_amount": 7
+   }
+  },
+  {
+   "name": "High Pass Air",
+   "values": {
+    "mode": "HP 24",
+    "cutoff": 2,
+    "resonance": 3
+   }
+  },
+  {
+   "name": "Slow Swell",
+   "values": {
+    "cutoff": 4,
+    "resonance": 4,
+    "lfo_rate": 1,
+    "lfo_depth": 5
+   }
+  },
+  {
+   "name": "Drive Push",
+   "values": {
+    "cutoff": 6,
+    "resonance": 3,
+    "input": 12
+   }
+  },
+  {
+   "name": "Duck Down",
+   "values": {
+    "cutoff": 7,
+    "resonance": 4,
+    "env_amount": 1
+   }
+  },
+  {
+   "name": "Half Mix",
+   "values": {
+    "cutoff": 3,
+    "resonance": 6,
+    "mix": 5
+   }
+  }
+ ]
+}
