@@ -80,7 +80,7 @@ public:
         if (what_ & 4)
             for (int c = 0; c < kMaxCh; ++c) { lin::Engine e = sB_; e.adoptState(ch_[c].b); ch_[c].b = e; }
     }
-    double sample(int ch, double x, const Controls&) { return runOs(ch, x * kVfsIn) / kVfsOut; }
+    double sample(int ch, double x, double gi, const Controls&) { return runOs(ch, x * gi * kVfsIn) / kVfsOut; }
 
 private:
     struct Chan { lin::NLEngine a; lin::Engine b; };

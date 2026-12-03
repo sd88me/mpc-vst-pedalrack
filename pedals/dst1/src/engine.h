@@ -87,9 +87,9 @@ public:
             ioCOld_ = ioC_; ioC_ = sC_.io; c0_.eng = sC_.eng; c0_.io = sC_.io; fade_ = kFade;
         }
     }
-    double sample(int ch, double x, const Controls&)
+    double sample(int ch, double x, double gi, const Controls&)
     {
-        double y = runOs(ch, x * kVfsIn);
+        double y = runOs(ch, x * gi * kVfsIn);
         if (ch == 0 && fade_ > 0) --fade_;
         return -y / kVfsOut; // the pedal inverts: polarity kept
     }

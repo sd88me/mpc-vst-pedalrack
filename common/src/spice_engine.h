@@ -12,7 +12,8 @@
 //   void reset();                                          the state to rest
 //   bool rebuild(const Controls&);                         worker: build what changed into its slots; true when something is ready
 //   void adopt();                                          audio thread: take what rebuild() built (only after it returned true)
-//   double sample(int ch, double x, const Controls&);      audio thread: one sample, x and the result in full scale
+//   double sample(int ch, double x, double gi, const Controls&);  audio thread: one sample; x the input, gi the INPUT gain (smoothed), the
+//                                                          result in full scale before OUTPUT (a filter uses gi as its DRIVE and scales back)
 #pragma once
 
 #include <algorithm>
@@ -87,11 +88,11 @@ public:
             fade_ = target > fade_ ? std::min(target, fade_ + step) : std::max(target, fade_ - step);
             double yl, yr;
             if (c.mono)
-                yl = yr = run(0, 0.5 * (double(xl) + xr) * gi_) * go_;
+                yl = yr = run(0, 0.5 * (double(xl) + xr)) * go_;
             else
             {
-                yl = run(0, double(xl) * gi_) * go_;
-                yr = run(1, double(xr) * gi_) * go_;
+                yl = run(0, double(xl)) * go_;
+                yr = run(1, double(xr)) * go_;
             }
             outL[i] = float(fade_ * yl + (1.0 - fade_) * xl);
             outR[i] = float(fade_ * yr + (1.0 - fade_) * xr);
@@ -104,7 +105,7 @@ private:
     static double db(double d) { return std::pow(10.0, d / 20.0); }
     double run(int ch, double x)
     {
-        double y = unit.sample(ch, x, c);
+        double y = unit.sample(ch, x, gi_, c);
         if (!(std::fabs(y) < 1e3)) { unit.reset(); y = 0.0; }
         return y;
     }
