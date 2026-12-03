@@ -71,7 +71,14 @@ def tabs(model, what, panel, keys, pedal_keys, quality, notes, page="PEDAL", ext
             note_row(t, nx, 392 + 40 * i, lab, text, lw)
         return t
 
-    rest = pedal_keys[4:] + ["input", "effect"]
-    qb = {page: [[pedal_keys[:4], rest[:4]] + ([rest[4:8]] if rest[4:] else []) if len(pedal_keys) > 3 else [pedal_keys + ["input"], ["effect"]]],
-          "SETUP": [[["output", "quality", "channels"]]]}
+    # Q-Link groups: the panel's controls left to right in fours (each group stays on the panel), then the face's own (INPUT, MIX, BYPASS)
+    import os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
+    import spice_panel as sp
+    _, parts = sp.panel(panel)
+    xs = {keys[p["key"]]: p["cx"] for p in parts if p["key"] in keys}
+    on_panel = sorted([k for k in pedal_keys if k in xs], key=lambda k: xs[k])
+    face = ["input"] + [k for k in pedal_keys if k not in xs] + ["effect"]
+    blocks = [on_panel[i:i + 4] for i in range(0, len(on_panel), 4)] + [face]
+    qb = {page: [blocks], "SETUP": [[["output", "quality", "channels"]]]}
     return [pedal_tab, setup_tab], qb

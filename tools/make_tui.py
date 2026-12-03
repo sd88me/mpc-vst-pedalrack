@@ -194,15 +194,17 @@ def widgets(spec, art):
             d.rectangle((x, y, x + w - 1, y + h - 1), fill=BOX, outline=BOX_EDGE)
             kids.append(value_label("%d %d %d %d" % (x + 8, y, w - 16, h), g("tsize"), "ff" + a["tcolor"], P(key), "Original"))
         elif kind == "slider_v":
-            w, h = g("w"), g("h")
-            name = define("slider_%s" % key, component([
-                entry("Focus", "Focus", NO_FOCUS, "0 0 %d %d" % (w + 46, h + 34), visible="WhenFocussed"),
-                entry("Slider", "Knob", {"version": 3, "knobType": "FilmStrip", "filmStrip": copy_art(a["strip"]), "numFrames": g("frames"),
-                                         "invert": False, "dragOrientation": "Vertical", "handleName": "Data"}, "23 0 %d %d" % (w, h)),
-                value_label("0 %d %d 26" % (h + 2, w + 46), g("vs"))], actions=KNOB_ACTIONS))
-            kids.append(entry("", name, {"version": 1, "handleName": "Data"}, "%d %d %d %d" % (g("cx") - (w + 46) // 2, g("cy") - Y_OFF - h // 2, w + 46, h + 34),
+            w, h, vs = g("w"), g("h"), g("vs")
+            ew, eh = (46, 34) if vs else (0, 0)   # room for the value under it (none when it shows no value)
+            parts = [entry("Focus", "Focus", NO_FOCUS, "0 0 %d %d" % (w + ew, h + eh), visible="WhenFocussed"),
+                     entry("Slider", "Knob", {"version": 3, "knobType": "FilmStrip", "filmStrip": copy_art(a["strip"]), "numFrames": g("frames"),
+                                              "invert": False, "dragOrientation": "Vertical", "handleName": "Data"}, "%d 0 %d %d" % (ew // 2, w, h))]
+            if vs:
+                parts.append(value_label("0 %d %d 26" % (h + 2, w + ew), vs))
+            name = define("slider_%s" % key, component(parts, actions=KNOB_ACTIONS))
+            kids.append(entry("", name, {"version": 1, "handleName": "Data"}, "%d %d %d %d" % (g("cx") - (w + ew) // 2, g("cy") - Y_OFF - h // 2, w + ew, h + eh),
                               P(key), "Yes", invalid="Hide"))
-            pos[key] = (g("cx") - (w + 46) // 2, g("cy") - Y_OFF - h // 2, g("cx") + (w + 46) // 2, g("cy") - Y_OFF + h // 2 + 34, True)
+            pos[key] = (g("cx") - (w + ew) // 2, g("cy") - Y_OFF - h // 2, g("cx") + (w + ew) // 2, g("cy") - Y_OFF + h // 2 + eh, bool(vs))
         elif kind == "meter":     # the STEREO field: one strip per voice dot, read only
             w, h = g("w"), g("h")
             name = define("meter_field", component([
@@ -226,7 +228,7 @@ def qrect(keys, pos, edge=None):
     x1, y1 = max(b[2] for b in bs) + 8, max(b[3] for b in bs)
     e = edge or {}
     x0, y0, x1, y1 = e.get("x0", x0), e.get("y0", y0), e.get("x1", x1), e.get("y1", y1)
-    x0, y0, x1, y1 = max(x0, 2), max(y0, 30), min(x1, 1278), min(y1, 598)
+    x0, y0, x1, y1 = max(x0, 2), max(y0, 30), min(x1, 1278), min(y1, 626)
     return "%d %d %d %d" % (x0, y0, x1 - x0, y1 - y0)
 
 
