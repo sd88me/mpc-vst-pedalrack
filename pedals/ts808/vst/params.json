@@ -1,0 +1,69 @@
+{
+ "params": [
+  {
+   "key": "drive",
+   "name": "Drive",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "tone",
+   "name": "Tone",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "level",
+   "name": "Level",
+   "min": 0,
+   "max": 10,
+   "default": 5
+  },
+  {
+   "key": "effect",
+   "name": "Effect",
+   "options": [
+    "OFF",
+    "ON"
+   ],
+   "default": "ON"
+  },
+  {
+   "key": "input",
+   "name": "Input",
+   "min": -12,
+   "max": 24,
+   "default": 0,
+   "unit": "dB"
+  },
+  {
+   "key": "output",
+   "name": "Output",
+   "min": -24,
+   "max": 12,
+   "default": 0,
+   "unit": "dB"
+  },
+  {
+   "key": "quality",
+   "name": "Quality",
+   "options": [
+    "x4 BEST",
+    "x2",
+    "x1 LIGHT"
+   ],
+   "default": "x2"
+  },
+  {
+   "key": "channels",
+   "name": "Channels",
+   "options": [
+    "STEREO",
+    "MONO"
+   ],
+   "default": "STEREO"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "presets": [
+  {
+   "name": "Init",
+   "values": {}
+  },
+  {
+   "name": "Classic Green",
+   "values": {
+    "drive": 5,
+    "tone": 5,
+    "level": 6
+   }
+  },
+  {
+   "name": "Mild Push",
+   "values": {
+    "drive": 1,
+    "tone": 6,
+    "level": 8
+   }
+  },
+  {
+   "name": "Lead Boost",
+   "values": {
+    "drive": 0,
+    "tone": 7,
+    "level": 10
+   }
+  },
+  {
+   "name": "Full Drive",
+   "values": {
+    "drive": 10,
+    "tone": 5,
+    "level": 5
+   }
+  },
+  {
+   "name": "Warm Mids",
+   "values": {
+    "drive": 6,
+    "tone": 3,
+    "level": 6
+   }
+  },
+  {
+   "name": "Bright Crunch",
+   "values": {
+    "drive": 7,
+    "tone": 8,
+    "level": 5
+   }
+  },
+  {
+   "name": "Bass Push",
+   "values": {
+    "drive": 4,
+    "tone": 2,
+    "level": 7,
+    "input": -3
+   }
+  },
+  {
+   "name": "Drum Grit",
+   "values": {
+    "drive": 6,
+    "tone": 6,
+    "level": 5,
+    "input": 6
+   }
+  },
+  {
+   "name": "Synth Warmth",
+   "values": {
+    "drive": 3,
+    "tone": 4,
+    "level": 6,
+    "input": -6
+   }
+  },
+  {
+   "name": "Hot Input",
+   "values": {
+    "drive": 5,
+    "tone": 5,
+    "level": 5,
+    "input": 12
+   }
+  },
+  {
+   "name": "Edge",
+   "values": {
+    "drive": 2,
+    "tone": 5,
+    "level": 7
+   }
+  },
+  {
+   "name": "Dark Blues",
+   "values": {
+    "drive": 6,
+    "tone": 1,
+    "level": 6
+   }
+  },
+  {
+   "name": "Stacked",
+   "values": {
+    "drive": 10,
+    "tone": 7,
+    "level": 4,
+    "input": 6
+   }
+  }
+ ]
+}

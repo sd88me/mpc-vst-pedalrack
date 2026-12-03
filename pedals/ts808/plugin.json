@@ -1,0 +1,16 @@
+{
+  "name": "TS808 Overdrive",
+  "manufacturer": "sd88me",
+  "version": "1.0.0",
+  "kind": "effect",
+  "uid": "T808",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Overdrive",
+  "file32": "VST/ts808-arm32.so",
+  "file64": "VST/ts808-arm64.so",
+  "description": "A circuit-modelled op-amp overdrive pedal after the 1979 Ibanez TS808 Tube Screamer: JRC4558 stage with the diode pair in its feedback, tone stage and output follower, solved from a traced schematic.",
+  "author": "sd88me",
+  "url": "https://github.com/sd88me/mpc-vst-pedalrack",
+  "license": "AGPL-3.0-only"
+}
