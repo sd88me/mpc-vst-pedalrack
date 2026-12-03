@@ -242,12 +242,12 @@ Bypassed pedals sleep and cost almost nothing.
 
 ## Install
 
-- **MPC OS 3.10.1 and later:** copy each `sd88me - VST - <Name>` folder into `VST2 Plugins` on the internal drive (or a drive the MPC uses for plugins), then restart the MPC. The pedals appear under **sd88me** in the effect list.
+- **MPC OS 3.10.1 and later:** copy each `sd88me - VST - <Name>` folder into `VST2 Plugins` on the internal drive (or a drive the MPC uses for plugins), then restart the MPC. Each release zip holds one folder. The pedals appear under **sd88me** in the effect list.
 - **MPC OS 3.9 (for example a Force):** copy the folder to `/sdcard/Synths/`. Then, with the MPC app stopped, add a plugin-list entry to `MPC.settings` with the pedal's uid and `VST/<slug>-arm32.so`.
 
 User presets live in `MPC Documents/Plugin Presets/Insert Effects/`, outside the plugin folder, so updating a pedal keeps them.
 
-**Preset files belong to one install.** The MPC loads a preset file only if it names the plugin's library by its exact path. The SDK's installers (`mpc_remote.py`, `mpc_local.py`) fill that in. If you copy a folder by hand, first point its presets at the final place: `presets.py retarget "<folder>" --root "/media/<drive>/VST2 Plugins" --platform file64` (or `file32` on a 32-bit MPC). The pedals and their PRESET menu work either way.
+**Factory presets after a hand copy.** The MPC loads a preset file only if it names the plugin's library by its exact path, which is not known until the folder is on a drive. Each pedal fills in its own path the first time it loads, so the factory presets show in the PRESET picker from the next load on. The SDK's installers (`mpc_remote.py`, `mpc_local.py`) do it at install.
 
 | Pedal | uid | Library |
 |---|---|---|
