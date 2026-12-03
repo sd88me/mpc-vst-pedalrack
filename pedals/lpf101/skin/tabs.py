@@ -11,8 +11,8 @@ NAME_DY = -88  # every knob's name on one line, 88 px above the row's centre
 
 def nameplate(t):
     t.logo(X0 + 30, 46, 44)
-    italic(t, X1 - 28, 38, "LPF-101", 26, True)
-    italic(t, X1 - 28, 62, "LOWPASS FILTER", 16, True)
+    t.text(X1 - 28, 38, "LPF-101", 26, True, INK, "rm")
+    t.text(X1 - 28, 62, "LOWPASS FILTER", 16, True, INK, "rm")
 
 
 def filter_tab(params, out):
@@ -41,7 +41,6 @@ def filter_tab(params, out):
     static_lamp(t, 450, 466, (240, 50, 40), "ENV")
     bypass_lamp(t, 950, 466, "BYPASS")
     footswitch(t, "effect", 950, 556, "BYPASS")
-    name_plate(t, 350, 556, 280, 56, "TRANSISTOR LADDER FILTER", "CIRCUIT MODEL")
     return t
 
 

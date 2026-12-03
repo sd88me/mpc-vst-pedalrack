@@ -11,13 +11,13 @@ NAME_DY = -88
 
 def nameplate(t):
     t.logo(X0 + 30, 46, 44)
-    italic(t, X1 - 28, 38, "RODENT-308", 26, True)
-    italic(t, X1 - 28, 62, "OP-AMP DISTORTION", 16, True)
+    t.text(X1 - 28, 38, "RODENT-308", 26, True, INK, "rm")
+    t.text(X1 - 28, 62, "OP-AMP DISTORTION", 16, True, INK, "rm")
 
 
 def pedal_tab(params, out):
     """The pedal as it is: the 1984 White Face's top at its measured size (pedal_art.py). Beside it, what the pedal does
-    not have: INPUT (the plugin's gain in front of it) on the left, the effect's lamp on the right (the hardware has no LED)."""
+    not have: INPUT (the plugin's gain in front of it) on the left; the effect's lamp is added to the face."""
     t = Tab("PEDAL", ["input", "distortion", "filter", "volume", "effect"])
     art.draw_page(t)
     for key in ("distortion", "filter", "volume"):
@@ -28,15 +28,16 @@ def pedal_tab(params, out):
     s = art.footswitch_side()
     spr = art.footswitch(s)
     t.controls.append(dict(kind="pair", key="effect", cx=round(fx), cy=round(fy), w=s, h=s, draw=lambda st: spr))
-    # the plugin's own: INPUT on the left, the effect lamp on the right
+    # the plugin's own: INPUT on the left
     lx = art.PX0 // 2
     t.logo(lx, 60, 48, "mm")
     t.text(lx, 100, "RODENT-308", 16, False, (170, 170, 164))
     t.text(lx, 214, "INPUT", 18, True, INK)
     K(t, "input", lx, 300, 44, "in_db", None, ring=58, bw=124)
-    rx = (art.PX0 + art.OW * art.MM + m.W) // 2
-    bypass_lamp(t, round(rx), 300, "EFFECT")
-    t.text(round(rx), 360, "true bypass", 14, False, (150, 150, 146))
+    # the effect's lamp on the pedal, right of the footswitch (the hardware has none)
+    ex, ey = art.px(70.0, art.FS["y"])
+    t.controls.append(dict(kind="picture", key="effect", cx=round(ex), cy=round(ey), w=46, h=46, n=2,
+                           draw=lambda i: lamp((70, 235, 90) if i else (240, 50, 40), True)))
     return t
 
 

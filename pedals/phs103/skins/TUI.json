@@ -412,7 +412,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 174 62",
+                  "bounds": "0 0 174 64",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -442,7 +442,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 174 62",
+                  "bounds": "0 0 174 64",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -793,7 +793,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 262 62",
+                  "bounds": "0 0 262 64",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -823,7 +823,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 262 62",
+                  "bounds": "0 0 262 64",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1737,7 +1737,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "215 371 174 62",
+                "bounds": "215 370 174 64",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -1827,7 +1827,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "603 371 262 62",
+                "bounds": "603 370 262 64",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -1982,8 +1982,8 @@
           ]
         },
         "qlinkBoundsData": [
-          "82 177 360 256",
-          "514 177 360 256",
+          "82 177 360 257",
+          "514 177 360 257",
           "942 189 260 150",
           "883 489 134 109"
         ]

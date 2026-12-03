@@ -11,8 +11,8 @@ NAME_DY = -88
 
 def nameplate(t):
     t.logo(X0 + 30, 46, 44)
-    italic(t, X1 - 28, 38, "CFX-108", 26, True)
-    italic(t, X1 - 28, 62, "CHORUS FLANGER", 16, True)
+    t.text(X1 - 28, 38, "CFX-108", 26, True, INK, "rm")
+    t.text(X1 - 28, 62, "CHORUS FLANGER", 16, True, INK, "rm")
 
 
 def flux_tab(params, out):
@@ -42,7 +42,6 @@ def flux_tab(params, out):
     footswitch(t, "tap", 450, 556, "LFO TAP TEMPO")
     bypass_lamp(t, 950, 466, "BYPASS")
     footswitch(t, "effect", 950, 556, "BYPASS")
-    name_plate(t, 668, 556, 200, 56, "BUCKET BRIGADE", "CIRCUIT MODEL")
     return t
 
 

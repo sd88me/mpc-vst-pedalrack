@@ -1346,7 +1346,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1070 277 46 46",
+                "bounds": "753 472 46 46",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/0/2/Parameter 3"
                 ]
@@ -1375,7 +1375,7 @@
                 "showWhenDataModelInvalid": "Show",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1070 277 46 46",
+                "bounds": "753 472 46 46",
                 "additionalInvalidatingHandles": [
                   "IndexedEnabling/1/2/Parameter 3"
                 ]

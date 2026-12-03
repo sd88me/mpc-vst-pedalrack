@@ -12,8 +12,8 @@ BANDS = ["200", "300", "450", "675", "1K", "1.5K", "2.2K", "3.4K"]
 
 def nameplate(t):
     t.logo(X0 + 30, 46, 44)
-    italic(t, X1 - 28, 38, "MRF-105", 26, True)
-    italic(t, X1 - 28, 62, "MULTIPLE RESONANCE FILTER ARRAY", 16, True)
+    t.text(X1 - 28, 38, "MRF-105", 26, True, INK, "rm")
+    t.text(X1 - 28, 62, "MULTIPLE RESONANCE FILTER ARRAY", 16, True, INK, "rm")
 
 
 def footer(t):
@@ -22,7 +22,6 @@ def footer(t):
     bypass_lamp(t, 950, 466, "BYPASS")
     footswitch(t, "tap", 330, 556, "TAP")
     footswitch(t, "effect", 950, 556, "BYPASS")
-    name_plate(t, 640, 556, 250, 56, "RESONANT FILTER ARRAY", "CIRCUIT MODEL")
 
 
 def filters_tab(params, out):

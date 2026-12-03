@@ -532,18 +532,18 @@ def age(t, seed=11):
     lum = arr.mean(axis=2)
     ink = face & (lum > 150)
     # the lettering: faintly uneven; thin print (letters, rules, plate edges, not the solid plates) with a few tiny dropouts
-    uneven = 1.0 + 0.025 * soft(SS * 12)
+    uneven = 1.0 + 0.035 * soft(SS * 12)
     arr[ink] *= uneven[ink][:, None]
     solid = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(4 * SS + 1)), dtype=np.uint8) > 0
     thin = ink & ~solid
     fine = Image.fromarray((rng.random((h, w)) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6 * SS))
     fine = np.asarray(fine, dtype=np.float32)
-    drop = thin & (fine > np.percentile(fine[thin], 98.8))
+    drop = thin & (fine > np.percentile(fine[thin], 98.4))
     arr[drop] = arr[drop] * 0.6 + 30.0 * 0.4
     # scratches: short pale lines, mostly along the face's axes, a few longer
     sc = Image.new("L", (w, h), 0)
     d = ImageDraw.Draw(sc)
-    for i in range(70):
+    for i in range(100):
         long = i % 14 == 0
         n = rng.integers(14, 70) * SS * (2 if long else 1)
         a = rng.choice([0.0, 90.0, 180.0]) + rng.normal(0, 14)
@@ -552,11 +552,11 @@ def age(t, seed=11):
         d.line([(x, y), (ex, ey)], fill=int(rng.integers(40, 110)), width=max(1, SS // 2))
     sc = np.asarray(sc.filter(ImageFilter.GaussianBlur(0.45 * SS)), dtype=np.float32) / 255.0
     sc *= face
-    arr += (232.0 - arr) * (sc * 0.16)[..., None] * (1.0 - ink[..., None] * 0.8)
+    arr += (232.0 - arr) * (sc * 0.21)[..., None] * (1.0 - ink[..., None] * 0.8)
     # smudges: a hand's soft, slightly lighter, slightly less glossy patches
     sm = np.clip(soft(SS * 60), 0, None)
     sm = sm / (sm.max() + 1e-6)
-    arr += (arr.mean(axis=2, keepdims=True) * 0 + 70.0 - arr * 0.0) * (sm * 0.07 * face)[..., None] * (1.0 - ink[..., None])
+    arr += (arr.mean(axis=2, keepdims=True) * 0 + 70.0 - arr * 0.0) * (sm * 0.10 * face)[..., None] * (1.0 - ink[..., None])
     t.hi = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
@@ -730,9 +730,59 @@ def wheel_sprite(w, h, v):
     return im
 
 
+def ivory_rocker(w, on):
+    """The ivory rocker modelled: a black bezel, the cap in two halves tilted about a ridge in the middle, the raised half lit
+    along its top and bright, the pressed half sunk, shaded toward the pivot and in the raised half's shadow. On = the right
+    half pressed. Returns the sprite at SS with the same 9-px glow margin as the pictures."""
+    import numpy as np
+    s = SS
+    W, H = w * s, int(round(w * 0.40)) * s
+    pad = 9 * s
+    im = Image.new("RGBA", (W + 2 * pad, H + 2 * pad), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # bezel: a dark frame with a faint lit lower lip
+    d.rounded_rectangle((pad, pad, pad + W - 1, pad + H - 1), radius=6 * s, fill=(14, 13, 12, 255))
+    d.rounded_rectangle((pad + s, pad + s, pad + W - 1 - s, pad + H - 1 - s), radius=5 * s, outline=(62, 58, 52, 255), width=s)
+    b = 5 * s
+    cx0, cy0, cx1, cy1 = pad + b, pad + b, pad + W - b, pad + H - b
+    cw, ch = cx1 - cx0, cy1 - cy0
+    x = np.linspace(0, 1, cw)[None, :].repeat(ch, 0)
+    y = np.linspace(0, 1, ch)[:, None].repeat(cw, 1)
+    u = 1 - x if not on else x          # u = 0 at the raised end, 1 at the pressed end
+    ivory = np.array([244, 237, 216], np.float32)
+    shade = np.where(u < 0.5,
+                     1.04 - 0.16 * (u / 0.5) ** 1.4,                  # raised: bright at its end, a little darker toward the ridge
+                     0.62 + 0.14 * ((u - 0.5) / 0.5))                 # pressed: sunk, darkest at the ridge
+    # the raised half's shadow on the pressed half, next to the ridge
+    sh = np.clip(1 - (u - 0.5) / 0.14, 0, 1) * (u >= 0.5)
+    shade = shade * (1 - 0.30 * sh)
+    # light from above: the top edge brighter, the bottom edge darker
+    shade = shade * (1.06 - 0.16 * y)
+    # the ridge: a thin highlight on the raised side of the pivot
+    rid = np.exp(-((u - 0.5) * cw / (1.2 * s)) ** 2) * (u < 0.5 + 0.5 / cw * 2)
+    rgb = ivory[None, None, :] * shade[..., None]
+    rgb = rgb + (255 - rgb) * (0.55 * rid)[..., None]
+    # a lit top edge on the raised half, a dark lip on the pressed half
+    top = np.exp(-(y * ch / (1.6 * s)) ** 2)
+    rgb = rgb + (255 - rgb) * (0.6 * top * (u < 0.5))[..., None]
+    rgb = rgb * (1 - 0.35 * top * (u >= 0.5))[..., None]
+    cap = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    mask = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=3 * s, fill=255)
+    cap.putalpha(mask)
+    im.alpha_composite(cap, (cx0, cy0))
+    # the pivot groove
+    gx = cx0 + cw // 2
+    d.line([(gx, cy0), (gx, cy1)], fill=(60, 54, 44, 200), width=max(1, s))
+    return im
+
+
 # rocker images
 def rocker_img(color, on, w, vertical=False, flip_vertical_on=True):
     """On: the picture bright and saturated with a glow; off: the same cap sunk dark and dull, so the state reads at a glance."""
+    if color == "ivory":
+        im = ivory_rocker(w, on)
+        return im.rotate(90, expand=True) if vertical else im
     base = asset("rocker-orange" if color == "orange" else "rocker-blue")
     if color == "ivory":
         base = tint_ivory(asset("rocker-blue"))

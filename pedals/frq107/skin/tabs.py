@@ -11,8 +11,8 @@ NAME_DY = -88
 
 def nameplate(t):
     t.logo(X0 + 30, 46, 44)
-    italic(t, X1 - 28, 38, "FRQ-107", 26, True)
-    italic(t, X1 - 28, 62, "SYNC OSCILLATOR", 16, True)
+    t.text(X1 - 28, 38, "FRQ-107", 26, True, INK, "rm")
+    t.text(X1 - 28, 62, "SYNC OSCILLATOR", 16, True, INK, "rm")
 
 
 def vco_tab(params, out):
@@ -38,7 +38,6 @@ def vco_tab(params, out):
     static_lamp(t, 250, 466, (240, 200, 40), "LEVEL")
     bypass_lamp(t, 950, 466, "BYPASS")
     footswitch(t, "effect", 950, 556, "BYPASS")
-    name_plate(t, 420, 556, 280, 56, "HARD SYNC VCO", "CIRCUIT MODEL")
     return t
 
 

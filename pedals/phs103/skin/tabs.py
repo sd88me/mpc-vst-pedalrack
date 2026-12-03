@@ -11,8 +11,8 @@ NAME_DY = -88
 
 def nameplate(t):
     t.logo(X0 + 30, 46, 44)
-    italic(t, X1 - 28, 38, "PHS-103", 26, True)
-    italic(t, X1 - 28, 62, "TWELVE STAGE PHASER", 16, True)
+    t.text(X1 - 28, 38, "PHS-103", 26, True, INK, "rm")
+    t.text(X1 - 28, 62, "TWELVE STAGE PHASER", 16, True, INK, "rm")
 
 
 def phaser_tab(params, out):
@@ -41,7 +41,6 @@ def phaser_tab(params, out):
     static_lamp(t, 250, 466, (240, 200, 40), "LEVEL")
     bypass_lamp(t, 950, 466, "BYPASS")
     footswitch(t, "effect", 950, 556, "BYPASS")
-    name_plate(t, 400, 556, 280, 56, "OTA PHASE SHIFTER", "CIRCUIT MODEL")
     return t
 
 

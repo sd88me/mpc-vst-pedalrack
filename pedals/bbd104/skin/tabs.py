@@ -16,8 +16,8 @@ NAME_DY = -88  # every knob's name on one line, 88 px above the row's centre
 
 def nameplate(t):
     t.logo(X0 + 30, 46, 44)
-    italic(t, X1 - 28, 38, "BBD-104", 26, True)
-    italic(t, X1 - 28, 62, "ANALOG DELAY", 16, True)
+    t.text(X1 - 28, 38, "BBD-104", 26, True, INK, "rm")
+    t.text(X1 - 28, 62, "ANALOG DELAY", 16, True, INK, "rm")
 
 
 def delay_tab(params, out):
@@ -55,7 +55,6 @@ def delay_tab(params, out):
     footswitch(t, "tap", 330, 556, "TAP TEMPO")
     footswitch(t, "effect", 950, 556, "BYPASS")
     toggle(t, "spillover", 1130, 552, "ON", "OFF", "SPILLOVER")
-    name_plate(t, 640, 556, 250, 56, "BUCKET BRIGADE DELAY", "CIRCUIT MODEL")
     return t
 
 
