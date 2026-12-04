@@ -258,6 +258,8 @@ def key_image(w, h, cap, lit, size=22):
 
 def presets_page(fn):
     t = ms.Tab("PRESETS", [])
+    if hasattr(tb, "page_face"):   # a unit with its own look (the ones from Analog Spice): its bare plate or board
+        tb.page_face(t)
     tb.nameplate(t)
     tb.plate_box(t, tb.X0, tb.X1, 78, 262, "USER PRESETS")
     tb.plate_box(t, tb.X0, tb.X1, 280, 596, "HOW IT WORKS")
@@ -291,6 +293,8 @@ def keyboard(kids, button):
     """Profit-5's naming keyboard, in the panel's look: a full page shown while kb_open = 1 (+ SAVE PRESET opens it)."""
     ind = ["IndexedEnabling/1/2/%s" % P("kb_open")]
     t = ms.Tab("KEYBOARD", [], silver=("l", "r"))
+    if hasattr(tb, "page_face"):
+        tb.page_face(t)
     tb.chip(t, 80, 70, "PRESET NAME", 16, "solid", pad=14)
     ms.age(t)
     art = ms.to_rgb_final(t.hi, 1280, 628)

@@ -41,10 +41,15 @@ Model-72 and Acid-303 (sd88me)
 
 Analog Spice (sd88me)
   The circuit solvers and netlists of DST-1, TS808, VCF-PROFIT, VCF-101 and VCF-JUNO (common/src/spice/): the DK and linear solvers,
-  the DS-1, TS808 and OTA filter netlists, the resamplers, and the panels' Blender renders and parts (common/skin/assets/spice/), from
+  the DS-1, TS808 and OTA filter netlists, the resamplers, and the units' whole-page Blender renders and parts (common/skin/assets/spice/,
+  tools/blender/, tools/spice_pages.py: Analog Spice's Blender scenes and skin code), from
   sd88me's Analog Spice project, by the same author, relicensed here under AGPL-3.0. VCF-101's IR3109 model is Lemus's (AGPL-3.0,
   above). VCF-PROFIT's netlists were transcribed from the Profit-5 port's circuits (GPL-3.0-or-later). VCF-JUNO's resonance laws and
   peak-pull fit are from the KR-106 emulation (GPL-3.0); GPL-3.0 code may be combined with AGPL-3.0 code (GPL-3.0 section 13).
+
+Liberation Sans (SIL Open Font License 1.1)
+  Copyright (c) 2010 Google Corporation; (c) 2012 Red Hat, Inc. common/skin/assets/fonts/LiberationSans-*.ttf: the print on the
+  Analog Spice units' pages (licence: common/skin/assets/fonts/OFL-LiberationSans.txt).
 
 MPC Plugin SDK (MIT)
   Copyright (c) 2026 inMusic Brands, Inc.   https://github.com/inmusic-software/mpc-plugin-builder-sdk

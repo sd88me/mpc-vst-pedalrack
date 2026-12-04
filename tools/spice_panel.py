@@ -57,6 +57,11 @@ def panel(name):
 
 def export(name):
     bg, parts = draw(name)
+    return save(name, bg, parts)
+
+
+def save(name, bg, parts):
+    """Store a panel (or a whole page: tools/spice_pages.py) as common/skin/assets/spice/<name>/: bg.png, parts.json, a strip per part."""
     d = os.path.join(STORE, name)
     os.makedirs(d, exist_ok=True)
     bg.save(os.path.join(d, "bg.png"), optimize=True)
@@ -80,33 +85,37 @@ def draw(name):
     try:
         pg = P.Page(transparent=True, y0=0)
         getattr(P, DRAWERS[name])(pg, 0)
-        bg = pg.im.crop((0, 0, P.W, 350))
-        parts = []
-        for p in pg.parts:
-            kind = p["kind"]
-            if p.get("frames"):
-                frames = list(p["frames"])
-            elif p.get("imgs"):
-                frames = list(p["imgs"])
-            elif p.get("img"):
-                frames = [p["img"](a) for a in range(p.get("n") or 2)]
-            elif kind == "knob":
-                frames = [pg.frame(p, a) for a in P.knob_angles(*p["angles"])]
-            elif kind == "pos":
-                frames = [pg.frame(p, a) for a in p["angles"]]
-            else:
-                frames = [pg.frame(p, a) for a in range(p.get("n") or 2)]
-            if kind == "toggle" and p.get("bid") == 0:
-                frames = frames[::-1]   # imgs are (not chosen, chosen); bid 0 = chosen when the value is 0
-            frames = [f.convert("RGBA") for f in frames]
-            d = p["default"]
-            if kind == "pos" and p.get("angles") and d not in range(len(frames)):
-                d = min(range(len(p["angles"])), key=lambda i: abs(p["angles"][i] - d))
-            parts.append(dict(key=p["key"], cx=p["cx"], cy=p["cy"] - 0, w=frames[0].width, h=frames[0].height, kind=kind, frames=frames,
-                              default=int(d) if isinstance(d, (int, float)) else 0))
-        return bg, parts
+        return pg.im.crop((0, 0, P.W, 350)), parts_of(P, pg)
     finally:
         os.chdir(cwd)
+
+
+def parts_of(P, pg):
+    """A drawn page's moving parts, each with every frame it can show (run inside Analog Spice's skin folder)."""
+    parts = []
+    for p in pg.parts:
+        kind = p["kind"]
+        if p.get("frames"):
+            frames = list(p["frames"])
+        elif p.get("imgs"):
+            frames = list(p["imgs"])
+        elif p.get("img"):
+            frames = [p["img"](a) for a in range(p.get("n") or 2)]
+        elif kind == "knob":
+            frames = [pg.frame(p, a) for a in P.knob_angles(*p["angles"])]
+        elif kind == "pos":
+            frames = [pg.frame(p, a) for a in p["angles"]]
+        else:
+            frames = [pg.frame(p, a) for a in range(p.get("n") or 2)]
+        if kind == "toggle" and p.get("bid") == 0:
+            frames = frames[::-1]   # imgs are (not chosen, chosen); bid 0 = chosen when the value is 0
+        frames = [f.convert("RGBA") for f in frames]
+        d = p["default"]
+        if kind == "pos" and p.get("angles") and d not in range(len(frames)):
+            d = min(range(len(p["angles"])), key=lambda i: abs(p["angles"][i] - d))
+        parts.append(dict(key=p["key"], cx=p["cx"], cy=p["cy"], w=frames[0].width, h=frames[0].height, kind=kind, frames=frames,
+                          default=int(d) if isinstance(d, (int, float)) else 0))
+    return parts
 
 
 if __name__ == "__main__":

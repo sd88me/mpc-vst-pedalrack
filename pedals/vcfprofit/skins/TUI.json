@@ -135,7 +135,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 110 134",
+                  "bounds": "0 0 160 214",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -149,7 +149,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "input.png",
-                    "numFrames": 64,
+                    "numFrames": 33,
                     "invert": false,
                     "dragOrientation": "Vertical",
                     "handleName": "Data"
@@ -165,7 +165,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "10 0 90 90",
+                  "bounds": "-5 0 170 170",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -183,7 +183,7 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 22.0
+                        "height": 0.0
                       },
                       "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
@@ -203,7 +203,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 98 110 30",
+                  "bounds": "0 178 160 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -277,7 +277,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 110 134",
+                  "bounds": "0 0 160 214",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -291,7 +291,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "mix.png",
-                    "numFrames": 64,
+                    "numFrames": 33,
                     "invert": false,
                     "dragOrientation": "Vertical",
                     "handleName": "Data"
@@ -307,7 +307,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "10 0 90 90",
+                  "bounds": "-5 0 170 170",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -325,7 +325,7 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 22.0
+                        "height": 0.0
                       },
                       "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
@@ -345,7 +345,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 98 110 30",
+                  "bounds": "0 178 160 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -412,7 +412,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 104 104",
+                  "bounds": "0 0 48 48",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -442,7 +442,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 104 104",
+                  "bounds": "0 0 48 48",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1465,7 +1465,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 150 146",
+                  "bounds": "0 0 160 214",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -1479,7 +1479,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "output.png",
-                    "numFrames": 64,
+                    "numFrames": 33,
                     "invert": false,
                     "dragOrientation": "Vertical",
                     "handleName": "Data"
@@ -1495,7 +1495,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 0 102 102",
+                  "bounds": "-5 0 170 170",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -1513,7 +1513,7 @@
                         "version": 1,
                         "name": "Titillium Web",
                         "style": "SemiBold",
-                        "height": 22.0
+                        "height": 0.0
                       },
                       "colour": "ffffb04a",
                       "justification": "horizontallyCentred verticallyCentred",
@@ -1533,7 +1533,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 110 150 30",
+                  "bounds": "0 178 160 30",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1541,7 +1541,7 @@
           }
         },
         {
-          "key": "knob_quality",
+          "key": "toggle_quality",
           "value": {
             "version": 2,
             "actions": [
@@ -1554,17 +1554,10 @@
               },
               {
                 "version": 1,
-                "onAction": "Double Click",
-                "handler": "Show Overlay",
-                "handleName": "",
-                "additionalData": "knob overlay"
-              },
-              {
-                "version": 1,
                 "onAction": "Enter Pressed",
-                "handler": "Show Overlay",
-                "handleName": "",
-                "additionalData": "knob overlay"
+                "handler": "Toggle Switch",
+                "handleName": "Data",
+                "additionalData": ""
               }
             ],
             "backgroundData": {
@@ -1607,7 +1600,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 104 126",
+                  "bounds": "0 0 48 48",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -1615,16 +1608,16 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Knob",
-                  "type": "Knob",
+                  "name": "Button",
+                  "type": "Button",
                   "data": {
-                    "version": 3,
-                    "knobType": "FilmStrip",
-                    "filmStrip": "quality.png",
-                    "numFrames": 2,
-                    "invert": false,
-                    "dragOrientation": "Vertical",
-                    "handleName": "Data"
+                    "version": 2,
+                    "onImage": "quality_on.png",
+                    "offImage": "quality_off.png",
+                    "buttonId": 1,
+                    "numButtonsInGroup": 1,
+                    "handleName": "Data",
+                    "gestureBehaviour": "Instant"
                   }
                 },
                 "handle remapping": {
@@ -1637,45 +1630,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "11 0 82 82",
-                  "additionalInvalidatingHandles": []
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Value",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Titillium Web",
-                        "style": "SemiBold",
-                        "height": 22.0
-                      },
-                      "colour": "ffffb04a",
-                      "justification": "horizontallyCentred verticallyCentred",
-                      "case": "Upper Case"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": []
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "0 90 104 30",
+                  "bounds": "0 0 48 48",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1742,7 +1697,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 52 66",
+                  "bounds": "0 0 48 48",
                   "additionalInvalidatingHandles": []
                 }
               },
@@ -1772,7 +1727,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 52 66",
+                  "bounds": "0 0 48 48",
                   "additionalInvalidatingHandles": []
                 }
               }
@@ -1864,7 +1819,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "127 127 110 134",
+                "bounds": "110 57 160 214",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -1894,7 +1849,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "327 127 110 134",
+                "bounds": "280 57 160 214",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -1924,66 +1879,8 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1066 120 104 104",
+                "bounds": "1014 118 48 48",
                 "additionalInvalidatingHandles": []
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "effect",
-                "type": "Image",
-                "data": {
-                  "version": 2,
-                  "imageType": "Regular",
-                  "colour": "0",
-                  "image": "effect_lamp_0.png"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": []
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Show",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "905 141 46 46",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/0/2/Parameter 8"
-                ]
-              }
-            },
-            {
-              "version": 2,
-              "componentData": {
-                "version": 1,
-                "name": "effect",
-                "type": "Image",
-                "data": {
-                  "version": 2,
-                  "imageType": "Regular",
-                  "colour": "0",
-                  "image": "effect_lamp_1.png"
-                }
-              },
-              "handle remapping": {
-                "version": 1,
-                "map": []
-              },
-              "bounds": {
-                "version": 2,
-                "acceptsHWFocus": "No",
-                "showWhenDataModelInvalid": "Show",
-                "whenVisible": "Always",
-                "boundsType": "Absolute",
-                "bounds": "905 141 46 46",
-                "additionalInvalidatingHandles": [
-                  "IndexedEnabling/1/2/Parameter 8"
-                ]
               }
             },
             {
@@ -2199,9 +2096,9 @@
           ]
         },
         "qlinkBoundsData": [
+          "102 37 346 234",
           "118 338 540 234",
-          "677 338 529 234",
-          "119 100 1059 161"
+          "677 98 529 474"
         ]
       },
       {
@@ -2281,7 +2178,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "169 165 150 146",
+                "bounds": "194 75 160 214",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2290,7 +2187,7 @@
               "componentData": {
                 "version": 1,
                 "name": "",
-                "type": "knob_quality",
+                "type": "toggle_quality",
                 "data": {
                   "version": 1,
                   "handleName": "Data"
@@ -2311,7 +2208,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "588 173 104 126",
+                "bounds": "648 136 48 48",
                 "additionalInvalidatingHandles": []
               }
             },
@@ -2341,14 +2238,14 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "1010 199 52 66",
+                "bounds": "1014 136 48 48",
                 "additionalInvalidatingHandles": []
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "161 145 909 166"
+          "186 55 884 234"
         ]
       },
       {

@@ -20,14 +20,14 @@
      "Q-Link 6": -1,
      "Q-Link 7": -1,
      "Q-Link 8": -1,
-     "Q-Link 9": 4,
-     "Q-Link 10": 3,
+     "Q-Link 9": -1,
+     "Q-Link 10": -1,
      "Q-Link 11": -1,
      "Q-Link 12": -1,
      "Q-Link 13": 0,
      "Q-Link 14": 1,
      "Q-Link 15": 2,
-     "Q-Link 16": -1
+     "Q-Link 16": 3
     }
    },
    {
@@ -47,10 +47,10 @@
      "Q-Link 10": -1,
      "Q-Link 11": -1,
      "Q-Link 12": -1,
-     "Q-Link 13": 5,
-     "Q-Link 14": 6,
-     "Q-Link 15": 7,
-     "Q-Link 16": -1
+     "Q-Link 13": 4,
+     "Q-Link 14": 5,
+     "Q-Link 15": 6,
+     "Q-Link 16": 7
     }
    },
    {
@@ -87,13 +87,13 @@
   "Q-Link 6": -1,
   "Q-Link 7": -1,
   "Q-Link 8": -1,
-  "Q-Link 9": 4,
-  "Q-Link 10": 3,
+  "Q-Link 9": -1,
+  "Q-Link 10": -1,
   "Q-Link 11": -1,
   "Q-Link 12": -1,
   "Q-Link 13": 0,
   "Q-Link 14": 1,
   "Q-Link 15": 2,
-  "Q-Link 16": -1
+  "Q-Link 16": 3
  }
 }
