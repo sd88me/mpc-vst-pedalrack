@@ -1,5 +1,5 @@
 # VCF-PROFIT: the build's facts for this pedal (sourced by build.sh and tests/run.sh).
-NAME="Four Pole Filter VCF-PROFIT"       # the released name; the beta is "$NAME Beta"
+NAME="Filter VCF-PROFIT"       # the released name; the beta is "$NAME Beta"
 UID4=VP05                   # the released VST uid: never change
 BETA_UID4=VP0B
 SLUG=vcfprofit              # the .so and the presets file are named after it

@@ -13,11 +13,11 @@ Twelve circuit-modelled effects pedals and filters for the MPC's built-in plugin
 | [Distortion GNAW-308](#distortion-gnaw-308) | 1984 ProCo RAT | Op-amp distortion |
 | [Distortion DST-1](#distortion-dst-1) | 1978 Boss DS-1 | Compact distortion: booster, op-amp stage, silicon clipping |
 | [Overdrive TS808](#overdrive-ts808) | 1979 Ibanez TS808 Tube Screamer | Op-amp overdrive with the diode pair in its feedback |
-| [Four Pole Filter VCF-PROFIT](#four-pole-filter-vcf-profit) | Sequential Prophet-5 (rev 1/2 and rev 3) | Four-pole OTA lowpass filter, two chips |
+| [Filter VCF-PROFIT](#filter-vcf-profit) | Sequential Prophet-5 (rev 1/2 and rev 3) | Four-pole OTA lowpass filter, two chips |
 | [Filter VCF-101](#filter-vcf-101) | Roland SH-101 | Four-pole IR3109 filter |
 | [Filter VCF-JUNO](#filter-vcf-juno) | Roland Juno-6 / Juno-106 | Four-pole OTA filter with the Juno resonance and HPF |
 
-In the MPC's plugin list each pedal appears with what it is first, then its model: **Analog Delay BBD-104**, **Lowpass Filter LPF-101**, **Phaser PHS-103**, **Filter Array MRF-105**, **Sync Oscillator FRQ-107**, **Chorus Flanger CFX-108**, **Distortion GNAW-308**, **Distortion DST-1**, **Overdrive TS808**, **Four Pole Filter VCF-PROFIT**, **Filter VCF-101** and **Filter VCF-JUNO**. (The plugin folder is named after it, `sd88me - VST - <name>`, as the MPC needs; a pedal's user presets are in `MPC Documents/Plugin Presets/Insert Effects/<that folder>/`, so move them across when you update from 1.0.0.)
+In the MPC's plugin list each pedal appears with what it is first, then its model: **Analog Delay BBD-104**, **Lowpass Filter LPF-101**, **Phaser PHS-103**, **Filter Array MRF-105**, **Sync Oscillator FRQ-107**, **Chorus Flanger CFX-108**, **Distortion GNAW-308**, **Distortion DST-1**, **Overdrive TS808**, **Filter VCF-PROFIT**, **Filter VCF-101** and **Filter VCF-JUNO**. (The plugin folder is named after it, `sd88me - VST - <name>`, as the MPC needs; a pedal's user presets are in `MPC Documents/Plugin Presets/Insert Effects/<that folder>/`, so move them across when you update from 1.0.0.)
 
 The originals are vintage units and are referred to by their model numbers, as they commonly are. Those names belong to their owners; there is no affiliation, and the panels carry no maker's logo.
 
@@ -267,7 +267,7 @@ The 1979 TS808 solved from a traced schematic (a hobbyist trace of a unit, not a
 
 ---
 
-## Four Pole Filter VCF-PROFIT
+## Filter VCF-PROFIT
 
 ![VCF-PROFIT](pedals/vcfprofit/docs/skin-preview/1_pedal.png)
 
