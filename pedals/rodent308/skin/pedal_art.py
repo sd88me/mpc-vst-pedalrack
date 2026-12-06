@@ -1,4 +1,4 @@
-"""RODENT-308's PEDAL page: the 1984 "White Face" small box drawn in plan view at its measured size, from Lemus's measurements
+"""GNAW-308's PEDAL page: the 1984 "White Face" small box drawn in plan view at its measured size, from Lemus's measurements
 of a real unit (assets/rat-panel.json: lemus machines/rat/docs/panel.json, panel.md says how it was measured). The plate,
 cheeks and gaps, the legend box with its dividers and Helvetica-style legends (Nimbus Sans Bold stretched to each legend's
 measured ink box), the three scale arcs and their seven ticks, the knobs (skirt, flat top, pointer, 300 degrees of travel),
@@ -100,8 +100,9 @@ def fitted_text(im, text, box_mm, fill):
     im.paste(Image.new("RGBA", (w, h), fill), (int((x0 + x1 - w) / 2), int((y0 + y1 - h) / 2)), mask)
 
 
-def draw_page(t):
-    """The whole PEDAL page into the tab's hi-res picture: the surface, the pedal's shadow, the pedal."""
+def draw_page(t, pedal=True):
+    """The whole PEDAL page into the tab's hi-res picture: the surface, the pedal's shadow, the pedal (pedal=False: the surface
+    alone, the other pages' face)."""
     W, H = m.W * SS, m.H * SS
     im = Image.new("RGBA", (W, H), SURFACE)
     texture(im, (0, 0, W, H), 5, 1.2, 3)
@@ -112,6 +113,10 @@ def draw_page(t):
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     shade.putalpha(vig.point(lambda v: int((255 - v) * 0.55)))
     im.alpha_composite(shade)
+    if not pedal:
+        t.hi = im
+        t.no_age = True
+        return
     # the pedal's shadow
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle(rect_hi(-0.5, 1.5, OW + 0.5, OH + 2.5), radius=4 * MM * SS, fill=(0, 0, 0, 200))
@@ -172,7 +177,7 @@ def draw_page(t):
     d.rectangle(rect_hi(wb["x0"], wb["y0"], wb["x1"], wb["y1"]), fill=BLOCK)
     pl = P["places"]
     # left to right across the letters' places: RODENT, then 308 smaller
-    fitted_text(im, "RODENT", (pl["proco"]["x0"], pl["rat"]["y0"] + 1.0, 61.0, pl["rat"]["y1"] - 1.0), PLATE)
+    fitted_text(im, "GNAW", (pl["proco"]["x0"], pl["rat"]["y0"] + 1.0, 61.0, pl["rat"]["y1"] - 1.0), PLATE)
     fitted_text(im, "308", (63.0, pl["rat"]["y0"] + 3.0, pl["rat"]["x1"], pl["rat"]["y1"] - 3.0), PLATE)
     t.hi = im
     t.no_age = True

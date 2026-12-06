@@ -4,7 +4,8 @@ Model-72's generator (github.com/sd88me/mpc-vst-model72, tools/make_tui.py), unc
   * skin/make_skin.py draws the art (vst/art) and vst/layout.conf; the pages are built from that at the same places
     (y = layout y - 86, knob = 2r + 10 with its value under it);
   * Q-Links in blocks of four, each block a printed-panel group with its own rectangle (QBLOCKS below);
-  * a PRESETS tab: + SAVE / - DELETE a user preset, and the naming keyboard over the page while kb_open = 1.
+  * a PRESETS tab: + SAVE / - DELETE a user preset, and the naming keyboard over the page while kb_open = 1 (a unit whose tabs.py sets
+    PRESET_BUTTONS has those two buttons and the keyboard on its first page instead, and no PRESETS tab).
     python3 tools/make_tui.py        # draws the art first, then -> skins/   (build.sh copies it to Plugin Skins/)"""
 import json, os, re, shutil, sys
 from PIL import Image, ImageDraw
@@ -249,11 +250,34 @@ class Page:
 def key_image(w, h, cap, lit, size=22):
     """A key in the panel's style: an amber push tab when lit, a dark one with ivory legend otherwise (URW Gothic, as the panel)."""
     S = ms.SS
+    k = getattr(tb, "KEY", {})   # a unit's own look for its keys: lit, off, edge (fills), ink, ink_lit
     im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w * S - 1, h * S - 1), 7 * S, fill=AMBER + (255,) if lit else (34, 32, 29, 255), outline=(90, 84, 72, 255), width=S)
-    d.text((w * S // 2, h * S // 2), cap, font=ms.font(size, True), fill=(20, 16, 10) if lit else INK, anchor="mm")
+    d.rounded_rectangle((0, 0, w * S - 1, h * S - 1), 7 * S, fill=(k.get("lit", AMBER) if lit else k.get("off", (34, 32, 29))) + (255,),
+                        outline=k.get("edge", (90, 84, 72)) + (255,), width=S)
+    d.text((w * S // 2, h * S // 2), cap, font=ms.font(size, True), fill=k.get("ink_lit", (20, 16, 10)) if lit else k.get("ink", INK), anchor="mm")
     return im.resize((w, h), Image.LANCZOS)
+
+
+def button_for(kids):
+    def button(key, x, y, w, h, cap, ind=None, size=22):
+        on, off = save(key_image(w, h, cap, True, size), "%s_on.png" % key), save(key_image(w, h, cap, False, size), "%s_off.png" % key)
+        kids.append(entry(key, "Button", {"version": 2, "onImage": on, "offImage": off, "buttonId": 1, "numButtonsInGroup": 1, "handleName": "Data",
+                                          "gestureBehaviour": "Instant"}, "%d %d %d %d" % (x, y, w, h), remap=P(key), ind=ind))
+    return button
+
+
+def preset_buttons(kids, spec):
+    """A unit that keeps + SAVE / - DELETE on its first page (tabs.PRESET_BUTTONS = {key: (cx, cy, w, h, caption)}) instead of a PRESETS
+    page: the buttons, and the naming keyboard over the page while kb_open = 1. What was on the page is hidden under the keyboard."""
+    under = "IndexedEnabling/0/2/%s" % P("kb_open")
+    for k in kids:
+        if k["componentData"]["type"] != "Image":
+            k["bounds"]["additionalInvalidatingHandles"].append(under)
+    button = button_for(kids)
+    for key, (cx, cy, w, h, cap) in spec.items():
+        button(key, cx - w // 2, cy - h // 2, w, h, cap, [under], 18)
+    keyboard(kids, button)
 
 
 def presets_page(fn):
@@ -274,11 +298,7 @@ def presets_page(fn):
     ms.age(t)
     art = ms.to_rgb_final(t.hi, 1280, 628)
     kids = []
-
-    def button(key, x, y, w, h, cap, ind=None):
-        on, off = save(key_image(w, h, cap, True), "%s_on.png" % key), save(key_image(w, h, cap, False), "%s_off.png" % key)
-        kids.append(entry(key, "Button", {"version": 2, "onImage": on, "offImage": off, "buttonId": 1, "numButtonsInGroup": 1, "handleName": "Data",
-                                          "gestureBehaviour": "Instant"}, "%d %d %d %d" % (x, y, w, h), remap=P(key), ind=ind))
+    button = button_for(kids)
     under = ["IndexedEnabling/0/2/%s" % P("kb_open")]   # hidden under the keyboard, so no tap on a key reaches them
     button("fav_add", 640 - 20 - 300, 150, 300, 84, "+ SAVE PRESET", under)
     button("fav_del", 640 + 20, 150, 300, 84, "- DELETE PRESET", under)
@@ -365,6 +385,8 @@ def main():
         spec = tabs[name]
         art = Image.open(os.path.join(ART, os.path.basename(spec["art"]))).convert("RGB")
         kids, pos = widgets(spec, art)
+        if fn == 0 and getattr(tb, "PRESET_BUTTONS", None):
+            preset_buttons(kids, tb.PRESET_BUTTONS)
         bgfile = save(art, "bg_%s.png" % name.replace(" ", "_").lower())
         for sub, blocks in enumerate(QBLOCKS[name]):
             for b in blocks:
@@ -376,7 +398,8 @@ def main():
     missing = controls - used
     if missing:
         raise SystemExit("controls without a Q-Link: %s" % sorted(missing))
-    pages.append(presets_page(len(order)))
+    if not getattr(tb, "PRESET_BUTTONS", None):
+        pages.append(presets_page(len(order)))
     os.makedirs(os.path.join(OUT, "browser_images"))
     browser_images()
     tui = {"pageData": {"version": 1,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# RODENT-308's offline x86 tests (no device): the circuit alone (engine_test.cpp), then the front end + circuit driven by a fake
+# GNAW-308's offline x86 tests (no device): the circuit alone (engine_test.cpp), then the front end + circuit driven by a fake
 # VST2 host (host_test.cpp, common/tests/host_harness.h) under ASan/UBSan, and its two-thread part under ThreadSanitizer.
 set -euo pipefail
 P="$(cd "$(dirname "$0")/.." && pwd)"

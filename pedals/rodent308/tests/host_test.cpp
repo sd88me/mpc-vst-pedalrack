@@ -1,4 +1,4 @@
-// RODENT-308's front end (src/Rodent308Plugin.cpp) with the real circuit, driven by a fake VST2 host (common/tests/host_harness.h),
+// GNAW-308's front end (src/Rodent308Plugin.cpp) with the real circuit, driven by a fake VST2 host (common/tests/host_harness.h),
 // under ASan/UBSan, and the thread part under TSan (tests/run.sh): identity, the defaults reaching the circuit, the readouts,
 // switch stepping, sound through the plugin (DISTORTION, BYPASS, CHANNELS, in-place buffers, block sizes, sample rates), the
 // factory presets, user presets, the state round trip, a second thread. Prints OK or the failures.
@@ -11,7 +11,7 @@ static void basics()
     AEffect* e = open();
     char b[64] = {0};
     e->dispatcher(e, effGetEffectName, 0, 0, b, 0);
-    CHECK(!std::strcmp(b, "RODENT-308 Distortion"), "name %s", b);
+    CHECK(!std::strcmp(b, "GNAW-308 Distortion"), "name %s", b);
     CHECK(e->numInputs == 2 && e->numOutputs == 2 && e->numParams == NTOTAL, "ins/outs/params %d %d %d", e->numInputs, e->numOutputs, e->numParams);
     for (int i = 0; i < NPARAMS; ++i)
         CHECK(std::fabs(rodent_dbg_control(e, i) - (PARAMS[i].nopts ? std::lround(PARAMS[i].def * (PARAMS[i].nopts - 1)) : PARAMS[i].min + PARAMS[i].def * (PARAMS[i].max - PARAMS[i].min))) < 1e-4,

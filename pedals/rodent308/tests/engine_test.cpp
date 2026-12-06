@@ -1,4 +1,4 @@
-// RODENT-308's circuit side alone (src/engine.h around Lemus's RAT, src/rat/): the plugin's engine is Lemus's channel sample
+// GNAW-308's circuit side alone (src/engine.h around Lemus's RAT, src/rat/): the plugin's engine is Lemus's channel sample
 // for sample, DISTORTION adds harmonics, FILTER darkens, VOLUME is monotonic, the solver converges at every corner, every
 // QUALITY and a hot input, BYPASS is bit-exact, the lockstep and MONO paths, sleep and wake. Prints OK or the failures.
 #include "engine.h"

@@ -10,14 +10,14 @@ Twelve circuit-modelled effects pedals and filters for the MPC's built-in plugin
 | [MRF-105](#mrf-105-resonant-filter-array) | Moog MF-105 MuRF | 8-band resonant filter array with animation patterns |
 | [FRQ-107](#frq-107-sync-oscillator) | Moog MF-107 FreqBox | VCO hard-synced and frequency-modulated by your playing |
 | [CFX-108](#cfx-108-chorus--flanger) | Moog MF-108M Cluster Flux | Bucket-brigade chorus / flanger |
-| [RODENT-308](#rodent-308-distortion) | 1984 ProCo RAT | Op-amp distortion |
+| [GNAW-308](#gnaw-308-distortion) | 1984 ProCo RAT | Op-amp distortion |
 | [DST-1](#dst-1-distortion) | 1978 Boss DS-1 | Compact distortion: booster, op-amp stage, silicon clipping |
 | [TS808](#ts808-overdrive) | 1979 Ibanez TS808 Tube Screamer | Op-amp overdrive with the diode pair in its feedback |
 | [VCF-PROFIT](#vcf-profit-four-pole-filter) | Sequential Prophet-5 (rev 1/2 and rev 3) | Four-pole OTA lowpass filter, two chips |
 | [VCF-101](#vcf-101-filter) | Roland SH-101 | Four-pole IR3109 filter |
 | [VCF-JUNO](#vcf-juno-filter) | Roland Juno-6 / Juno-106 | Four-pole OTA filter with the Juno resonance and HPF |
 
-In the MPC's plugin list each pedal appears with what it is: **BBD-104 Analog Delay**, **LPF-101 Lowpass Filter**, **PHS-103 Phaser**, **MRF-105 Filter Array**, **FRQ-107 Sync Oscillator**, **CFX-108 Chorus Flanger**, **RODENT-308 Distortion**, **DST-1 Distortion**, **TS808 Overdrive**, **VCF-PROFIT Four Pole Filter**, **VCF-101 Filter** and **VCF-JUNO Filter**.
+In the MPC's plugin list each pedal appears with what it is: **BBD-104 Analog Delay**, **LPF-101 Lowpass Filter**, **PHS-103 Phaser**, **MRF-105 Filter Array**, **FRQ-107 Sync Oscillator**, **CFX-108 Chorus Flanger**, **GNAW-308 Distortion**, **DST-1 Distortion**, **TS808 Overdrive**, **VCF-PROFIT Four Pole Filter**, **VCF-101 Filter** and **VCF-JUNO Filter**.
 
 The originals are vintage units and are referred to by their model numbers, as they commonly are. Those names belong to their owners; there is no affiliation, and the panels carry no maker's logo.
 
@@ -51,7 +51,7 @@ Every preset is an MPC preset file (`.xpl`), so the pedals work with the MPC's o
 
 - **Factory presets** ship in the plugin folder's `Presets/` folder: `000-Init`, then a **Factory** folder with the manual's setups and the rest.
 - **Picking a preset:** use the MPC's **PRESET** menu at the top of the plugin screen. It lists the factory presets, then up to 64 user presets (U01–U64, by name).
-- **Saving:** go to the **PRESETS** page and press **+ SAVE PRESET**. Type a name on the keyboard and press **ENTER**. The sound is saved as `<name>.xpl` in the MPC's user-preset folder, `MPC Documents/Plugin Presets/Insert Effects/sd88me - VST - <Name>/`, replacing a preset of the same name. The MPC's own save icon saves to the same folder, and those presets appear in the list too.
+- **Saving:** go to the **PRESETS** page and press **+ SAVE PRESET**. Type a name on the keyboard and press **ENTER**. The sound is saved as `<name>.xpl` in the MPC's user-preset folder, `MPC Documents/Plugin Presets/Insert Effects/sd88me - VST - <Name>/`, replacing a preset of the same name. The MPC's own save icon saves to the same folder, and those presets appear in the list too. GNAW-308 and TS808 have **+ SAVE** and **- DELETE** on their main page instead, and a NOTES page in place of SETUP and PRESETS.
 - **In the MPC's picker:** each user preset is also copied into the plugin's `Presets/` folder as `100-User-<name>.xpl`, so it shows in a **User** folder after the factory presets.
 - **Deleting:** pick a user preset, then press **− DELETE PRESET**. Its file and its copy are removed.
 - **What a preset holds:** picked from the PRESET menu, a preset sets the sound only. OUTPUT level, BYPASS, routing, channels and quality, and the sync and MIDI switches stay as they are. Each pedal's PRESETS page lists what its presets hold. A preset loaded from the MPC's own browser restores the whole plugin state.
@@ -210,9 +210,9 @@ A bucket-brigade chorus and flanger (MN3009 and MN3007 chips) with positive and 
 
 ---
 
-## RODENT-308 distortion
+## GNAW-308 distortion
 
-![RODENT-308](pedals/rodent308/docs/skin-preview/1_pedal.png)
+![GNAW-308](pedals/rodent308/docs/skin-preview/1_pedal.png)
 
 The whole 1984 ProCo RAT circuit (LM308 op amp, clipping diodes, FILTER network and JFET output buffer), solved every sample with Lemus's RAT model and optimised to run on the MPC. The screen is drawn after the real pedal.
 
@@ -223,11 +223,11 @@ The whole 1984 ProCo RAT circuit (LM308 op amp, clipping diodes, FILTER network 
 | VOLUME | The pedal's output level. |
 | INPUT | Gain in front of the pedal, −12 to +24 dB. At 0 dB, full scale is treated as a hot guitar pickup; raise it so line-level drums and synths hit harder. |
 | BYPASS | True bypass. |
-| OUTPUT (SETUP) | Plugin output level, −24 to +12 dB. |
-| QUALITY (SETUP) | Oversampling: x8 BEST is cleanest at high DISTORTION; x4 is the default; x2 LIGHT uses less than half the CPU of x8. Changing it can click. |
-| CHANNELS (SETUP) | STEREO: a circuit per side (a mono source costs one). MONO: left and right summed through one circuit. |
+| OUTPUT | Plugin output level, −24 to +12 dB. |
+| QUALITY | Oversampling: x8 BEST is cleanest at high DISTORTION; x4 is the default; x2 LIGHT uses less than half the CPU of x8. Changing it can click. |
+| CHANNELS | STEREO: a circuit per side (a mono source costs one). MONO: left and right summed through one circuit. |
 
-**Factory presets (14):** Init, Classic Crunch, Full Rodent, Clean Boost, Edge Of Breakup, Dark Fuzz, Bright Lead, Bass Grit, Doom Wall, Drum Smash, Synth Bite, Lo-Fi Telephone, Hot Input, Gentle Warmth.
+**Factory presets (14):** Init, Classic Crunch, Full Gnaw, Clean Boost, Edge Of Breakup, Dark Fuzz, Bright Lead, Bass Grit, Doom Wall, Drum Smash, Synth Bite, Lo-Fi Telephone, Hot Input, Gentle Warmth.
 
 ---
 
@@ -244,7 +244,7 @@ The 1978 DS-1 (the made-in-Japan circuit) solved from its schematic: the input b
 | LEVEL | The pedal's output pot. |
 | INPUT | Gain in front of the pedal, −12 to +24 dB (0 dB: full scale = a hot guitar pickup). |
 | BYPASS | True bypass. |
-| OUTPUT, QUALITY, CHANNELS (SETUP) | Output level; oversampling x4 / x2 / x1; STEREO or MONO, as on RODENT-308. |
+| OUTPUT, QUALITY, CHANNELS | Output level; oversampling x4 / x2 / x1; STEREO or MONO, as on GNAW-308. |
 
 **Factory presets (14):** Init, Classic Crunch, Full Gain, Mid Scoop, Dark Lead, Bright Edge, Bass Grit, Drum Crush, Synth Fuzz, Low Gain, Hot Input, Lo-Fi Radio, Warm Drive, Wall Of Noise.
 
@@ -325,7 +325,7 @@ One instance on an MPC Live III (one A76 core, standalone):
 | MRF-105 | 1.6 % |
 | FRQ-107 | 1.5 % |
 | CFX-108 | 1.5 % |
-| RODENT-308 x2 / x4 / x8 | 4.3 / 5.9 / 10.5 % |
+| GNAW-308 x2 / x4 / x8 | 4.3 / 5.9 / 10.5 % |
 | DST-1 x1 / x2 / x4 | 9 / 16–19 / 30 % |
 | TS808 x1 / x2 / x4 | 5 / 10 / 20 % |
 | VCF-PROFIT x1 / x2 | 10 / 19–26 % |
@@ -353,7 +353,7 @@ User presets live in `MPC Documents/Plugin Presets/Insert Effects/`, outside the
 | MRF-105 | M105 | mrf105 |
 | FRQ-107 | F107 | frq107 |
 | CFX-108 | C108 | cfx108 |
-| RODENT-308 | R308 | rodent308 |
+| GNAW-308 | R308 | rodent308 |
 | DST-1 | D001 | dst1 |
 | TS808 | T808 | ts808 |
 | VCF-PROFIT | VP05 | vcfprofit |

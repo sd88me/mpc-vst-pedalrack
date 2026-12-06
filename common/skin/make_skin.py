@@ -645,7 +645,7 @@ def render_controls(t, out, params, preview):
             prev.alpha_composite(frames[int(round(dn * (n - 1)))].convert("RGBA"), (int(c["cx"] - w / 2), int(c["cy"] - h / 2)))
             if c.get("layout", "knob") == "knob":
                 out.add('knob cx=%d cy=%d r=%d label="" key=%s strip=art/%s.png frames=%d ns=0 vs=0 bw=%d' %
-                        (c["cx"], c["cy"] + Y_OFF, max(w, h) // 2, key, key, n, max(w, 60)))
+                        (c["cx"], c["cy"] + Y_OFF, (max(w, h) - 10) // 2, key, key, n, max(w, 60)))   # the widget is 2r + 10: the strip's own size
             else:
                 out.add('slider_v cx=%d cy=%d w=%d h=%d label="" key=%s strip=art/%s.png frames=%d ns=0 vs=0' % (c["cx"], c["cy"] + Y_OFF, w, h, key, key, n))
         elif k == "picture":

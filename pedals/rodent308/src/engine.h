@@ -1,4 +1,4 @@
-// RODENT-308: the ProCo RAT (1984 "White Face" small box, LM308) as Lemus models it (github.com/lemus-dev/lemus,
+// GNAW-308: the ProCo RAT (1984 "White Face" small box, LM308) as Lemus models it (github.com/lemus-dev/lemus,
 // machines/rat): the whole circuit, input network to VOLUME, as one nodal DK system solved with Newton at the oversampled
 // rate (src/rat/, vendored unchanged but for the chosen oversampling). This file is only the plugin's side of it:
 //

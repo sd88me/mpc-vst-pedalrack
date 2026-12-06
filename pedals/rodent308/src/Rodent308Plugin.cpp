@@ -1,4 +1,4 @@
-// RODENT-308: the native MPC front end (common/src/pedal_plugin.h) around Lemus's RAT circuit model (engine.h, src/rat/).
+// GNAW-308: the native MPC front end (common/src/pedal_plugin.h) around Lemus's RAT circuit model (engine.h, src/rat/).
 // A preset holds the sound (the three knobs and INPUT): not the OUTPUT trim, the EFFECT switch, QUALITY or CHANNELS.
 #define USER_PRESETS_MAGIC "R308PRESETS 1"
 #include "params.h"
@@ -10,7 +10,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "RODENT-308 Distortion"
+#define BB_NAME "GNAW-308 Distortion"
 #endif
 #ifndef BB_UID
 #define BB_UID 'R', '3', '0', '8' // released identity: never change. The beta build passes its own (build.sh).

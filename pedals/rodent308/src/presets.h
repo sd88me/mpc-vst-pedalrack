@@ -6,7 +6,7 @@ struct FactoryPreset { const char *name, *state; };
 static const FactoryPreset kFactoryPresets[] = {
 	{"Init", ""},
 	{"Classic Crunch", "distortion=4;filter=4;volume=5;"},
-	{"Full Rodent", "distortion=10;filter=3;volume=4;"},
+	{"Full Gnaw", "distortion=10;filter=3;volume=4;"},
 	{"Clean Boost", "distortion=0;filter=0;volume=7;"},
 	{"Edge Of Breakup", "distortion=2;filter=2;volume=6;"},
 	{"Dark Fuzz", "distortion=8;filter=8;volume=6;"},

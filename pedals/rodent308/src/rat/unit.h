@@ -21,7 +21,7 @@ int oversamplingFor(double hostRate);
 class Channel {
 public:
 	void prepare(double hostRate);
-	// (pedalrack) The same with the oversampling chosen (8, 4 or 2): RODENT-308's QUALITY. Allocates nothing.
+	// (pedalrack) The same with the oversampling chosen (8, 4 or 2): GNAW-308's QUALITY. Allocates nothing.
 	void prepare(double hostRate, int factor);
 	void reset();
 	// Takes on another channel's whole running state, without allocating (Pedal::copyStateFrom).

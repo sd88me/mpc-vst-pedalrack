@@ -386,7 +386,7 @@ def tape(w, h, seed=0):
 def marker(im, x, y, s, size, anchor="mm", col=(28, 28, 30)):
     """Black marker on the tape."""
     from PIL import ImageFont
-    f = ImageFont.truetype(os.path.join(SKIN, "fonts", "FreeSansBold.ttf"), size * 2)
+    f = ImageFont.truetype(os.path.join(ROOT, "common", "skin", "assets", "fonts", "LiberationSans-Bold.ttf"), size * 2)
     lay = Image.new("RGBA", (im.width * 2, im.height * 2), (0, 0, 0, 0))
     ImageDraw.Draw(lay).text((x * 2, y * 2), s, font=f, fill=col + (235,), anchor=anchor)
     lay = lay.filter(ImageFilter.GaussianBlur(0.6)).resize(im.size, Image.LANCZOS)
@@ -433,6 +433,50 @@ def pedal_setup(slug):
     return sp.save(slug + "_setup", bg, parts)
 
 
+def card(bg, box, title):
+    """The notes card: a sheet taped to the board."""
+    x0, y0, x1, y1 = box
+    sh = Image.new("RGBA", bg.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rectangle((x0 + 4, y0 + 8, x1 + 4, y1 + 8), fill=(0, 0, 0, 170))
+    bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+    ImageDraw.Draw(bg).rectangle((x0, y0, x1, y1), fill=(234, 230, 218, 255))
+    for (tx, ty, s) in ((x0 + 10, y0 - 4, 20), (x1 - 100, y0 - 4, 21), (x0 + 10, y1 - 26, 22), (x1 - 100, y1 - 26, 23)):
+        t = tape(90, 30, s)
+        bg.alpha_composite(t, (tx - 8, ty - 8))
+    marker(bg, (x0 + x1) // 2, y0 + 30, title, 20)
+
+
+# the plugin's own controls beside the pedal on its PEDAL page: (part key, label, scale, cx, cy of the knob) in two rows either side of the cable
+SIDE = (("IN", "INPUT", "-12  0  +12  +24", 215, 140), ("OUT", "OUTPUT", "-24  -12  0  +12", 215, 430),
+        ("QUAL", "QUALITY", "x4    x2    x1", 1065, 140), ("CH", "CHANNELS", "STEREO   MONO", 1065, 430))
+
+
+def pedal_main(slug):
+    """The PEDAL page with everything on it: the stored whole page (<slug>_page: the pedal, its knobs, the footswitch) and INPUT, OUTPUT, QUALITY
+    and CHANNELS (the knobs of <slug>_setup) on gaffer-tape labels at its sides, over the cables' dark board. -> <slug>_main."""
+    bg, parts = sp.panel(slug + "_page")
+    _, setup = sp.panel(slug + "_setup")
+    by = {p["key"]: p for p in setup}
+    for i, (key, lab, scale, cx, cy) in enumerate(SIDE):
+        t = tape(170, 40, i)
+        bg.alpha_composite(t, (cx - t.width // 2, cy - 82 - t.height // 2))
+        marker(bg, cx, cy - 82, lab, 20)
+        t = tape(190, 30, i + 10)
+        bg.alpha_composite(t, (cx - t.width // 2, cy + 74 - t.height // 2))
+        marker(bg, cx, cy + 74, scale, 14)
+        p = dict(by[key])
+        p["cx"], p["cy"] = cx, cy
+        parts.append(p)
+    return sp.save(slug + "_main", bg, parts)
+
+
+def pedal_notes(slug):
+    """The NOTES page: the bare board and a card. -> <slug>_notes."""
+    bg, _ = sp.panel(slug + "_blank")
+    card(bg, (110, 50, 1170, 590), slug.upper().replace("DST1", "DST-1") + "  NOTES")
+    return sp.save(slug + "_notes", bg, [])
+
+
 def pedal_blank(slug):
     bg = Image.open(os.path.join(ROOT, "build", "bl_" + slug, "board", slug + "_bg.png")).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
     return sp.save(slug + "_blank", bg, [])
@@ -441,6 +485,8 @@ def pedal_blank(slug):
 def run(name):
     if name in PEDALS:
         return pedal_page(name), pedal_setup(name), pedal_blank(name)
+    if name.endswith("+main") and name[:-5] in PEDALS:   # the one-page layout, from the stored pages (no Blender, no Analog Spice)
+        return pedal_main(name[:-5]), pedal_notes(name[:-5])
     return filter_store(name, "page"), filter_store(name, "setup"), filter_store(name, "blank")
 
 
