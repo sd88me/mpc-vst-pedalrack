@@ -21,7 +21,7 @@ In the MPC's plugin list each pedal appears with what it is: **BBD-104 Analog De
 
 The originals are vintage units and are referred to by their model numbers, as they commonly are. Those names belong to their owners; there is no affiliation, and the panels carry no maker's logo.
 
-Version 1.0.0. Runs on MPC OS 3.10.1 and later with External Plugin Support on: MPC Live III, XL and other 64-bit units, and the 32-bit MPC X, Live, Live II, One, Key and Force. On MPC OS 3.9 the plugins can be added by hand (see [Install](#install)).
+Version 1.0.0. The screenshots of BBD-104, LPF-101, PHS-103, MRF-105, FRQ-107 and CFX-108 are captures from an MPC Live III. Runs on MPC OS 3.10.1 and later with External Plugin Support on: MPC Live III, XL and other 64-bit units, and the 32-bit MPC X, Live, Live II, One, Key and Force. On MPC OS 3.9 the plugins can be added by hand (see [Install](#install)).
 
 ---
 
@@ -65,7 +65,7 @@ Where a pedal has an LFO or a step clock (BBD-104, PHS-103, MRF-105, CFX-108), t
 
 ## BBD-104 analog delay
 
-![BBD-104](pedals/bbd104/docs/skin-preview/1_delay.png)
+![BBD-104](docs/screenshots/bbd104.png)
 
 An analog delay built around two MN3005 bucket-brigade chips (8192 stages) clocked by a voltage-controlled oscillator, with a 2:1 compander around the line. The tone darkens and the noise breathes as on the hardware, and the repeats bend in pitch when you move TIME, as a real clocked line does.
 
@@ -95,7 +95,7 @@ An analog delay built around two MN3005 bucket-brigade chips (8192 stages) clock
 
 ## LPF-101 lowpass filter
 
-![LPF-101](pedals/lpf101/docs/skin-preview/1_filter.png)
+![LPF-101](docs/screenshots/lpf101.png)
 
 The Moog transistor-ladder lowpass filter with an envelope follower that opens it as you play: wah, auto-filter, resonant sweeps, and a filter that sings by itself at high resonance.
 
@@ -118,7 +118,7 @@ The Moog transistor-ladder lowpass filter with an envelope follower that opens i
 
 ## PHS-103 phaser
 
-![PHS-103](pedals/phs103/docs/skin-preview/1_phaser.png)
+![PHS-103](docs/screenshots/phs103.png)
 
 An OTA phaser with 6 or 12 stages, an LFO from a slow 0.01 Hz drift up to 250 Hz ring-modulator territory, and the hardware's AUDIO and AUX outputs.
 
@@ -141,7 +141,7 @@ An OTA phaser with 6 or 12 stages, an LFO from a slow 0.01 Hz drift up to 250 Hz
 
 ## MRF-105 resonant filter array
 
-![MRF-105](pedals/mrf105/docs/skin-preview/1_filters.png)
+![MRF-105](docs/screenshots/mrf105.png)
 
 Eight resonant band-pass filters from 200 Hz to 3.4 kHz, opened in rhythm by a step sequencer playing one of 24 animation patterns. The result ranges from a static formant filter bank to staircases, swirls, tremolos and polyrhythms.
 
@@ -164,7 +164,7 @@ Eight resonant band-pass filters from 200 Hz to 3.4 kHz, opened in rhythm by a s
 
 ## FRQ-107 sync oscillator
 
-![FRQ-107](pedals/frq107/docs/skin-preview/1_vco.png)
+![FRQ-107](docs/screenshots/frq107.png)
 
 Not a filter: a voltage-controlled oscillator played by your input. The input's pitch hard-syncs the VCO, its level shapes the VCO's volume and can sweep its pitch, and the input itself can frequency-modulate it. The result is tearing sync leads, clangs, gongs and synth bass from any monophonic source.
 
@@ -188,7 +188,7 @@ The VCO only sounds while you play: an envelope gate closes it when the input go
 
 ## CFX-108 chorus / flanger
 
-![CFX-108](pedals/cfx108/docs/skin-preview/1_flux.png)
+![CFX-108](docs/screenshots/cfx108.png)
 
 A bucket-brigade chorus and flanger (MN3009 and MN3007 chips) with positive and negative feedback, a seven-wave LFO, tap tempo, and MIDI notes that tune the comb to a pitch.
 
@@ -366,7 +366,7 @@ User presets live in `MPC Documents/Plugin Presets/Insert Effects/`, outside the
     ./build.sh <slug>          # -> build/folder/sd88me - VST - <Name>/ (arm32 + arm64, skin, validation)
     ./build.sh all
 
-It needs the MPC Plugin SDK (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-main`, with `host_sim` built into its `.sdk-tools/`), zig 0.14, g++, Python 3 with Pillow and cairosvg.
+It needs the MPC Plugin SDK (`MPC_SDK` points at its checkout, with `host_sim` built into its `.sdk-tools/`), zig 0.14, g++, Python 3 with Pillow and cairosvg.
 
 - **Repo layout:** each pedal is in `pedals/<slug>/` (circuit `src/engine.h`, front end, parameter table, presets, skin, tests). The shared parts are in `common/`: the Lemus DK solver, the plugin base and the skin library.
 - **Skins:** generated with `PEDAL_DIR=pedals/<slug> python3 tools/make_tui.py`. They carry the SD88ME mark and the series' Pedal Rack sigil.

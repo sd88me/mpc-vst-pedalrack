@@ -17,7 +17,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 REPO="$PWD"
-SDK="${MPC_SDK:-$HOME/mpc-plugin-builder-sdk-main}"   # the SDK (1.2-dev, 2026-12-03: framework + host_sim; build host_sim into .sdk-tools/ once)
+SDK="${MPC_SDK:-$HOME/mpc-plugin-builder-sdk-main}"   # the SDK: framework + host_sim (build host_sim into .sdk-tools/ once)
 ZIG="${ZIG:-$(command -v zig || echo "$HOME/.local/zig/zig-x86_64-linux-0.14.1/zig")}"
 [ -f "$SDK/framework/mpc_plugin.h" ] || { echo "need the plugin builder (MPC_SDK, now $SDK)" >&2; exit 1; }
 

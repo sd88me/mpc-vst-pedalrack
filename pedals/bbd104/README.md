@@ -4,13 +4,13 @@ A circuit-modelled bucket-brigade analog delay for the MPC's built-in plugin hos
 One / X / Key, and the Gen2 units such as the Live III), after the Moog MF-104 analog delay. Built on the MPC Plugin SDK
 framework with a native MPC skin.
 
-![The DELAY tab](docs/skin-preview/1_delay.png)
+![BBD-104 on an MPC Live III](../../docs/screenshots/bbd104.png)
 
 ## How it is modelled
 
 The analog stages are the real circuit's parts (MF-104 "SD"/"Z" board set, BRD-10-011-360 rev E), built as netlists and
 solved the way [Lemus](https://github.com/lemus-dev/lemus) solves its machines: trapezoidal discretisation, the nodal DK
-method, and Newton on the nonlinear parts (Lemus' own DK solver and half-band oversampler, from its ProCo RAT model).
+method, and Newton on the nonlinear parts (the DK solver is Lemus', from its ProCo RAT model, until it is replaced).
 
 | Stage | Parts | Model |
 |---|---|---|
@@ -42,9 +42,11 @@ MIDI: the MF-104M's panel controller numbers: 7/39 OUTPUT, 12/44 TIME, 13/45 FEE
 ## Presets
 
 The PRESET menu lists 20 factory presets (among them the manual's four setups: Stretching Tape, Vibrolay, Stair Stepper,
-Square Root) and 64 user slots. On the PRESETS tab, + SAVE PRESET names the sound on the drawn keyboard and stores it;
-- DELETE PRESET removes the user preset that is picked. User presets live in `bbd104-presets.dat` in the plugin's folder,
-shared by every project and instance. A preset holds the sound: not OUTPUT LEVEL, BYPASS or the OUTPUTS routing.
+Square Root) and 64 user slots. They are MPC preset files (`.xpl`): the factory ones in the plugin folder's `Presets/`, the
+user ones in the MPC's `Plugin Presets/Insert Effects/` folder, so updating the plugin keeps them. On the PRESETS tab,
++ SAVE PRESET names the sound on the drawn keyboard and stores it; - DELETE PRESET removes the user preset that is picked.
+A preset picked from the PRESET menu holds the sound: not OUTPUT LEVEL, BYPASS or the OUTPUTS routing. The series README has
+the details.
 
 ## Build and test
 
@@ -52,9 +54,9 @@ shared by every project and instance. A preset holds the sound: not OUTPUT LEVEL
     ./build.sh bbd104         # -> build/folder/sd88me - VST - BBD-104/ (arm32 + arm64, skin, validation)
     ./build.sh bbd104 beta     # the same as "BBD-104 Beta" (uid B10B), to install beside a release
 
-Needs the MPC plugin builder (`MPC_SDK`, default `~/mpc-plugin-builder-sdk-preview`), zig 0.14, g++, Python 3 with Pillow.
+Needs the MPC Plugin SDK (`MPC_SDK` points at its checkout), zig 0.14, g++, Python 3 with Pillow.
 The skin is generated: `python3 tools/make_tui.py` (art: `skin/make_skin.py` + `skin/tabs.py`), previews with
-`python3 tools/preview_tui.py [kb=1]` into `docs/skin-preview/`. The look follows photos of the MF-104M: the case (black
+`python3 tools/preview_tui.py [kb=1]` into `docs/skin-preview/` (offline previews with the touch areas outlined; the screenshots in the README are device captures). The look follows photos of the MF-104M: the case (black
 powder-coated face, oiled oak cheeks) is rendered in Blender (`tools/blender/panel.py`, Cycles, in Docker: the image from
 mpc-vst-acid303's `tools/blender/Dockerfile`, named by `BLENDER_IMAGE`, default `analogspice-blender`), re-rendered only when
 the Blender scripts change. The controls are not modelled again: they are the existing CA-72 pictures (knobs, pointer knob,
@@ -63,8 +65,8 @@ render with their shadows. The silkscreen is drawn in URW Gothic; no maker's log
 
 ## Install
 
-- MPC OS 3.10.1 and later: copy the folder `sd88me - VST - BBD-104` into `VST2 Plugins` on the internal drive, restart.
-- MPC OS 3.9 (e.g. a Force): copy it to `/sdcard/Synths/` and add a plugin-list entry (uid `42313034`, file
+- MPC OS 3.10.1 and later: copy the folder `sd88me - VST - BBD-104 Analog Delay` (from the release zip) into `VST2 Plugins` on the internal drive, restart.
+- MPC OS 3.9 (e.g. a Force): copy it to `/sdcard/Synths/` and add a plugin-list entry (uid `B104`, file
   `VST/bbd104-arm32.so`) in `MPC.settings` with the MPC app stopped.
 
 ## Licence
