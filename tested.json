@@ -1,0 +1,9 @@
+[
+ {
+  "version": "1.0.0",
+  "device": "MPC Live III",
+  "firmware": "MPC OS 3.10.1",
+  "date": "2026-12-06",
+  "note": "BBD-104, LPF-101, PHS-103, MRF-105, FRQ-107, CFX-108: load as effects, skins draw, Q-Links and presets work."
+ }
+]
