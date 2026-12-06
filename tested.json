@@ -5,5 +5,12 @@
   "firmware": "MPC OS 3.10.1",
   "date": "2026-12-06",
   "note": "BBD-104, LPF-101, PHS-103, MRF-105, FRQ-107, CFX-108: load as effects, skins draw, Q-Links and presets work."
+ },
+ {
+  "version": "1.0.1",
+  "device": "MPC Live III",
+  "firmware": "MPC OS 3.10.1",
+  "date": "2026-12-07",
+  "note": "Distortion DST-1, Overdrive TS808 and Distortion GNAW-308: load as effects, the one-page skins draw cleanly, + SAVE opens its keyboard. All twelve pedals list under their new names."
  }
 ]
