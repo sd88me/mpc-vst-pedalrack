@@ -1,7 +1,7 @@
 {
   "name": "TS808 Overdrive",
   "manufacturer": "sd88me",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "effect",
   "uid": "T808",
   "numInputs": 2,

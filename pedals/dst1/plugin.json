@@ -1,7 +1,7 @@
 {
   "name": "DST-1 Distortion",
   "manufacturer": "sd88me",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "effect",
   "uid": "D001",
   "numInputs": 2,
