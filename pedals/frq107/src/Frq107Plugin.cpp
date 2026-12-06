@@ -11,7 +11,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "FRQ-107 Sync Oscillator"
+#define BB_NAME "Sync Oscillator FRQ-107"
 #endif
 #ifndef BB_UID
 #define BB_UID 'F', '1', '0', '7' // released identity: never change. The beta build passes its own (build.sh).

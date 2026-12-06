@@ -18,7 +18,7 @@ NOTES = [("CIRCUIT", "The 1978 DS-1 from its schematic: booster, op-amp stage, s
 
 def pedal_tab(params, out):
     t = Tab("PEDAL", list(dict.fromkeys(["effect"] + list(KEYS.values()))))
-    spice_panel(t, "dst1_main", KEYS, 0)
+    spice_panel(t, "dst1_main", KEYS, 0, alpha=True)
     t.controls.append(dict(kind="picture", key="effect", cx=641, cy=63, w=44, h=44, n=2,
                            draw=lambda i: st.led_dot((70, 235, 90) if i else (240, 50, 40), 44)))
     return t

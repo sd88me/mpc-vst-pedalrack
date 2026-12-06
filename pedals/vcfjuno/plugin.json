@@ -1,7 +1,7 @@
 {
-  "name": "VCF-JUNO Filter",
+  "name": "Filter VCF-JUNO",
   "manufacturer": "sd88me",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "effect",
   "uid": "VJ06",
   "numInputs": 2,

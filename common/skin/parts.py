@@ -222,7 +222,21 @@ def fader(t, key, cx, cy, h, name, w=40, vs=16):
     t.controls.append(dict(kind="strip", key=key, cx=cx, cy=cy, w=w, h=h, frames=48, vs=vs, draw=draw))
 
 
-def spice_panel(t, name, keys, y0, fader_keys=()):
+def round_off(f):
+    """A knob frame's faint square: the picture's alpha is a few percent outside the knob, which on the device tints a square of the page
+    (over the label next to the knob). Its alpha is cleared beyond the knob's own circle, with a soft edge."""
+    import numpy as np
+    a = np.asarray(f.getchannel("A"), dtype=np.float32)
+    h, w = a.shape
+    yy, xx = np.mgrid[:h, :w]
+    r = np.hypot(xx - (w - 1) / 2, yy - (h - 1) / 2) / (min(w, h) / 2)
+    k = np.clip((1.0 - r) / 0.12, 0.0, 1.0)   # 1 inside 88 % of the radius, 0 at the edge
+    g = f.copy()
+    g.putalpha(Image.fromarray((a * k).astype(np.uint8)))
+    return g
+
+
+def spice_panel(t, name, keys, y0, fader_keys=(), alpha=False):
     """A unit's own panel from Analog Spice (tools/spice_panel.py: its Blender-rendered pedal or filter plate and the ports' parts), pasted
     across the page at y0 (1280 x 350), its parts as this pedal's controls: keys maps the chain's part names (K1 ..) to this pedal's keys.
     Rendered knobs are film strips; two-state switches are toggles; faders and slide switches are vertical strips."""
@@ -238,9 +252,11 @@ def spice_panel(t, name, keys, y0, fader_keys=()):
         cx, cy = int(round(p["cx"])), int(round(p["cy"] + y0))
         w, h = m.even(p["w"]), m.even(p["h"])
         fr = p["frames"]
+        if p["kind"] == "knob":
+            fr = [round_off(f) for f in fr]
         if len(fr) == 2:
             hi = [f.resize((f.width * m.SS, f.height * m.SS), Image.LANCZOS) for f in fr]
             t.controls.append(dict(kind="pair", key=key, cx=cx, cy=cy, w=w, h=h, draw=lambda st, hi=hi: hi[st]))
         else:
             layout = "slider_v" if p["kind"] in ("fader", "state") else "knob"
-            t.controls.append(dict(kind="film", key=key, cx=cx, cy=cy, w=w, h=h, frames=fr, layout=layout))
+            t.controls.append(dict(kind="film", key=key, cx=cx, cy=cy, w=w, h=h, frames=fr, layout=layout, alpha=alpha and layout == "knob"))

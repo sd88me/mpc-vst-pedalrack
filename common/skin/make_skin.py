@@ -451,8 +451,8 @@ def to_rgb_final(im, w, h):
     return im.convert("RGB").resize((w, h), Image.LANCZOS)
 
 
-def strip_from(frames, w, h):
-    out = Image.new("RGB", (w, h * len(frames)))
+def strip_from(frames, w, h, alpha=False):
+    out = Image.new("RGBA" if alpha else "RGB", (w, h * len(frames)), (0, 0, 0, 0))
     for i, f in enumerate(frames):
         out.paste(f, (0, i * h))
     return out
@@ -636,11 +636,16 @@ def render_controls(t, out, params, preview):
             w, h, fr = c["w"], c["h"], c["frames"]
             frames = []
             for f in fr:
+                if c.get("alpha"):   # transparent frames: the knob alone over the page, so no square of baked page can show beside it
+                    g = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+                    g.alpha_composite(f, ((w - f.width) // 2, (h - f.height) // 2))
+                    frames.append(g)
+                    continue
                 bgc = to_rgb_final(crop_hi(t, c["cx"], c["cy"], w, h), w, h).convert("RGBA")
                 bgc.alpha_composite(f, ((w - f.width) // 2, (h - f.height) // 2))
                 frames.append(bgc.convert("RGB"))
             n = len(frames)
-            out.save(strip_from(frames, w, h), key + ".png")
+            out.save(strip_from(frames, w, h, bool(c.get("alpha"))), key + ".png")
             dn = default_norm(params, key)
             prev.alpha_composite(frames[int(round(dn * (n - 1)))].convert("RGBA"), (int(c["cx"] - w / 2), int(c["cy"] - h / 2)))
             if c.get("layout", "knob") == "knob":

@@ -1,7 +1,7 @@
 {
-  "name": "VCF-PROFIT Four Pole Filter",
+  "name": "Four Pole Filter VCF-PROFIT",
   "manufacturer": "sd88me",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "effect",
   "uid": "VP05",
   "numInputs": 2,

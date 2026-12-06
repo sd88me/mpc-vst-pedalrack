@@ -18,7 +18,7 @@ NOTES = [("CIRCUIT", "The 1979 TS808 from a traced unit: JRC4558 stage, diode pa
 
 def pedal_tab(params, out):
     t = Tab("PEDAL", list(dict.fromkeys(["effect"] + list(KEYS.values()))))
-    spice_panel(t, "ts808_main", KEYS, 0)
+    spice_panel(t, "ts808_main", KEYS, 0, alpha=True)
     t.controls.append(dict(kind="picture", key="effect", cx=638, cy=59, w=44, h=44, n=2,
                            draw=lambda i: st.led_dot((70, 235, 90) if i else (240, 50, 40), 44)))
     return t

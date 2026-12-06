@@ -361,7 +361,7 @@ def browser_images():
     out = os.path.join(OUT, "browser_images")
     sdk = os.environ.get("MPC_SDK") or os.path.expanduser("~/mpc-plugin-builder-sdk-main")
     tool = os.path.join(sdk, "tools", "make_tile.py")
-    name = re.search(r'^NAME="([^"]+)"', open(os.path.join(ROOT, "pedal.sh")).read(), re.M).group(1).split()[0]   # the model name: "CFX-108"
+    name = re.search(r'^NAME="([^"]+)"', open(os.path.join(ROOT, "pedal.sh")).read(), re.M).group(1).split()[-1]   # the model name: "CFX-108" (the name ends with it)
     page = os.path.join(ROOT, "vst", "preview", (getattr(tb, "ALL")[0].__name__.replace("_tab", "")) + ".png")
     if not os.path.isfile(tool) or not os.path.isfile(page):
         print("make_tile.py or %s not found: the plain tile instead" % page)

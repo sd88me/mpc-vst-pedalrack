@@ -1,7 +1,7 @@
 {
-  "name": "CFX-108 Chorus Flanger",
+  "name": "Chorus Flanger CFX-108",
   "manufacturer": "sd88me",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "effect",
   "uid": "C108",
   "numInputs": 2,

@@ -1,7 +1,7 @@
 {
-  "name": "BBD-104 Analog Delay",
+  "name": "Analog Delay BBD-104",
   "manufacturer": "sd88me",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "effect",
   "uid": "B104",
   "numInputs": 2,

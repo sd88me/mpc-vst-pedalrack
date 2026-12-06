@@ -4,20 +4,20 @@ Twelve circuit-modelled effects pedals and filters for the MPC's built-in plugin
 
 | Pedal | Modelled on | Effect |
 |---|---|---|
-| [BBD-104](#bbd-104-analog-delay) | Moog MF-104 | Bucket-brigade analog delay, 40–800 ms |
-| [LPF-101](#lpf-101-lowpass-filter) | Moog MF-101 | Transistor-ladder lowpass filter with envelope follower |
-| [PHS-103](#phs-103-phaser) | Moog MF-103 | 6/12-stage OTA phaser |
-| [MRF-105](#mrf-105-resonant-filter-array) | Moog MF-105 MuRF | 8-band resonant filter array with animation patterns |
-| [FRQ-107](#frq-107-sync-oscillator) | Moog MF-107 FreqBox | VCO hard-synced and frequency-modulated by your playing |
-| [CFX-108](#cfx-108-chorus--flanger) | Moog MF-108M Cluster Flux | Bucket-brigade chorus / flanger |
-| [GNAW-308](#gnaw-308-distortion) | 1984 ProCo RAT | Op-amp distortion |
-| [DST-1](#dst-1-distortion) | 1978 Boss DS-1 | Compact distortion: booster, op-amp stage, silicon clipping |
-| [TS808](#ts808-overdrive) | 1979 Ibanez TS808 Tube Screamer | Op-amp overdrive with the diode pair in its feedback |
-| [VCF-PROFIT](#vcf-profit-four-pole-filter) | Sequential Prophet-5 (rev 1/2 and rev 3) | Four-pole OTA lowpass filter, two chips |
-| [VCF-101](#vcf-101-filter) | Roland SH-101 | Four-pole IR3109 filter |
-| [VCF-JUNO](#vcf-juno-filter) | Roland Juno-6 / Juno-106 | Four-pole OTA filter with the Juno resonance and HPF |
+| [Analog Delay BBD-104](#analog-delay-bbd-104) | Moog MF-104 | Bucket-brigade analog delay, 40–800 ms |
+| [Lowpass Filter LPF-101](#lowpass-filter-lpf-101) | Moog MF-101 | Transistor-ladder lowpass filter with envelope follower |
+| [Phaser PHS-103](#phaser-phs-103) | Moog MF-103 | 6/12-stage OTA phaser |
+| [Resonant Filter Array MRF-105](#resonant-filter-array-mrf-105) | Moog MF-105 MuRF | 8-band resonant filter array with animation patterns |
+| [Sync Oscillator FRQ-107](#sync-oscillator-frq-107) | Moog MF-107 FreqBox | VCO hard-synced and frequency-modulated by your playing |
+| [Chorus / Flanger CFX-108](#chorus--flanger-cfx-108) | Moog MF-108M Cluster Flux | Bucket-brigade chorus / flanger |
+| [Distortion GNAW-308](#distortion-gnaw-308) | 1984 ProCo RAT | Op-amp distortion |
+| [Distortion DST-1](#distortion-dst-1) | 1978 Boss DS-1 | Compact distortion: booster, op-amp stage, silicon clipping |
+| [Overdrive TS808](#overdrive-ts808) | 1979 Ibanez TS808 Tube Screamer | Op-amp overdrive with the diode pair in its feedback |
+| [Four Pole Filter VCF-PROFIT](#four-pole-filter-vcf-profit) | Sequential Prophet-5 (rev 1/2 and rev 3) | Four-pole OTA lowpass filter, two chips |
+| [Filter VCF-101](#filter-vcf-101) | Roland SH-101 | Four-pole IR3109 filter |
+| [Filter VCF-JUNO](#filter-vcf-juno) | Roland Juno-6 / Juno-106 | Four-pole OTA filter with the Juno resonance and HPF |
 
-In the MPC's plugin list each pedal appears with what it is: **BBD-104 Analog Delay**, **LPF-101 Lowpass Filter**, **PHS-103 Phaser**, **MRF-105 Filter Array**, **FRQ-107 Sync Oscillator**, **CFX-108 Chorus Flanger**, **GNAW-308 Distortion**, **DST-1 Distortion**, **TS808 Overdrive**, **VCF-PROFIT Four Pole Filter**, **VCF-101 Filter** and **VCF-JUNO Filter**.
+In the MPC's plugin list each pedal appears with what it is first, then its model: **Analog Delay BBD-104**, **Lowpass Filter LPF-101**, **Phaser PHS-103**, **Filter Array MRF-105**, **Sync Oscillator FRQ-107**, **Chorus Flanger CFX-108**, **Distortion GNAW-308**, **Distortion DST-1**, **Overdrive TS808**, **Four Pole Filter VCF-PROFIT**, **Filter VCF-101** and **Filter VCF-JUNO**. (The plugin folder is named after it, `sd88me - VST - <name>`, as the MPC needs; a pedal's user presets are in `MPC Documents/Plugin Presets/Insert Effects/<that folder>/`, so move them across when you update from 1.0.0.)
 
 The originals are vintage units and are referred to by their model numbers, as they commonly are. Those names belong to their owners; there is no affiliation, and the panels carry no maker's logo.
 
@@ -63,7 +63,7 @@ Where a pedal has an LFO or a step clock (BBD-104, PHS-103, MRF-105, CFX-108), t
 
 ---
 
-## BBD-104 analog delay
+## Analog Delay BBD-104
 
 ![BBD-104](docs/screenshots/bbd104.png)
 
@@ -93,7 +93,7 @@ An analog delay built around two MN3005 bucket-brigade chips (8192 stages) clock
 
 ---
 
-## LPF-101 lowpass filter
+## Lowpass Filter LPF-101
 
 ![LPF-101](docs/screenshots/lpf101.png)
 
@@ -116,7 +116,7 @@ The Moog transistor-ladder lowpass filter with an envelope follower that opens i
 
 ---
 
-## PHS-103 phaser
+## Phaser PHS-103
 
 ![PHS-103](docs/screenshots/phs103.png)
 
@@ -139,7 +139,7 @@ An OTA phaser with 6 or 12 stages, an LFO from a slow 0.01 Hz drift up to 250 Hz
 
 ---
 
-## MRF-105 resonant filter array
+## Resonant Filter Array MRF-105
 
 ![MRF-105](docs/screenshots/mrf105.png)
 
@@ -162,7 +162,7 @@ Eight resonant band-pass filters from 200 Hz to 3.4 kHz, opened in rhythm by a s
 
 ---
 
-## FRQ-107 sync oscillator
+## Sync Oscillator FRQ-107
 
 ![FRQ-107](docs/screenshots/frq107.png)
 
@@ -186,7 +186,7 @@ The VCO only sounds while you play: an envelope gate closes it when the input go
 
 ---
 
-## CFX-108 chorus / flanger
+## Chorus / Flanger CFX-108
 
 ![CFX-108](docs/screenshots/cfx108.png)
 
@@ -210,7 +210,7 @@ A bucket-brigade chorus and flanger (MN3009 and MN3007 chips) with positive and 
 
 ---
 
-## GNAW-308 distortion
+## Distortion GNAW-308
 
 ![GNAW-308](pedals/rodent308/docs/skin-preview/1_pedal.png)
 
@@ -231,7 +231,7 @@ The whole 1984 ProCo RAT circuit (LM308 op amp, clipping diodes, FILTER network 
 
 ---
 
-## DST-1 distortion
+## Distortion DST-1
 
 ![DST-1](pedals/dst1/docs/skin-preview/1_pedal.png)
 
@@ -250,7 +250,7 @@ The 1978 DS-1 (the made-in-Japan circuit) solved from its schematic: the input b
 
 ---
 
-## TS808 overdrive
+## Overdrive TS808
 
 ![TS808](pedals/ts808/docs/skin-preview/1_pedal.png)
 
@@ -267,7 +267,7 @@ The 1979 TS808 solved from a traced schematic (a hobbyist trace of a unit, not a
 
 ---
 
-## VCF-PROFIT four pole filter
+## Four Pole Filter VCF-PROFIT
 
 ![VCF-PROFIT](pedals/vcfprofit/docs/skin-preview/1_pedal.png)
 
@@ -289,7 +289,7 @@ The Prophet-5's two four-pole lowpass filters, solved per sample from their circ
 
 ---
 
-## VCF-101 filter
+## Filter VCF-101
 
 ![VCF-101](pedals/vcf101/docs/skin-preview/1_pedal.png)
 
@@ -301,7 +301,7 @@ Controls as VCF-PROFIT, without REV: CUTOFF (FREQ), RESONANCE (RES), ENV, the LF
 
 ---
 
-## VCF-JUNO filter
+## Filter VCF-JUNO
 
 ![VCF-JUNO](pedals/vcfjuno/docs/skin-preview/1_pedal.png)
 

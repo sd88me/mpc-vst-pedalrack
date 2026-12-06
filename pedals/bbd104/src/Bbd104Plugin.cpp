@@ -34,7 +34,7 @@
 #endif
 
 #ifndef BB_NAME
-#define BB_NAME "BBD-104 Analog Delay"
+#define BB_NAME "Analog Delay BBD-104"
 #endif
 #ifndef BB_UID
 #define BB_UID 'B', '1', '0', '4' // released identity: never change. The beta build passes its own (build.sh).

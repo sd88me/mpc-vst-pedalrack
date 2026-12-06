@@ -11,7 +11,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "PHS-103 Phaser"
+#define BB_NAME "Phaser PHS-103"
 #endif
 #ifndef BB_UID
 #define BB_UID 'P', '1', '0', '3' // released identity: never change. The beta build passes its own (build.sh).

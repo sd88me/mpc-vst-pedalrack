@@ -10,7 +10,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "GNAW-308 Distortion"
+#define BB_NAME "Distortion GNAW-308"
 #endif
 #ifndef BB_UID
 #define BB_UID 'R', '3', '0', '8' // released identity: never change. The beta build passes its own (build.sh).

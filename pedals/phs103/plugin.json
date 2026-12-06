@@ -1,7 +1,7 @@
 {
-  "name": "PHS-103 Phaser",
+  "name": "Phaser PHS-103",
   "manufacturer": "sd88me",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "effect",
   "uid": "P103",
   "numInputs": 2,

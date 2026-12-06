@@ -10,7 +10,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "VCF-PROFIT Four Pole Filter"
+#define BB_NAME "Four Pole Filter VCF-PROFIT"
 #endif
 #ifndef BB_UID
 #define BB_UID 'V', 'P', '0', '5' // released identity: never change. The beta build passes its own (build.sh).

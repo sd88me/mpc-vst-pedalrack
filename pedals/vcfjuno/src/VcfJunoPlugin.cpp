@@ -10,7 +10,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "VCF-JUNO Filter"
+#define BB_NAME "Filter VCF-JUNO"
 #endif
 #ifndef BB_UID
 #define BB_UID 'V', 'J', '0', '6' // released identity: never change. The beta build passes its own (build.sh).

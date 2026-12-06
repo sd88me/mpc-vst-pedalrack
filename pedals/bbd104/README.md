@@ -65,7 +65,7 @@ render with their shadows. The silkscreen is drawn in URW Gothic; no maker's log
 
 ## Install
 
-- MPC OS 3.10.1 and later: copy the folder `sd88me - VST - BBD-104 Analog Delay` (from the release zip) into `VST2 Plugins` on the internal drive, restart.
+- MPC OS 3.10.1 and later: copy the folder `sd88me - VST - Analog Delay BBD-104` (from the release zip) into `VST2 Plugins` on the internal drive, restart.
 - MPC OS 3.9 (e.g. a Force): copy it to `/sdcard/Synths/` and add a plugin-list entry (uid `B104`, file
   `VST/bbd104-arm32.so`) in `MPC.settings` with the MPC app stopped.
 

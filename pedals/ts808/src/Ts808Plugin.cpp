@@ -10,7 +10,7 @@
 
 #define BB_FOURCC(...) MPC_FOURCC(__VA_ARGS__) // (expands BB_UID first)
 #ifndef BB_NAME
-#define BB_NAME "TS808 Overdrive"
+#define BB_NAME "Overdrive TS808"
 #endif
 #ifndef BB_UID
 #define BB_UID 'T', '8', '0', '8' // released identity: never change. The beta build passes its own (build.sh).
