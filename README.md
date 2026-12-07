@@ -7,9 +7,9 @@ Twelve circuit-modelled effects pedals and filters for the MPC's built-in plugin
 | [Analog Delay BBD-104](#analog-delay-bbd-104) | Moog MF-104 | Bucket-brigade analog delay, 40–800 ms |
 | [Lowpass Filter LPF-101](#lowpass-filter-lpf-101) | Moog MF-101 | Transistor-ladder lowpass filter with envelope follower |
 | [Phaser PHS-103](#phaser-phs-103) | Moog MF-103 | 6/12-stage OTA phaser |
-| [Resonant Filter Array MRF-105](#resonant-filter-array-mrf-105) | Moog MF-105 MuRF | 8-band resonant filter array with animation patterns |
+| [Filter Array MRF-105](#filter-array-mrf-105) | Moog MF-105 MuRF | 8-band resonant filter array with animation patterns |
 | [Sync Oscillator FRQ-107](#sync-oscillator-frq-107) | Moog MF-107 FreqBox | VCO hard-synced and frequency-modulated by your playing |
-| [Chorus / Flanger CFX-108](#chorus--flanger-cfx-108) | Moog MF-108M Cluster Flux | Bucket-brigade chorus / flanger |
+| [Chorus Flanger CFX-108](#chorus-flanger-cfx-108) | Moog MF-108M Cluster Flux | Bucket-brigade chorus / flanger |
 | [Distortion GNAW-308](#distortion-gnaw-308) | 1984 ProCo RAT | Op-amp distortion |
 | [Distortion DST-1](#distortion-dst-1) | 1978 Boss DS-1 | Compact distortion: booster, op-amp stage, silicon clipping |
 | [Overdrive TS808](#overdrive-ts808) | 1979 Ibanez TS808 Tube Screamer | Op-amp overdrive with the diode pair in its feedback |
@@ -19,9 +19,11 @@ Twelve circuit-modelled effects pedals and filters for the MPC's built-in plugin
 
 In the MPC's plugin list each pedal appears with what it is first, then its model: **Analog Delay BBD-104**, **Lowpass Filter LPF-101**, **Phaser PHS-103**, **Filter Array MRF-105**, **Sync Oscillator FRQ-107**, **Chorus Flanger CFX-108**, **Distortion GNAW-308**, **Distortion DST-1**, **Overdrive TS808**, **Filter VCF-PROFIT**, **Filter VCF-101** and **Filter VCF-JUNO**. (The plugin folder is named after it, `sd88me - VST - <name>`, as the MPC needs; a pedal's user presets are in `MPC Documents/Plugin Presets/Insert Effects/<that folder>/`, so move them across when you update from 1.0.0.)
 
+The pedals are also in the Open MPC catalog as the **Analog Pedal Series** (Analog Delay BBD-104 to Overdrive TS808, nine in all), and on the [SD88ME site](https://sd88me.github.io/#analog-pedals).
+
 The originals are vintage units and are referred to by their model numbers, as they commonly are. Those names belong to their owners; there is no affiliation, and the panels carry no maker's logo.
 
-Version 1.0.0. The screenshots of BBD-104, LPF-101, PHS-103, MRF-105, FRQ-107 and CFX-108 are captures from an MPC Live III. Runs on MPC OS 3.10.1 and later with External Plugin Support on: MPC Live III, XL and other 64-bit units, and the 32-bit MPC X, Live, Live II, One, Key and Force. On MPC OS 3.9 the plugins can be added by hand (see [Install](#install)).
+Version 1.0.1. The screenshots of BBD-104, LPF-101, PHS-103, MRF-105, FRQ-107 and CFX-108 are captures from an MPC Live III; those of GNAW-308, DST-1, TS808 and the filters are drawn offline from the same skin. What has been run on a device is listed in [tested.json](tested.json). Runs on MPC OS 3.10.1 and later with External Plugin Support on: MPC Live III, XL and other 64-bit units, and the 32-bit MPC X, Live, Live II, One, Key and Force. On MPC OS 3.9 the plugins can be added by hand (see [Install](#install)).
 
 ---
 
@@ -139,7 +141,7 @@ An OTA phaser with 6 or 12 stages, an LFO from a slow 0.01 Hz drift up to 250 Hz
 
 ---
 
-## Resonant Filter Array MRF-105
+## Filter Array MRF-105
 
 ![MRF-105](docs/screenshots/mrf105.png)
 
@@ -186,7 +188,7 @@ The VCO only sounds while you play: an envelope gate closes it when the input go
 
 ---
 
-## Chorus / Flanger CFX-108
+## Chorus Flanger CFX-108
 
 ![CFX-108](docs/screenshots/cfx108.png)
 
@@ -341,7 +343,7 @@ Bypassed pedals sleep and cost almost nothing.
 - **MPC OS 3.10.1 and later:** copy each `sd88me - VST - <Name>` folder into `VST2 Plugins` on the internal drive (or a drive the MPC uses for plugins), then restart the MPC. Each release zip holds one folder. The pedals appear under **sd88me** in the effect list.
 - **MPC OS 3.9 (for example a Force):** copy the folder to `/sdcard/Synths/`. Then, with the MPC app stopped, add a plugin-list entry to `MPC.settings` with the pedal's uid and `VST/<slug>-arm32.so`.
 
-User presets live in `MPC Documents/Plugin Presets/Insert Effects/`, outside the plugin folder, so updating a pedal keeps them.
+User presets live in `MPC Documents/Plugin Presets/Insert Effects/<plugin folder name>/`, outside the plugin folder, so updating a pedal keeps them, as long as its name (and so its folder) stays the same. 1.0.1 renamed every pedal, so move your presets into the new folder name.
 
 **Factory presets after a hand copy.** The MPC loads a preset file only if it names the plugin's library by its exact path, which is not known until the folder is on a drive. Each pedal fills in its own path the first time it loads, so the factory presets show in the PRESET picker from the next load on. The SDK's installers (`mpc_remote.py`, `mpc_local.py`) do it at install.
 
